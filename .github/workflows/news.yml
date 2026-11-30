@@ -56,28 +56,41 @@ jobs:
           from datetime import datetime, timezone
 
           state = json.loads(Path(".github/news-state.json").read_text(encoding="utf-8"))
-          retry = state.get('modelRetryAfter')
-          cooling = retry and datetime.fromisoformat(retry.replace('Z', '+00:00')) > datetime.now(timezone.utc)
+          now = datetime.now(timezone.utc)
+          # 额度冷却，或收录前的步骤连续失败、还没到下次尝试时间：本轮不收录，只由收尾保存扫描结果。
+          held = [state.get('modelRetryAfter'), state.get('preflight', {}).get('retryAfter')]
+          waiting = any(value and datetime.fromisoformat(value.replace('Z', '+00:00')) > now for value in held)
           pending = len(state['pending']) + len(state.get('lore', {}).get('pending', []))
-          print(f"pending={0 if cooling else pending}")
+          print(f"pending={0 if waiting else pending}")
           PY
+      # 收录时失败不中断：收录步骤改请维修代理修脚本，修不好就拉长下次尝试的间隔，待办原样保留。样文测试照常失败即停。
       - name: 离线验证收录与恢复协议
+        id: offline
         if: inputs.test_translation == true || (steps.scan.outcome == 'success' && steps.scan.outputs.pending != '0')
-        run: python -m unittest discover -s scripts/ci-news -p 'test_*.py'
+        continue-on-error: ${{ inputs.test_translation != true }}
+        run: |
+          set -o pipefail
+          python -m unittest discover -s scripts/ci-news -p 'test_*.py' 2>&1 | tee "$RUNNER_TEMP/offline-tests.log"
       - name: 恢复已完成的翻译阶段
+        id: restore
         if: steps.scan.outcome == 'success' && steps.scan.outputs.pending != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/ci-news/sync.py restore
-      - uses: actions/setup-node@v5
+      - name: 安装 Node
+        id: node
+        uses: actions/setup-node@v5
         if: steps.scan.outcome == 'success' && steps.scan.outputs.pending != '0'
         with:
           node-version: 22
           cache: npm
-      - if: steps.scan.outcome == 'success' && steps.scan.outputs.pending != '0'
+      - name: 安装依赖
+        id: npm
+        if: steps.scan.outcome == 'success' && steps.scan.outputs.pending != '0'
         run: npm ci
       # Ubuntu 24.04 默认不许未受限进程在新用户命名空间里拿权限，翻译代理的 bwrap 命令隔离会起不来。
       - name: 允许代理容器建立命令隔离
+        id: userns
         if: steps.scan.outcome == 'success' && steps.scan.outputs.pending != '0'
         run: |
           if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
@@ -89,6 +102,8 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
+          NEWS_STEPS: offline=${{ steps.offline.outcome }}
+          NEWS_OFFLINE_LOG: ${{ runner.temp }}/offline-tests.log
         run: python scripts/ci-news/sync.py publish
       - name: 测试订阅与翻译复核
         if: inputs.test_translation == true
@@ -103,10 +118,14 @@ jobs:
           path: translator/jobs/
           retention-days: 14
           if-no-files-found: ignore
-      # 没走到收录时（无待办、额度冷却或前置步骤失败）由这里提交扫描结果并补发部署；
+      # 没走到收录时（无待办、额度冷却、前置步骤暂停或失败）由这里提交扫描结果并补发部署，前置步骤失败另记次数；
       # 收录一旦开始，提交只由收录自己完成，避免把未提交页面的状态单独推上去。
       - name: 未收录时保存订阅状态并补发部署
         if: always() && steps.scan.outcome == 'success' && steps.publish.outcome == 'skipped'
         env:
           GH_TOKEN: ${{ github.token }}
+          NEWS_STEPS: >-
+            offline=${{ steps.offline.outcome }} restore=${{ steps.restore.outcome }} node=${{ steps.node.outcome }}
+            npm=${{ steps.npm.outcome }} userns=${{ steps.userns.outcome }}
+          NEWS_OFFLINE_LOG: ${{ runner.temp }}/offline-tests.log
         run: python scripts/ci-news/sync.py finish

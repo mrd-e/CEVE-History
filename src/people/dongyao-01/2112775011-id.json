@@ -1,0 +1,244 @@
+{
+  "id": 2112775011,
+  "name": "Allerria Allerria",
+  "birthday": "2017-05-10T04:34:22Z",
+  "corporation_id": 1000167,
+  "affiliation": {
+    "corporation_id": 98825114,
+    "alliance_id": 99014783,
+    "left_at": "2026-11-26T16:34:00Z"
+  },
+  "history": [
+    {
+      "corporation_id": 1000167,
+      "start": "2017-05-10T04:34:00Z",
+      "end": "2017-05-12T09:57:00Z"
+    },
+    {
+      "corporation_id": 98494148,
+      "start": "2017-05-12T09:57:00Z",
+      "end": "2017-08-23T09:50:00Z"
+    },
+    {
+      "corporation_id": 98524939,
+      "start": "2017-08-23T09:50:00Z",
+      "end": "2024-03-14T11:11:00Z"
+    },
+    {
+      "corporation_id": 1000167,
+      "start": "2024-03-14T11:11:00Z",
+      "end": "2024-03-14T11:11:00Z"
+    },
+    {
+      "corporation_id": 98703703,
+      "start": "2024-03-14T11:11:00Z",
+      "end": "2025-03-30T20:57:00Z"
+    },
+    {
+      "corporation_id": 98715582,
+      "start": "2025-03-30T20:57:00Z",
+      "end": "2025-06-08T12:02:00Z"
+    },
+    {
+      "corporation_id": 98779710,
+      "start": "2025-06-08T12:02:00Z",
+      "end": "2025-06-08T12:22:00Z"
+    },
+    {
+      "corporation_id": 98715582,
+      "start": "2025-06-08T12:22:00Z",
+      "end": "2025-06-08T12:31:00Z"
+    },
+    {
+      "corporation_id": 98779710,
+      "start": "2025-06-08T12:31:00Z",
+      "end": "2025-06-08T12:56:00Z"
+    },
+    {
+      "corporation_id": 98715582,
+      "start": "2025-06-08T12:56:00Z",
+      "end": "2025-09-06T10:52:00Z"
+    },
+    {
+      "corporation_id": 1000167,
+      "start": "2025-09-06T10:52:00Z",
+      "end": "2025-09-26T06:47:00Z"
+    },
+    {
+      "corporation_id": 98598483,
+      "start": "2025-09-26T06:47:00Z",
+      "end": "2026-02-01T09:33:00Z"
+    },
+    {
+      "corporation_id": 98825114,
+      "start": "2026-02-01T09:33:00Z",
+      "end": "2026-11-26T16:34:00Z"
+    },
+    {
+      "corporation_id": 1000167,
+      "start": "2026-11-26T16:34:00Z",
+      "end": null
+    }
+  ],
+  "fetched_at": "2026-11-30",
+  "person": {
+    "cn_name": "01",
+    "aliases": [
+      "洞幺"
+    ],
+    "epithet": "换号比换联盟勤，天宫还没散人先飞。",
+    "tags": [
+      "00区",
+      "CEO",
+      "联盟管理"
+    ],
+    "radar": {
+      "version": 1,
+      "reviewedAt": "2026-11-30T08:45:00Z",
+      "verdict": "打大仗肯出泰坦超旗，换号换盟也一样干脆。",
+      "axes": {
+        "shenren": {
+          "tier": "B",
+          "reason": "贴吧多帖指称其与王答答账号共享、借Euphoria搞RMT且屡番成批停更另起新号顶替CEO，风声紧时先弃天宫另投自由之翼；争议鲜明但尚无官方实锤，评B。",
+          "sources": [
+            {
+              "label": "贴吧反讽Euphoria招新帖",
+              "url": "https://tieba.baidu.com/p/11183331393"
+            },
+            {
+              "label": "贴吧讽刺E0 CEO封号帖",
+              "url": "https://tieba.baidu.com/p/11216242864"
+            }
+          ]
+        },
+        "combat": {
+          "tier": "B",
+          "reason": "主号及已确认小号累计击杀数千，含泰坦与超旗驾驶员角色，跨M2-XFE、X47L-Q、兰多恩、T8T-RA等多场大战持续多号参战，属资深主力战斗员。",
+          "sources": [
+            {
+              "label": "Allerria Allerria zKillboard",
+              "url": "https://zkillboard.com/character/2112775011/"
+            },
+            {
+              "label": "Amaterasu Aya zKillboard",
+              "url": "https://zkillboard.com/character/2124595074/"
+            }
+          ]
+        },
+        "command": {
+          "tier": "D",
+          "reason": "现有记录未见Monitor指挥履历或zKB FC标注，军团CEO与联盟盟主身份不计入舰队指挥，按常人基准评D。",
+          "sources": [
+            {
+              "label": "Allerria Allerria zKillboard",
+              "url": "https://zkillboard.com/character/2112775011/"
+            }
+          ]
+        },
+        "charisma": {
+          "tier": "D",
+          "reason": "社区讨论集中在贴吧对其RMT与频繁换号的调侃，未见B站或贴吧稳定拥趸与跨圈人气，按常人基准评D。",
+          "sources": [
+            {
+              "label": "贴吧反讽Euphoria招新帖",
+              "url": "https://tieba.baidu.com/p/11183331393"
+            }
+          ]
+        },
+        "politics": {
+          "tier": "B",
+          "reason": "创立并执掌近两百人军团Euphoria.，2026年8月拉起天宫联盟出任盟主，旋即在局势转紧时将自家军团迁入自由之翼，具备实际组织操盘经历。",
+          "sources": [
+            {
+              "label": "Euphoria. ESI 军团信息",
+              "url": "https://esi.evetech.net/latest/corporations/98825114/"
+            },
+            {
+              "label": "贴吧天宫与E0讨论",
+              "url": "https://tieba.baidu.com/p/11106341036"
+            }
+          ]
+        },
+        "wealth": {
+          "tier": "A",
+          "reason": "跨已确认小号（CC Alleria、AltriaPendragon）持有并驾驶复数泰坦，另配超旗驾驶员号，触发复数泰坦保底A档，且兼任近两百人军团CEO与天宫盟主。",
+          "sources": [
+            {
+              "label": "CC Alleria zKillboard",
+              "url": "https://zkillboard.com/character/2113194423/"
+            },
+            {
+              "label": "AltriaPendragon zKillboard",
+              "url": "https://zkillboard.com/character/2112824648/"
+            }
+          ]
+        }
+      }
+    },
+    "alignment": {
+      "code": "CN",
+      "note": "拉起天宫当盟主转头先带团跑路，老号成批熄火就现建新号顶 CEO。"
+    }
+  },
+  "identity": {
+    "version": 1,
+    "alts": [
+      {
+        "id": 2124595045,
+        "name": "Luminous Ayaa",
+        "sources": [
+          "materials-dongyao-01.json"
+        ]
+      },
+      {
+        "id": 2124596892,
+        "name": "Luminous Aya",
+        "sources": [
+          "materials-dongyao-01.json"
+        ]
+      },
+      {
+        "id": 2124595074,
+        "name": "Amaterasu Aya",
+        "sources": [
+          "materials-dongyao-01.json"
+        ]
+      },
+      {
+        "id": 2123416041,
+        "name": "Victor Ven Doom",
+        "sources": [
+          "materials-dongyao-01.json"
+        ]
+      },
+      {
+        "id": 2113194423,
+        "name": "CC Alleria",
+        "sources": [
+          "materials-dongyao-01.json"
+        ]
+      },
+      {
+        "id": 2123236313,
+        "name": "XANTARE",
+        "sources": [
+          "materials-dongyao-01.json"
+        ]
+      },
+      {
+        "id": 2122139681,
+        "name": "Holy YoYo",
+        "sources": [
+          "materials-dongyao-01.json"
+        ]
+      },
+      {
+        "id": 2112824648,
+        "name": "AltriaPendragon",
+        "sources": [
+          "materials-dongyao-01.json"
+        ]
+      }
+    ]
+  }
+}

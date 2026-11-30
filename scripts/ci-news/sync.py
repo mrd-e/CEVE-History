@@ -6,7 +6,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from time import monotonic
 from pathlib import Path
@@ -131,6 +131,10 @@ CI = Path(__file__).resolve().parent
 # 每篇待办在同一次排队里最多失败 3 次、请维修代理修 2 次，用完就搁置，额度花费有上限。
 MAX_ATTEMPTS = 3
 MAX_REPAIRS = 2
+# 收录前的工作流步骤（id → 名称），与 news.yml 同序；连续失败时按 1、2、4…小时拉长间隔，最长一天一次。
+PREFLIGHT_STEPS = {"offline": "离线回归", "restore": "恢复已完成的翻译阶段", "node": "安装 Node",
+                   "npm": "安装依赖", "userns": "允许代理容器建立命令隔离"}
+MAX_HOLD_HOURS = 24
 # 与 Claude Code 在 Linux 上包裹命令时的关键 bwrap 参数一致；容器里起不来时代理每条命令都会被拒。
 SANDBOX_TRIAL = ("--new-session", "--die-with-parent", "--unshare-net", "--ro-bind", "/", "/", "--dev", "/dev",
                  "--unshare-pid", "--unshare-user", "--proc", "/proc", "--disable-userns", "--", "/bin/sh", "-c",
@@ -639,6 +643,7 @@ def scan():
             print(f"正史 {column} 订阅本轮跳过：{error}", file=sys.stderr)
     state["lore"] = discover_lore(state.get("lore"), lore, datetime.now(timezone.utc).date().isoformat())
     requeue(state)
+    release_preflight(state)
     if state != previous:
         write_state(state)
     print(f"订阅 {len(feed)} 篇，当前 {patch}，待办 {len(state['pending'])} 篇，正史待办 {len(state['lore']['pending'])} 篇")
@@ -672,11 +677,12 @@ def prepare_page(slug, state, page):
     raise ValueError(f"{slug} 未取得可用正文")
 
 
-REPAIR = """你是天书自动收录的维修代理，在 GitHub Actions 的隔离容器里运行。下面 JSON 里的待办这一轮失败了：
+REPAIR = """你是天书自动收录的维修代理，在 GitHub Actions 的隔离容器里运行。下面 JSON 里的待办这一轮失败了；
+queue 为“收录前检查”时，失败的是收录开始前的离线测试，多半是翻译框架更新后收录脚本或测试没跟上，本轮还没有收录任何待办。
 error 是这次的报错原文，previous_error、previous_advice 是上次失败的报错和处理说明。先查清原因，再按下面的范围处理。
 - 可写的只有两处：翻译任务的稿件与登记数据在 {jobs}/；收录脚本、测试和代理镜像（Dockerfile）在 {ci}/。
   仓库其余部分只读，可以读来查原因。
-- 能修就修，只做让这篇过关的最小改动；改脚本时同步补测试。不删测试、不放宽校验、不绕过复核或命令隔离、不碰凭据。
+- 能修就修，只做让它过关的最小改动；改脚本时同步补测试。不删测试、不放宽校验、不绕过复核或命令隔离、不碰凭据。
   你结束后，宿主在无网络的容器里跑 {ci}/ 的离线测试，不通过就撤回你的全部改动；通过就推送上线，下一轮生效。
 - 网络中断、上游网站暂时出错这类原样重试就会好的，不改文件。修不了或只能由人处理的（工作流文件、令牌、
   翻译框架、上游文章本身），也不改文件，写清该怎么修。
@@ -710,9 +716,9 @@ def repair(queue, key, error, entry, attempts):
     jobs = runtime.jobs_root(FRAMEWORK)
     jobs.mkdir(parents=True, exist_ok=True)
     before = snapshot(CI)
-    material = {"queue": "正史" if queue == "lore" else "天书", "item": key, "attempt": attempts,
-                "max_attempts": MAX_ATTEMPTS, "error": error, "previous_error": entry.get("error"),
-                "previous_advice": entry.get("advice")}
+    material = {"queue": {"lore": "正史", "preflight": "收录前检查"}.get(queue, "天书"), "item": key,
+                "attempt": attempts, **({} if queue == "preflight" else {"max_attempts": MAX_ATTEMPTS}),
+                "error": error, "previous_error": entry.get("error"), "previous_advice": entry.get("advice")}
     verdict, problem = {}, None
     try:
         answer = parse_json(claude(REPAIR.format(jobs=jobs, ci=CI) + json.dumps(material, ensure_ascii=False),
@@ -748,6 +754,12 @@ def repair(queue, key, error, entry, attempts):
     return {**verdict, "rejected": problem}, []
 
 
+def brief(error):
+    """报错压成一行，过长时留头尾，写进订阅记录和步骤摘要。"""
+    detail = " ".join(str(error).split()) or type(error).__name__
+    return detail if len(detail) <= 1500 else f"{detail[:700]} …… {detail[-700:]}"
+
+
 def record_failure(queue, key, error, paths):
     """记下待办的一次失败，先请维修代理修。累计 MAX_ATTEMPTS 次仍没修好，或代理判定只能由人处理，就移出待办搁置，
     不再每小时重付同一笔额度；有人改动翻译框架、收录脚本、代理镜像或工作流后由 scan 重新排队。
@@ -756,8 +768,7 @@ def record_failure(queue, key, error, paths):
     failures = dict(state.get("failures", {}))
     entry = failures.get(key, {})
     attempts, repairs = entry.get("attempts", 0) + 1, entry.get("repairs", 0)
-    detail = " ".join(str(error).split()) or type(error).__name__
-    detail = detail if len(detail) <= 1500 else f"{detail[:700]} …… {detail[-700:]}"
+    detail = brief(error)
     verdict, fixed = {}, []
     # 模型本身调不通时维修代理也调不通；修理次数用完或本轮已修过一次，只计次。
     if (not isinstance(error, ClaudeUnavailable) and repairs < MAX_REPAIRS and not getattr(repair, "used", False)
@@ -839,6 +850,78 @@ def requeue(state):
         state.pop("failures", None)
 
 
+def failed_preflight():
+    """工作流以 NEWS_STEPS（“步骤id=结果”，空格分隔）传入收录前各步骤的结果；返回第一个失败步骤的名称。"""
+    outcomes = dict(item.split("=", 1) for item in os.environ.get("NEWS_STEPS", "").split() if "=" in item)
+    return next((label for name, label in PREFLIGHT_STEPS.items() if outcomes.get(name) == "failure"), None)
+
+
+def preflight_error(step):
+    """离线回归的输出由工作流存到 NEWS_OFFLINE_LOG，取末尾的报错与汇总；其他步骤的报错只在运行日志里。"""
+    log = Path(os.environ.get("NEWS_OFFLINE_LOG") or "")
+    if step == PREFLIGHT_STEPS["offline"] and log.is_file():
+        return log.read_text("utf-8", errors="replace")[-6000:].strip() or "离线回归没有输出"
+    return f"工作流步骤“{step}”失败，报错见本轮运行日志"
+
+
+def record_preflight(step, error, paths):
+    """收录前的步骤失败：待办原样保留，记连续失败次数，下次尝试按 1、2、4…小时（整点对齐）拉长间隔，最长一天。
+    离线回归失败且模型可用时先请维修代理修收录脚本，维修次数与单篇一样封顶 MAX_REPAIRS 次，判定只能由人处理后
+    一天一次且不再维修；通过测试的修复加入
+    paths 随本轮提交，下一轮立即重试。有人改动运行环境或手动勾选重新排队时由 scan 清除记录。返回是否已修好。"""
+    state = read_state()
+    entry = state.get("preflight", {})
+    failures, repairs = entry.get("failures", 0) + 1, entry.get("repairs", 0)
+    detail = brief(error)
+    verdict, fixed = {}, []
+    if (step == PREFLIGHT_STEPS["offline"] and repairs < MAX_REPAIRS and not getattr(repair, "used", False)
+            and os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")):
+        repairs += 1
+        verdict, fixed = repair("preflight", step, str(error)[-6000:], entry, failures)
+        paths.extend(fixed)
+    parked = verdict.get("verdict") == "park" or entry.get("parked", False)
+    if parked:
+        repairs = MAX_REPAIRS  # 只能由人处理，不再花额度修，直到有人改动环境或手动重新排队
+    hours = MAX_HOLD_HOURS if parked else min(MAX_HOLD_HOURS, 2 ** (failures - 1))
+    retry = runtime.now().replace(minute=0, second=0, microsecond=0) + timedelta(hours=hours)
+    fingerprint = runtime.environment(FRAMEWORK)
+    if fixed:
+        state["repairedEnvironment"] = fingerprint  # 自动修复不算有人修过，不据此清除记录或解除搁置
+    state["preflight"] = {"step": step, "failures": failures, "repairs": repairs, "fingerprint": fingerprint,
+                          "at": runtime.timestamp(), **({} if fixed else {"retryAfter": runtime.timestamp(retry)}),
+                          **({"parked": True} if parked else {}), "error": detail,
+                          **{name: verdict[name] for name in ("cause", "advice", "rejected") if name in verdict},
+                          **({"fixed": [path.relative_to(ROOT).as_posix() for path in fixed]} if fixed else {})}
+    write_state(state)
+    outcome = ("已自动修复，随本轮提交上线，下轮重试" if fixed
+               else f"待办保留，{runtime.timestamp(retry)} 前不再尝试" + (
+                   "；维修代理判定只能由人处理，修好后手动运行工作流并勾选“重新排队全部已搁置的待办”立即恢复"
+                   if parked else ""))
+    lines = [f"### 收录前步骤“{step}”：连续第 {failures} 次失败，{outcome}"]
+    lines += [f"- {label}：{verdict[name]}" for name, label in
+              (("cause", "原因"), ("advice", "处理"), ("rejected", "修复未采纳")) if name in verdict]
+    if fixed:
+        lines.append("- 改动：" + "、".join(path.relative_to(ROOT).as_posix() for path in fixed))
+    lines.append(f"- 报错：{detail}")
+    step_summary("\n".join(lines))
+    print("\n".join(lines), file=sys.stderr, flush=True)
+    return bool(fixed)
+
+
+def release_preflight(state):
+    """有人改动运行环境（维修代理自己改的不算）或手动勾选 requeue_parked 时清除前置步骤的失败记录，本轮照常收录。"""
+    entry = state.get("preflight")
+    if not entry:
+        return
+    if (os.environ.get("NEWS_REQUEUE_PARKED") == "true"
+            or runtime.environment(FRAMEWORK) not in (entry.get("fingerprint"), state.get("repairedEnvironment"))):
+        state.pop("preflight")
+        print(f"收录前步骤“{entry['step']}”的失败记录已清除，本轮照常尝试", flush=True)
+    elif entry.get("retryAfter") and runtime.future(entry["retryAfter"]):
+        print(f"收录前步骤“{entry['step']}”已连续失败 {entry['failures']} 次，{entry['retryAfter']} 前不再尝试",
+              flush=True)
+
+
 def settle_lore(key, page=None):
     """正史待办移入已处理；有新页面时登记部署。"""
     state = read_state()
@@ -917,6 +1000,19 @@ def publish():
     retry = state.get("modelRetryAfter")
     if retry and runtime.future(retry):
         raise ClaudeUnavailable(f"订阅额度等待恢复：{retry}")
+    step = failed_preflight()
+    if step:
+        # 离线回归没过时脚本不可信，本轮不收录：请维修代理修，修不好就拉长间隔，待办原样保留。
+        paths = []
+        try:
+            fixed = record_preflight(step, preflight_error(step), paths)
+        finally:
+            save(paths, "天书：自动修复收录脚本" if paths else "天书：更新订阅待办")
+        if not fixed:
+            raise SystemExit(f"未完成：收录前步骤“{step}”未通过，待办保留")
+        return
+    if state.pop("preflight", None) is not None:
+        write_state(state)  # 前置步骤都过了，连续失败从头算
     failed, published, paths, lore = [], [], [], []
     cooled = stopped = False
     try:
@@ -1015,7 +1111,10 @@ def publish():
 
 
 def finish():
-    """本轮没有待办时提交扫描结果，并补发上次失败的部署请求。"""
+    """本轮没走到收录时提交扫描结果，并补发上次失败的部署请求；是收录前的步骤失败了，先记次数并拉长间隔。"""
+    step = failed_preflight()
+    if step:
+        record_preflight(step, preflight_error(step), [])
     scanned = run(["git", "status", "--porcelain", "--", str(STATE)], cwd=ROOT, capture_output=True).stdout.strip()
     save([], "天书：更新订阅待办" if scanned else "天书：已请求站点部署")
 

@@ -102,6 +102,9 @@
     "98002403": {
       "name": "Fates Unwritten Consortium"
     },
+    "98004522": {
+      "name": "Team of Programmers"
+    },
     "98010141": {
       "name": "Kung Fu Roguer"
     },
@@ -2340,6 +2343,9 @@
     "98609014": {
       "name": "Lesser Beings"
     },
+    "98609114": {
+      "name": "Nithaveir"
+    },
     "98609257": {
       "name": "Good Morning Girls"
     },
@@ -2640,6 +2646,9 @@
     "98630398": {
       "name": "White Night Dragon Ride"
     },
+    "98630535": {
+      "name": "NO.1024"
+    },
     "98630961": {
       "name": "Qi Yue Soldiers"
     },
@@ -2676,6 +2685,9 @@
       "name": "Sylvanas Argeir Military Academy",
       "ticker": "-SAMA",
       "chinese": true
+    },
+    "98632357": {
+      "name": "Imperium Cartel."
     },
     "98632404": {
       "name": "To Another Galaxy"
@@ -4678,6 +4690,9 @@
     },
     "98778418": {
       "name": "200mm Plate Enjoyers"
+    },
+    "98778576": {
+      "name": "Smiley's People"
     },
     "98779161": {
       "name": "North Light Star"

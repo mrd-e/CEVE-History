@@ -15,7 +15,9 @@ import sync
 os.environ.pop("CLAUDE_CODE_OAUTH_TOKEN", None)  # 失败路径会请维修代理；离线测试不许真的调用模型
 
 
-class FailureBudgetTests(unittest.TestCase):
+class StateCase(unittest.TestCase):
+    """临时仓库与订阅状态；维修代理用假回答，不调用模型。"""
+
     def setUp(self):
         stack = ExitStack()
         self.addCleanup(stack.close)
@@ -43,6 +45,22 @@ class FailureBudgetTests(unittest.TestCase):
         parked = sync.record_failure(queue, key, error or ValueError("复核未通过"), paths)
         return parked, paths, sync.read_state()
 
+    def agent(self, verdict, edit=None, item="a"):
+        def answer(prompt, **options):
+            self.assertTrue(options.get("workspace"))
+            self.assertIn(str(self.ci), prompt)
+            self.assertEqual(json.loads(prompt.rsplit("\n", 1)[-1])["item"], item)
+            if edit:
+                edit()
+            return json.dumps(verdict, ensure_ascii=False)
+        return patch.object(sync, "claude", side_effect=answer)
+
+    def edit_scripts(self):
+        (self.ci / "sync.py").write_text("新脚本", "utf-8")
+        (self.ci / "test_new.py").write_text("新测试", "utf-8")
+
+
+class FailureBudgetTests(StateCase):
     def test_without_repair_three_failures_park_and_only_outside_changes_requeue(self):
         self.assertFalse(self.fail()[0])
         self.assertFalse(self.fail()[0])
@@ -104,20 +122,6 @@ class FailureBudgetTests(unittest.TestCase):
         state = sync.read_state()
         sync.clear_failure(state, "a")
         self.assertNotIn("failures", state)
-
-    def agent(self, verdict, edit=None):
-        def answer(prompt, **options):
-            self.assertTrue(options.get("workspace"))
-            self.assertIn(str(self.ci), prompt)
-            self.assertEqual(json.loads(prompt.rsplit("\n", 1)[-1])["item"], "a")
-            if edit:
-                edit()
-            return json.dumps(verdict, ensure_ascii=False)
-        return patch.object(sync, "claude", side_effect=answer)
-
-    def edit_scripts(self):
-        (self.ci / "sync.py").write_text("新脚本", "utf-8")
-        (self.ci / "test_new.py").write_text("新测试", "utf-8")
 
     def test_tested_script_fix_is_kept_for_the_run_commit(self):
         with patch.dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN="t"), \
@@ -226,6 +230,144 @@ class FailureBudgetTests(unittest.TestCase):
             with self.assertRaises(KeyError):
                 sync.publish()
         self.assertEqual(sync.read_state()["failures"]["a"]["attempts"], 1)
+
+
+class PreflightTests(StateCase):
+    """收录前的工作流步骤失败：待办保留，连续失败拉长间隔；离线回归失败先请维修代理。"""
+
+    OFFLINE = sync.PREFLIGHT_STEPS["offline"]
+
+    def setUp(self):
+        super().setUp()
+        log = self.root / "offline-tests.log"
+        log.write_text("FAIL: test_review_gate\nKeyError: 'delivery'\nFAILED (errors=1)\n", "utf-8")
+        clock = sync.datetime(2026, 11, 28, 9, 7, 30, tzinfo=sync.timezone.utc)
+        for patcher in (patch.object(sync.runtime, "now", return_value=clock),
+                        patch.dict(os.environ, NEWS_OFFLINE_LOG=str(log))):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        os.environ.pop("NEWS_STEPS", None)  # patch.dict 退出时还原
+
+    def preflight(self, step=OFFLINE):
+        paths = []
+        fixed = sync.record_preflight(step, sync.preflight_error(step), paths)
+        return fixed, paths, sync.read_state()
+
+    def test_repeated_failures_keep_pending_and_back_off_to_one_day(self):
+        holds = []
+        for _ in range(7):
+            fixed, _, state = self.preflight()
+            holds.append(state["preflight"]["retryAfter"])
+        self.assertFalse(fixed)
+        self.assertEqual(holds, [f"2026-11-{day}T{hour}:00:00Z" for day, hour in (
+            ("28", "10"), ("28", "11"), ("28", "13"), ("28", "17"), ("29", "01"), ("29", "09"), ("29", "09"))])
+        self.assertEqual((state["pending"], state["lore"]["pending"]), (["a", "b"], ["chronicles/x"]))
+        self.assertEqual(state["preflight"]["failures"], 7)
+        self.assertIn("KeyError: 'delivery'", state["preflight"]["error"])
+        self.assertIn("连续第 7 次失败", self.summary.read_text("utf-8"))
+
+    def test_offline_failure_is_repaired_and_the_fix_lifts_the_hold(self):
+        with patch.dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN="t"), \
+                self.agent({"verdict": "fixed", "cause": "框架改了交付字段"}, self.edit_scripts, item=self.OFFLINE) as agent, \
+                patch.object(sync, "offline_tests", return_value=None):
+            fixed, paths, state = self.preflight()
+        self.assertTrue(fixed)
+        self.assertEqual(sorted(p.name for p in paths), ["sync.py", "test_new.py"])
+        material = json.loads(agent.call_args.args[0].rsplit("\n", 1)[-1])
+        self.assertEqual(material["queue"], "收录前检查")
+        self.assertIn("KeyError: 'delivery'", material["error"])
+        self.assertNotIn("retryAfter", state["preflight"])
+        self.assertEqual(state["repairedEnvironment"], "F0")
+        sync.release_preflight(state)
+        self.assertIn("preflight", state)  # 维修代理自改的环境不清记录，修理次数照常累计
+
+    def test_repairs_are_capped_and_park_waits_a_day_without_more_repairs(self):
+        with patch.dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN="t"), \
+                self.agent({"verdict": "park", "advice": "翻译框架接口坏了"}, item=self.OFFLINE) as agent:
+            _, _, state = self.preflight()
+            self.assertEqual(state["preflight"]["retryAfter"], "2026-11-29T09:00:00Z")
+            sync.repair.used = False
+            _, _, state = self.preflight()
+            self.assertEqual(agent.call_count, 1)
+            self.assertEqual(state["preflight"]["retryAfter"], "2026-11-29T09:00:00Z")  # 仍是一天一次
+        self.environment = "F1"  # 有人改过环境：记录清除，修理次数重给
+        state = sync.read_state()
+        sync.release_preflight(state)
+        sync.write_state(state)
+        with patch.dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN="t"), self.agent({"verdict": "retry"}, item=self.OFFLINE) as agent:
+            for _ in range(3):
+                sync.repair.used = False
+                self.preflight()
+            self.assertEqual(agent.call_count, sync.MAX_REPAIRS)
+
+    def test_other_steps_are_counted_without_repair(self):
+        with patch.dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN="t"), \
+                patch.object(sync, "claude", side_effect=AssertionError("依赖安装失败不请维修代理")):
+            _, _, state = self.preflight(sync.PREFLIGHT_STEPS["npm"])
+        self.assertEqual(state["preflight"]["step"], "安装依赖")
+        self.assertIn("运行日志", state["preflight"]["error"])
+
+    def test_scan_clears_the_record_after_outside_change_or_manual_requeue(self):
+        self.preflight()
+        state = sync.read_state()
+        sync.release_preflight(state)
+        self.assertIn("preflight", state)
+        with patch.dict(os.environ, NEWS_REQUEUE_PARKED="true"):
+            sync.release_preflight(state)
+        self.assertNotIn("preflight", state)
+        self.preflight()
+        state = sync.read_state()
+        self.environment = "F2"
+        sync.release_preflight(state)
+        self.assertNotIn("preflight", state)
+
+    def test_publish_skips_collection_when_offline_tests_failed(self):
+        fix = sync.CI / "sync.py"
+        cases = (({"verdict": "retry"}, [], "天书：更新订阅待办", True),
+                 ({"verdict": "fixed"}, [fix], "天书：自动修复收录脚本", False))
+        for verdict, fixed, message, raises in cases:
+            with self.subTest(verdict=verdict), patch.dict(os.environ, NEWS_STEPS="offline=failure"), \
+                    patch.object(sync, "repair", return_value=(verdict, fixed), used=False), \
+                    patch.dict(os.environ, CLAUDE_CODE_OAUTH_TOKEN="t"), \
+                    patch.object(sync, "prepare_page", side_effect=AssertionError("脚本没过测试，不收录")), \
+                    patch.object(sync, "publish_lore", side_effect=AssertionError("脚本没过测试，不收录")), \
+                    patch.object(sync, "save") as save:
+                if raises:
+                    with self.assertRaises(SystemExit):
+                        sync.publish()
+                else:
+                    sync.publish()
+                save.assert_called_once_with(fixed, message)
+                self.assertEqual(sync.read_state()["pending"], ["a", "b"])
+
+    def test_publish_after_passing_steps_resets_the_count(self):
+        self.preflight()
+        with patch.dict(os.environ, NEWS_STEPS="offline=success"), patch.object(sync, "publish_lore", return_value=False), \
+                patch.object(sync, "save"):
+            state = sync.read_state()
+            state["pending"] = []
+            sync.write_state(state)
+            sync.publish()
+        self.assertNotIn("preflight", sync.read_state())
+
+    def test_finish_records_the_first_failed_step(self):
+        steps = "offline=success restore=failure node=skipped npm=skipped userns=skipped"
+        with patch.dict(os.environ, NEWS_STEPS=steps), patch.object(sync, "save") as save, \
+                patch.object(sync, "run", return_value=subprocess.CompletedProcess([], 0, " M state.json", "")):
+            sync.finish()
+        self.assertEqual(sync.read_state()["preflight"]["step"], "恢复已完成的翻译阶段")
+        save.assert_called_once_with([], "天书：更新订阅待办")
+        with patch.dict(os.environ, NEWS_STEPS="offline=skipped restore=skipped"), patch.object(sync, "save"), \
+                patch.object(sync, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            sync.finish()
+        self.assertEqual(sync.read_state()["preflight"]["failures"], 1)  # 没走到前置步骤不算失败
+
+    def test_step_ids_match_the_workflow(self):
+        workflow = (Path(__file__).resolve().parents[2] / ".github/workflows/news.yml").read_text("utf-8")
+        ids = [line.split(":", 1)[1].strip() for line in workflow.splitlines() if line.strip().startswith("id: ")]
+        self.assertEqual([name for name in ids if name in sync.PREFLIGHT_STEPS], list(sync.PREFLIGHT_STEPS))
+        for name in sync.PREFLIGHT_STEPS:
+            self.assertIn(f"{name}=${{{{ steps.{name}.outcome }}}}", workflow)
 
 
 class AgentContainerTests(unittest.TestCase):

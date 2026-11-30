@@ -38,3 +38,16 @@ test('天书每轮只在收尾提交一次：收录开始后由收录提交，�
   assert.match(finish, /GH_TOKEN: \$\{\{ github\.token \}\}/);
   assert.doesNotMatch(news, /sync\.py deploy/);
 });
+
+test('收录时离线回归失败交给收录步骤请维修代理，样文测试与站点发布照常失败即停', () => {
+  const news = readFileSync(new URL('../.github/workflows/news.yml', import.meta.url), 'utf8');
+  const deploy = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  const steps = news.split(/\n\s*- (?=name:|uses:|if:|run:)/);
+  const offline = steps.find(step => step.includes('python -m unittest discover'));
+  assert.match(offline, /continue-on-error: \$\{\{ inputs\.test_translation != true \}\}/);
+  assert.match(offline, /set -o pipefail/);
+  for (const command of ['sync.py publish', 'sync.py finish']) {
+    assert.match(steps.find(step => step.includes(command)), /NEWS_STEPS:[^\n]*\n?[^\n]*offline=\$\{\{ steps\.offline\.outcome \}\}/);
+  }
+  assert.doesNotMatch(deploy, /continue-on-error/);
+});

@@ -1,0 +1,132 @@
+{
+  "id": 2114223212,
+  "name": "KG YN",
+  "birthday": "2018-06-18T07:38:29Z",
+  "corporation_id": 98540583,
+  "affiliation": {
+    "corporation_id": 98540583,
+    "alliance_id": 99003581,
+    "left_at": null
+  },
+  "history": [
+    {
+      "corporation_id": 1000167,
+      "start": "2018-06-18T07:38:00Z",
+      "end": "2019-12-10T06:34:00Z"
+    },
+    {
+      "corporation_id": 98609114,
+      "start": "2019-12-10T06:34:00Z",
+      "end": "2020-02-02T12:03:00Z"
+    },
+    {
+      "corporation_id": 1000014,
+      "start": "2020-02-02T12:03:00Z",
+      "end": "2020-02-03T10:01:00Z"
+    },
+    {
+      "corporation_id": 98540583,
+      "start": "2020-02-03T10:01:00Z",
+      "end": "2025-05-14T00:31:00Z"
+    },
+    {
+      "corporation_id": 1000167,
+      "start": "2025-05-14T00:31:00Z",
+      "end": "2026-03-07T06:20:00Z"
+    },
+    {
+      "corporation_id": 98540583,
+      "start": "2026-03-07T06:20:00Z",
+      "end": null
+    }
+  ],
+  "fetched_at": "2026-11-30",
+  "person": {
+    "cn_name": "KG YN",
+    "aliases": [
+      "KGYN1"
+    ],
+    "epithet": "镜头焊死舰桥，嘴炮随时出舱",
+    "tags": [
+      "FRT",
+      "00区",
+      "B站",
+      "黑隐"
+    ],
+    "alignment": {
+      "code": "NN"
+    },
+    "radar": {
+      "version": 1,
+      "reviewedAt": "2026-11-30T08:02:00Z",
+      "verdict": "随队按炮、会后剪片，评论区另有一套值守。",
+      "axes": {
+        "combat": {
+          "tier": "C",
+          "reason": "有两千余次参与击杀，常规舰队与黑隐均有稳定实战积累，主要是随队作战。",
+          "sources": [
+            {
+              "label": "角色战斗记录",
+              "url": "https://zkillboard.com/character/2114223212/"
+            }
+          ]
+        },
+        "command": {
+          "tier": "D",
+          "reason": "本人以随队F1和记录会战定位，现有材料没有实际带队依据。",
+          "sources": [
+            {
+              "label": "角色公开简介",
+              "url": "https://evewho.com/character/2114223212"
+            }
+          ]
+        },
+        "charisma": {
+          "tier": "C",
+          "reason": "持续投稿会战，有百余粉丝和稳定战友互动，属于小圈子里有人追着看的作者。",
+          "sources": [
+            {
+              "label": "B站频道",
+              "url": "https://space.bilibili.com/12141214/"
+            }
+          ]
+        },
+        "politics": {
+          "tier": "D",
+          "reason": "以随队战斗与视频创作为主，未有组织治理或外交任职材料。",
+          "sources": [
+            {
+              "label": "角色公开资料",
+              "url": "https://evewho.com/character/2114223212"
+            }
+          ]
+        },
+        "wealth": {
+          "tier": "C",
+          "reason": "常规与救世级、寡妇级黑隐实战说明有一定战备消费能力；不把舰队战果当个人财产。",
+          "sources": [
+            {
+              "label": "角色战斗记录",
+              "url": "https://zkillboard.com/character/2114223212/"
+            }
+          ]
+        },
+        "shenren": {
+          "tier": "C",
+          "reason": "黑隐值守片下亲自回嘴叫人来砸伞，属于轻微阵营口角。",
+          "sources": [
+            {
+              "label": "黑隐值守评论",
+              "url": "https://www.bilibili.com/video/BV19tNc66EPB/"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "identity": {
+    "version": 1,
+    "alts": [],
+    "accounts": {}
+  }
+}
