@@ -25,7 +25,8 @@
     "get-your-skins-in-space-for-less-plex",
     "crimson-harvest-open-the-bloodgates",
     "gm-week-is-upon-us",
-    "black-friday-deals"
+    "black-friday-deals",
+    "winter-nexus-returns-on-8-december"
   ],
   "feed": [
     "winter-nexus-returns-on-8-december",
@@ -37,9 +38,7 @@
     "25-off-omega-free-black-friday-skins",
     "alliance-tournament-xxii-wrap-up"
   ],
-  "pending": [
-    "winter-nexus-returns-on-8-december"
-  ],
+  "pending": [],
   "patch": "patch-notes-version-24-02",
   "observed": "f44a9dcceb5adf827dc15063566d7762c1df12e5b819739961b6bff6be99584a",
   "sections": {
@@ -124,6 +123,5 @@
       "new-eden-news/scope-live-azdaja-redoubt-strike-destruction-aftermath-tetrimon-victorious-and-valkanir-out"
     ],
     "pending": []
-  },
-  "modelRetryAfter": "2026-12-03T16:40:00Z"
+  }
 }
