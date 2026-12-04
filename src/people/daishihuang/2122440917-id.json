@@ -36,35 +36,34 @@
     "alts": [],
     "accounts": {},
     "zkb": {
-      "kills": 755,
+      "kills": 761,
       "lost": 265,
-      "isk_destroyed": 1307705231880,
-      "last_active": "2026-10",
-      "as_of": "2026-10-23"
+      "isk_destroyed": 1308112082375,
+      "last_active": "2026-11",
+      "as_of": "2026-12-03"
     }
   },
   "person": {
     "cn_name": "呆始皇",
     "aliases": [],
-    "epithet": "天天喊打钱，一张永封带走一串总监",
+    "epithet": "被判永封刚盖棺凉透，一个半月后又上线摆摊",
     "tags": [
       "00区",
       "D.C",
       "FC",
-      "CEO",
-      "RMT"
+      "CEO"
     ],
     "radar": {
       "version": 1,
-      "reviewedAt": "2026-11-14T09:05:00Z",
-      "verdict": "皇帝收情报，CCP收账号。",
+      "reviewedAt": "2026-12-03T10:15:00Z",
+      "verdict": "刚被CCP永封贴上封条，一个半月后又放出来改名片摆摊。",
       "axes": {
         "shenren": {
-          "tier": "B",
-          "reason": "CCP明确以RMT永久封禁，属于真实违规行为。",
+          "tier": "C",
+          "reason": "因RMT永封弹窗引发社区轩然大波，一个半月后又获解封，留下一场大乌龙风波。",
           "sources": [
             {
-              "label": "呆始皇的公开简介与封禁记录",
+              "label": "呆始皇的公开简介与封禁解封记录",
               "url": "https://tieba.baidu.com/p/11105891458"
             }
           ]
@@ -111,10 +110,10 @@
         },
         "wealth": {
           "tier": "D",
-          "reason": "收购情报与RMT封禁不自动说明产业规模。",
+          "reason": "名片收购情报，曾吃永封又获解封，均不自动说明产业规模。",
           "sources": [
             {
-              "label": "呆始皇的公开简介与封禁记录",
+              "label": "呆始皇的公开简介与封禁解封记录",
               "url": "https://tieba.baidu.com/p/11105891458"
             }
           ]
@@ -123,7 +122,7 @@
     },
     "alignment": {
       "code": "CN",
-      "note": "带队打泰坦、简介摆摊收情报还喊打钱，最后被CCP以RMT永封。"
+      "note": "带队打泰坦、名片喊打钱收情报，吃了永封一个半月又放出来续摊。"
     }
   }
 }

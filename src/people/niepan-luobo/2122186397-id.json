@@ -98,9 +98,10 @@
         "zkb": {
           "kills": 1040,
           "lost": 227,
-          "isk_destroyed": 1301706975442,
+          "isk_destroyed": 1301706975623,
           "last_active": "2026-10",
-          "as_of": "2026-10-23"
+          "as_of": "2026-12-04",
+          "fc": null
         }
       },
       {
@@ -112,9 +113,10 @@
         "zkb": {
           "kills": 235,
           "lost": 129,
-          "isk_destroyed": 40639445339,
+          "isk_destroyed": 40639445396,
           "last_active": "2026-10",
-          "as_of": "2026-10-23"
+          "as_of": "2026-12-04",
+          "fc": null
         }
       },
       {
@@ -126,9 +128,10 @@
         "zkb": {
           "kills": 88,
           "lost": 85,
-          "isk_destroyed": 24378406604,
+          "isk_destroyed": 24378406609,
           "last_active": "2026-10",
-          "as_of": "2026-10-23"
+          "as_of": "2026-12-04",
+          "fc": null
         }
       },
       {
@@ -142,7 +145,8 @@
           "lost": 5,
           "isk_destroyed": 3484953293,
           "last_active": "2025-01",
-          "as_of": "2026-10-23"
+          "as_of": "2026-12-04",
+          "fc": null
         }
       },
       {
@@ -156,7 +160,56 @@
           "lost": 2,
           "isk_destroyed": 458987107,
           "last_active": "2025-06",
-          "as_of": "2026-10-23"
+          "as_of": "2026-12-04",
+          "fc": null
+        }
+      },
+      {
+        "id": 2124841377,
+        "name": "Nirvana Company",
+        "basis": "新团创办者及 CEO，沿用涅磐名号，与萝卜头衔的 We The North、King the North 同团。",
+        "sources": [
+          "materials-niepan-luobo.json#boreal-night-watch-alts"
+        ],
+        "zkb": {
+          "kills": 0,
+          "lost": 0,
+          "isk_destroyed": 0,
+          "last_active": "",
+          "as_of": "2026-12-04",
+          "fc": null
+        }
+      },
+      {
+        "id": 2124797878,
+        "name": "We The North",
+        "basis": "头衔为萝卜，先入宝宝巴士，后与 King the North 同分钟入新团。",
+        "sources": [
+          "materials-niepan-luobo.json#boreal-night-watch-alts"
+        ],
+        "zkb": {
+          "kills": 38,
+          "lost": 1,
+          "isk_destroyed": 5464771857,
+          "last_active": "2026-11",
+          "as_of": "2026-12-04",
+          "fc": null
+        }
+      },
+      {
+        "id": 2124797889,
+        "name": "King the North",
+        "basis": "头衔为萝卜，与 We The North 同日建号、同批入旧团并同分钟入新团。",
+        "sources": [
+          "materials-niepan-luobo.json#boreal-night-watch-alts"
+        ],
+        "zkb": {
+          "kills": 43,
+          "lost": 4,
+          "isk_destroyed": 48480450506,
+          "last_active": "2026-11",
+          "as_of": "2026-12-04",
+          "fc": null
         }
       }
     ],
@@ -177,9 +230,10 @@
     "zkb": {
       "kills": 1356,
       "lost": 300,
-      "isk_destroyed": 1108269486630,
+      "isk_destroyed": 1108269486710,
       "last_active": "2026-10",
-      "as_of": "2026-10-23"
+      "as_of": "2026-12-04",
+      "fc": null
     }
   },
   "person": {

@@ -28,7 +28,27 @@
     "black-friday-deals",
     "winter-nexus-returns-on-8-december",
     "2-for-1-mastery-packs-in-the-nes",
-    "community-beat-for-4-december"
+    "community-beat-for-4-december",
+    "community-beat-for-25-september",
+    "monthly-ban-report-august-2026",
+    "gm-week-returns-once-more",
+    "csm-21-applications-now-open",
+    "alliance-tournament-xxii-returns-this-weekend",
+    "four-packs-for-cradle-of-war",
+    "eve-online-security-update-8-september-2026",
+    "csm-21-is-it-your-time",
+    "hud-sweat-and-tears",
+    "monthly-economic-report-august-2026",
+    "cradle-of-war-udder-chaos",
+    "alliance-tournament-xxii-begins-this-weekend",
+    "50-off-skill-boost-bundles-in-nes",
+    "refreshed-boost-bundles-in-the-nes",
+    "caldari-union-day-gift-and-special-offers",
+    "community-beat-for-28-august",
+    "evolution-not-revolution",
+    "eve-online-and-ai-research",
+    "monthly-ban-report-july-2026",
+    "gm-week-returns-2026"
   ],
   "feed": [
     "2-for-1-mastery-packs-in-the-nes",
@@ -112,7 +132,7 @@
       }
     }
   },
-  "deploy": false,
+  "deploy": true,
   "patchPublishedAt": "2026-12-01T11:02:26.395Z",
   "lore": {
     "since": "2026-09-23",

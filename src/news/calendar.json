@@ -3052,7 +3052,10 @@
       "end": "2026-09-02T23:59",
       "channel": "game",
       "discount": "Undock 至 Jump 技能学习礼包重置前五折，每账号限购一次",
-      "news": "30-off-mct-in-nes"
+      "news": [
+        "50-off-skill-boost-bundles-in-nes",
+        "30-off-mct-in-nes"
+      ]
     },
     {
       "key": "2026-09-01-union-day-free-10-plex",
@@ -3062,7 +3065,8 @@
       "start": "2026-09-01",
       "end": "2026-09-15",
       "channel": "game",
-      "bonus": "近一年游玩满 12 小时的账号可在新伊甸商城免费领 10 PLEX 与烟火"
+      "bonus": "近一年游玩满 12 小时的账号可在新伊甸商城免费领 10 PLEX 与烟火",
+      "news": "caldari-union-day-gift-and-special-offers"
     },
     {
       "key": "2026-09-04-caldari-union-day-omega",
@@ -3108,7 +3112,10 @@
       "end": "2026-10-05",
       "channel": "web",
       "discount": "四款限时更新包，其一含五折天才型“增益”大脑加速器",
-      "news": "cradle-of-war-major-update-is-live"
+      "news": [
+        "four-packs-for-cradle-of-war",
+        "cradle-of-war-major-update-is-live"
+      ]
     },
     {
       "key": "2026-09-26-small-plex-48",
