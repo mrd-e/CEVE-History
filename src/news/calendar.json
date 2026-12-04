@@ -3333,7 +3333,22 @@
       "channel": "web",
       "discount": "500–20,000 伊甸币礼包七五折（500 伊甸币 18.75 美元，20,000 伊甸币 487.50 美元），可多次购买",
       "bonus": "每档附赠全新玛贝部交易所涂装，礼包越大涂装越多，20,000 伊甸币礼包含全部七款",
-      "news": "black-friday-deals"
+      "news": [
+        "black-friday-deals",
+        "2-for-1-mastery-packs-in-the-nes"
+      ]
+    },
+    {
+      "key": "2026-12-04-nes-mastery-2for1",
+      "name": "新伊甸商城精通礼包付1得2",
+      "nameEn": "2 for 1 Mastery Packs in the NES",
+      "deal": "pack",
+      "off": 50,
+      "start": "2026-12-04T11:00",
+      "end": "2026-12-09T23:59",
+      "channel": "game",
+      "discount": "1 至 5 级精通礼包均为付1得2（300–5,000 伊甸币买两个同等级礼包，折合五折）；每款每账号限购一次，不受已购普通礼包影响",
+      "news": "2-for-1-mastery-packs-in-the-nes"
     }
   ],
   "skip": [
