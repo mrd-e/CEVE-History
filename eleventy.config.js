@@ -149,7 +149,7 @@ export default function (eleventyConfig) {
       .sort((a, b) => String(b.data.published).localeCompare(String(a.data.published)) || a.page.fileSlug.localeCompare(b.page.fileSlug)),
   );
   // 目录卡片：合辑式补丁说明按天拆卡，链到同页锚点
-  eleventyConfig.addCollection('newsCards', api => newsCards(api.getFilteredByGlob('src/news/*.md')));
+  eleventyConfig.addFilter('newsCards', newsCards);
   // 正史集合：lore 站文章加交叉列入的天书公告（lore: true），同样按发布日期倒序
   const loreItems = api => [
     ...api.getFilteredByGlob('src/news/lore/*.md'),
@@ -168,7 +168,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData('newsCalendar', () => (fs.existsSync(calendarFile) ? calendarPage(loadCalendar(calendarFile)) : null));
   eleventyConfig.addFilter('navCurrent', (pageUrl, sectionUrl) => {
     const p = String(pageUrl ?? '');
-    if (sectionUrl === '/') return p === '/' || p.startsWith('/p/') || p.startsWith('/tags/');
+    if (sectionUrl === '/p/') return p.startsWith('/p/') || p.startsWith('/tags/');
     return p === sectionUrl || p.startsWith(sectionUrl);
   });
   eleventyConfig.addFilter('ctfImage', ctfImage);
@@ -245,7 +245,13 @@ export default function (eleventyConfig) {
     people.find(p => p.data.character_id === Number(id)),
   );
   eleventyConfig.addFilter('statusChips', statusChips);
-  eleventyConfig.addFilter('alignmentCounts', people => alignmentCounts(people.map(p => p.data.alignment?.code))); // 首页阵营筛选人数
+  eleventyConfig.addFilter('alignmentCounts', people => alignmentCounts(people.map(p => p.data.alignment?.code))); // 列传目录阵营筛选人数
+  // 首页板块入口统计：按 data 下的点路径求和、筛选（Nunjucks 自带的 sum、selectattr 不认点路径）
+  const dataAt = (item, path) => path.split('.').reduce((v, k) => v?.[k], item.data);
+  eleventyConfig.addFilter('dataSum', (items, path) => (items ?? []).reduce((n, item) => n + dataAt(item, path), 0));
+  eleventyConfig.addFilter('dataWhere', (items, path, value) =>
+    (items ?? []).filter(item => (value === undefined ? Boolean(dataAt(item, path)) : dataAt(item, path) === value)),
+  );
   eleventyConfig.addFilter('allianceBackdrop', allianceBackdrop); // 人物卡片的联盟底图，规则同军团卡片
   eleventyConfig.addFilter('groupCorps', groupCorps);
   eleventyConfig.addFilter('corpAlliance', corpAlliance);

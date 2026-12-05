@@ -82,4 +82,4 @@ node scripts/person-identity.mjs 2118070113
 node scripts/person-identity.mjs 大手牵小手⛄
 ```
 
-小号名与平台账号名自动进入首页检索串，不需要为搜索再抄进列传 `aliases`。工具离线输出整个人物的身份档案，支持短名、主号名字、主小号 ID、已登记小号名、平台 UID 与账号名；不带参数输出全部人物。脚本共用 `readAllIdentities(root)`，网站数据为 `identities[短名]`，列传计算数据为 `identity`。`npm run check` 与 `npm run build` 会校验人工关系，构建和游戏刷新均不为身份档案额外联网。
+小号名与平台账号名自动进入列传目录检索串，不需要为搜索再抄进列传 `aliases`。工具离线输出整个人物的身份档案，支持短名、主号名字、主小号 ID、已登记小号名、平台 UID 与账号名；不带参数输出全部人物。脚本共用 `readAllIdentities(root)`，网站数据为 `identities[短名]`，列传计算数据为 `identity`。`npm run check` 与 `npm run build` 会校验人工关系，构建和游戏刷新均不为身份档案额外联网。

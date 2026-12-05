@@ -83,14 +83,6 @@
       "count": 19
     }
   },
-  "scripts/make-fonts.mjs": {
-    "@stylistic/arrow-parens": {
-      "count": 8
-    },
-    "@stylistic/quotes": {
-      "count": 26
-    }
-  },
   "scripts/person-document.mjs": {
     "@stylistic/quotes": {
       "count": 19

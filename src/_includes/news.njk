@@ -12,7 +12,7 @@ bodyClass: page-news
   <article class="bio news{% if art.hasToc %} has-toc{% endif %}" data-pagefind-body data-pagefind-filter="板块:天书">
     <header class="news-head">
       <p class="news-meta">
-        <a class="news-cat news-cat-{{ newsCat.key }}" href="{{ '/news/' | url }}?t={{ newsCat.key }}" title="{{ newsCat.hint }}">{{ newsCat.name }}</a>
+        <a class="news-cat news-cat-{{ newsCat.key }}" href="{{ ('/news/year/' ~ year ~ '/') | url }}?t={{ newsCat.key }}" title="{{ newsCat.hint }}">{{ newsCat.name }}</a>
         <time datetime="{{ published }}">{{ published }}</time>
         <span class="news-origin">{{ translationLabel }}</span>
       </p>

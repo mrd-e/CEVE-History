@@ -21,7 +21,9 @@ bodyClass: page-search
       resetStyles: false,
       translations: { placeholder: "输入名字、外号或任意关键词…", zero_results: "没有找到与 [SEARCH_TERM] 相关的内容" },
     });
-    const q = new URLSearchParams(location.search).get("q");
+    const params = new URLSearchParams(location.search);
+    if (params.get("section") === "news") ui.triggerFilters({ "板块": ["天书"] });
+    const q = params.get("q");
     if (q) ui.triggerSearch(q);
   });
 </script>

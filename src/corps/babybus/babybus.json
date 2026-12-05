@@ -2,22 +2,22 @@
   "corp": {
     "id": 98777401,
     "cn_name": "Baby-Bus",
-    "epithet": "从萨沙怪区到北方会战，曾随龙焰出征的宝宝巴士",
+    "epithet": "前 CEO 吃脚本永封、税率拉满停招的宝宝巴士",
     "style": "neon",
     "recruitment_closed": true,
     "ratings": {
       "pvp": 79,
       "shenren": 11,
-      "influence": 62
+      "influence": 50
     }
   },
   "esi": {
     "name": "Baby-Bus",
     "ticker": "B.Y.B",
-    "member_count": 640,
+    "member_count": 395,
     "ceo": {
-      "id": 2122186397,
-      "name": "NVA-King"
+      "id": 2123918599,
+      "name": "FUJIE YO"
     },
     "alliance": {
       "id": 99009163,
@@ -28,29 +28,29 @@
     "open_recruiting": false,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 20087,
-    "lost": 15465,
-    "isk_destroyed": 10531137844447,
-    "rank": 1980,
-    "rank_recent": 333,
+    "kills": 20807,
+    "lost": 15835,
+    "isk_destroyed": 10704956628062,
+    "rank": 1924,
+    "rank_recent": 298,
     "zones": {
       "high": 172,
-      "low": 860,
-      "null": 33737,
+      "low": 873,
+      "null": 34813,
       "wh": 619,
       "pochven": 39
     },
     "zones_recent": {
-      "high": 15,
-      "low": 38,
-      "null": 5137,
-      "wh": 70,
-      "pochven": 5
+      "high": 8,
+      "low": 41,
+      "null": 4819,
+      "wh": 53,
+      "pochven": 3
     },
     "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   }
 }

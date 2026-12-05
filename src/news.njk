@@ -1,21 +1,21 @@
 ---
 layout: base.njk
-permalink: /news/
-pageTitle: 天书
 pageDescription: EVE Online 官方新闻中文版：补丁说明、资料片前瞻、游戏内活动与商城促销。
 bodyClass: page-news-index
 ---
-{%- set items = collections.newsCards -%}
+{%- set items = archive.items -%}
 <section class="intro news-intro">
-  <h1>天书</h1>
-  <p>冰岛 CCP 降下的天书，宁静服克隆飞行员捧在手里也未必读得懂。补丁说明、资料片前瞻、游戏内活动、商城告示一并收录：官网有中文版的照录，没有的本站代译。共 <strong>{{ items.length }}</strong> 卷。</p>
+  <h1>天书{% if archive.year %} · {{ archive.year }} 年{% endif %}</h1>
+  <p>冰岛 CCP 降下的天书，宁静服克隆飞行员捧在手里也未必读得懂。补丁说明、资料片前瞻、游戏内活动、商城告示一并收录：官网有中文版的照录，没有的本站代译。历年共 <strong>{{ archive.total }}</strong> 卷{% if archive.year %}，本年 {{ items.length }} 卷{% endif %}。</p>
 </section>
 
 <div class="news-layout">
   <aside class="news-side" aria-label="筛选">
-    <div class="toolbar" role="search">
-      <input id="filter" type="search" placeholder="搜索新闻" autocomplete="off" aria-label="按中英文标题或摘要筛选新闻">
-    </div>
+    <form class="toolbar news-search" role="search" action="{{ '/search/' | url }}">
+      <input type="hidden" name="section" value="news">
+      <input id="filter" name="q" type="search" placeholder="筛选本年新闻" autocomplete="off" aria-label="按中英文标题或摘要筛选本年新闻">
+      <button type="submit">搜全部天书</button>
+    </form>
     <div class="news-side-group">
       <span class="news-side-heading" id="news-cat-heading">分类<small>点击取消或恢复</small></span>
       <nav class="tag-bar" id="news-cats" aria-labelledby="news-cat-heading">
@@ -27,8 +27,8 @@ bodyClass: page-news-index
     <nav class="news-side-group news-years" aria-labelledby="news-year-heading">
       <span class="news-side-heading" id="news-year-heading">年份</span>
       <span class="news-year-links">
-        {%- for y, group in items | groupby("year") | dictsort | reverse %}
-        <a href="#y{{ y }}" data-year="{{ y }}">{{ y }}<small>{{ group.length }}</small></a>
+        {%- for entry in archive.years %}
+        <a href="{{ entry.href | url }}" data-archive-year="{{ entry.year }}"{% if entry.year == archive.year %} aria-current="page"{% endif %}>{{ entry.year }}<small>{{ entry.count }}</small></a>
         {%- endfor %}
       </span>
     </nav>
@@ -57,5 +57,11 @@ bodyClass: page-news-index
   {%- endfor %}
   </div>
 </div>
+{% if archive.newer or archive.older %}
+<nav class="pager news-archive-pager" aria-label="按年份翻页">
+  {% if archive.newer %}<a href="{{ archive.newer.href | url }}" data-archive-year="{{ archive.newer.year }}">← {{ archive.newer.year }} 年</a>{% endif %}
+  {% if archive.older %}<a class="pager-next" href="{{ archive.older.href | url }}" data-archive-year="{{ archive.older.year }}">{{ archive.older.year }} 年 →</a>{% endif %}
+</nav>
+{% endif %}
 
 <script type="module" src="{{ '/assets/js/news.js' | url }}?v={{ site.build }}"></script>

@@ -8,7 +8,7 @@ bodyClass: page-person
 {%- set art = content | prepareArticle({ kind: 'person' }) -%}
 {%- from "person-alignment.njk" import alignTab, alignFact -%}
 <div class="article-frame{% if art.hasToc %} has-toc{% endif %}">
-{%- set backHref = '/' %}{% set backLabel = '返回目录' %}
+{%- set backHref = '/p/' %}{% set backLabel = '返回目录' %}
 {% include "back.njk" %}
 <article class="bio{% if art.hasToc %} has-toc{% endif %}" data-pagefind-body{% if collections.battles.length %} data-pagefind-filter="板块:列传"{% endif %}>
   <header class="bio-head{% if alignment %} al-frame{% endif %}"{% if alignment %} data-align="{{ alignment.code }}"{% endif %}>

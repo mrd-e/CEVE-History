@@ -58,9 +58,9 @@ src/_data/systemNames.js    星系中文名（战役页显示）
 src/_data/entityNames.json  全站共用的军团、联盟名称与 ticker（按 ID；角色快照、战役显示都用，npm run fetch 写入；只手改华人军团的 "chinese": true 标记）
 src/_includes/              布局与组件
 src/assets/css/site.css     全站样式
-src/assets/js/              首页筛选、战役排序筛选、术语弹窗
-src/assets/fonts/serif/     衬线字体切片（Noto Serif SC，OFL；fonts.css 引用）
-src/sw.js                   Service Worker：头像、战徽、字体存读者本地（构建时放到站点根目录）
+src/assets/js/              首页随机推荐、列传目录筛选、战役排序筛选、术语弹窗
+src/assets/fonts/serif/     宋体模式字体切片（Noto Serif SC，OFL；fonts.css 引用，读者选宋体时才加载）
+src/sw.js                   Service Worker：头像、战徽、宋体字体存读者本地（构建时放到站点根目录）
 scripts/fetch-characters.mjs 校验 + 抓数据
 scripts/character-snapshot.mjs 角色快照存盘格式与展开
 scripts/battles.mjs         战役分档、分方统计与校验（check-battles.mjs 调用）
@@ -68,7 +68,7 @@ scripts/battle-report.mjs   br.evetools／killmail.app 战报快照
 scripts/battle-archive.mjs  同名战役 JSON 的读取、校验与快照更新
 scripts/find-character.mjs  查 ID
 scripts/glossary.mjs        术语蓝字
-scripts/make-fonts.mjs      重新生成衬线字体切片（一次性，不接入构建）
+scripts/make-fonts.mjs      重新生成宋体模式字体切片（一次性，不接入构建）
 scripts/make-battle-covers.mjs 把视频封面裁成战役头图（npm run covers，不接入构建）
 scripts/research/           取材工具（不接入构建）
 eleventy.config.js          集合、红黑评块、过滤器

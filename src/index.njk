@@ -1,69 +1,125 @@
 ---
 layout: base.njk
-bodyClass: page-index
+bodyClass: page-home
+pageDescription: EVE Online 宁静服华人社区野史：人物列传、战役与军团，另收官方新闻、背景故事与商城折扣的中文版。
 ---
+{#- 旧版列传目录在根地址，筛选链接带 ?t= ?f= ?al= ?sort= ?rev=；带这些参数进来的转到 /p/ -#}
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (['t', 'f', 'al', 'sort', 'rev'].some(function (k) { return q.has(k); })) location.replace('{{ "/p/" | url }}' + location.search + location.hash);
+  })();
+</script>
+{%- from "battle-emblem.njk" import battleEmblem -%}
+{%- set groups = { yeshi: { title: '玩家野史', note: '我们写的' }, official: { title: '官方内容', note: 'CCP 写的，本站译成中文' } } -%}
 {%- set people = collections.people | byUpdated -%}
-<section class="intro">
-  <h1>{{ site.title }}</h1>
-  <p>{{ site.description }}按最近更新先后为序，共收 <strong>{{ people.length }}</strong> 人。</p>
+{%- set famed = people | dataWhere('famous') | dataWhere('epithet') -%}
+{%- set recruiting = collections.corps | dataWhere('status.recruiting') -%}
+
+{#- 随机推荐的候选：home.js 每次打开从中抽取；无 JS 时页面保留下方按更新时间排出的那一份 -#}
+{%- set pickPeople = [] %}{% for p in people %}{% set pickPeople = (pickPeople.push([p.data.character_id, p.data.displayName, p.data.epithet or '', 1 if p.data.famous else 0]), pickPeople) %}{% endfor %}
+{%- set pickBattles = [] %}{% for b in collections.battles %}{% if b.data.coverImage %}{% set pickBattles = (pickBattles.push([b.url | url, b.data.title, b.data.tier.key, b.data.tier.name, b.data.startYmd, b.data.coverImage | url]), pickBattles) %}{% endif %}{% endfor %}
+{%- set pickCorps = [] %}{% for c in recruiting %}{% set pickCorps = (pickCorps.push([c.url | url, c.data.displayName + ' [' + c.data.esi.ticker + ']', c.data.emblemSrc | url]), pickCorps) %}{% endfor %}
+<script type="application/json" id="home-picks">{{ { person: '/p/' | url, portrait: '/portraits/' | url, people: pickPeople, battles: pickBattles, corps: pickCorps } | dump | replace('<', '\\u003c') | safe }}</script>
+
+<section class="home-hero">
+  <span class="home-seal" aria-hidden="true">{{ site.seal }}</span>
+  <div class="home-hero-text">
+    <h1 class="home-title">{{ site.title }}</h1>
+    <p class="home-sub">{{ site.subtitle }}</p>
+    <p class="home-lede">CCP 写正史，我们写野史。宁静服华人圈里谁吹过牛、谁炸过泰坦、谁卷了仓库跑路，一并入册；官方新闻、背景故事与商城折扣，另备中文本。</p>
+    <p class="home-actions">
+      <a class="home-btn home-btn-main" href="{{ '/p/' | url }}">翻开列传</a>
+      <a class="home-btn" href="{{ '/random/' | url }}">随机看一位</a>
+    </p>
+  </div>
+  {%- if famed.length %}
+  {%- set f = famed[0] %}
+  <figure class="home-zhupi" id="home-zhupi">
+    <span class="home-zhupi-mark" aria-hidden="true">评曰</span>
+    <blockquote class="home-zhupi-text">{{ f.data.epithet }}</blockquote>
+    <figcaption>
+      <a class="home-zhupi-who" href="{{ f.url | url }}"><img src="{{ ('/portraits/' + f.data.character_id + '.jpg') | url }}" alt="" width="40" height="40" decoding="async"><span>{{ f.data.displayName }}</span></a>
+      <button type="button" class="home-zhupi-next" hidden>换一条</button>
+    </figcaption>
+  </figure>
+  {%- endif %}
 </section>
 
-{#- 筛选区沿用军团目录的 .corp-filters 分组行：首行搜索与随机、排序组，次行标签组 -#}
-<div class="corp-filters roster-filters" aria-label="列传筛选">
-  <div class="corp-filter-row">
-    <div class="toolbar corp-toolbar" role="search">
-      <input id="filter" type="search" placeholder="筛选：名字、外号、标签…" autocomplete="off" aria-label="按名字或标签筛选">
-      <button id="shuffle" type="button" aria-pressed="false" title="随机排序，再点重新洗牌"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h3c5 0 7 10 12 10h3M17 13l4 4-4 4M3 17h3c1.5 0 2.7-.9 3.8-2.3M14.2 9.3C15.3 7.9 16.5 7 18 7h3M17 3l4 4-4 4"/></svg><span>随机<span class="shuffle-more">排序</span></span></button>
-    </div>
-    <div class="corp-filter-group">
-      <span class="corp-filter-heading" id="roster-sort-heading">排序</span>
-      <div class="tag-wrap">
-        <nav class="tag-bar" id="roster-sorts" aria-labelledby="roster-sort-heading">
-          <button type="button" class="chip is-active" data-sort="recent" aria-pressed="true" title="按更新时间，最近更新的在前；再点切换">更新 ↓</button>
-          <button type="button" class="chip" data-sort="birth" aria-pressed="false" title="按创号时间，老号在前；再点切换">创号 ↑</button>
-          {%- for a in radarAxes %}<button type="button" class="chip chip-axis chip-axis-{{ a.key }}" data-sort="{{ a.key }}" aria-pressed="false" title="按{{ a.fullLabel }}由高到低；再点切换由低到高">{{ a.label }} ↓</button>{% endfor %}
-        </nav>
-      </div>
-    </div>
-    {#- 阵营筛选默认收起；无 JS 时保持 hidden，全站无阵营时不输出 -#}
-    {%- set al = people | alignmentCounts %}
-    {%- if al.total %}
-    <div class="corp-filter-group align-filter" hidden>
-      <span class="corp-filter-heading" id="roster-align-heading">阵营</span>
-      <details class="align-dd">
-        <summary class="chip" aria-describedby="roster-align-heading"><span id="align-current">全部</span> ▾</summary>
-        <div class="align-pick" role="group" aria-labelledby="roster-align-heading">
-          <button type="button" class="ap-all is-on" data-al="" data-label="全部" aria-pressed="true">全部<small>{{ al.total }}</small></button>
-          {%- for l in al.laws %}<button type="button" class="ap-col" data-al="{{ l.selection }}" data-label="{{ l.label }}" aria-pressed="false" title="{{ l.label }}整列 {{ l.count }} 人">{{ l.label }}</button>{% endfor %}
-          {%- for m in al.morals %}
-          <button type="button" class="ap-row" data-m="{{ m.key }}" data-al="{{ m.selection }}" data-label="{{ m.label }}" aria-pressed="false" title="{{ m.label }}整行 {{ m.count }} 人">{{ m.label }}</button>
-          {%- for c in al.cells %}{% if c.moral == m.key %}<button type="button" class="ap-cell" data-m="{{ c.moral }}" data-al="{{ c.code }}" data-label="{{ c.label }}" aria-pressed="false" title="{{ c.label }} {{ c.count }} 人"{% if not c.count %} disabled{% endif %}>{{ c.short }}<small>{{ c.count }}</small></button>{% endif %}{% endfor %}
+{%- for groupKey, group in groups %}
+<section class="home-shelf home-shelf-{{ groupKey }}" aria-labelledby="shelf-{{ groupKey }}">
+  <h2 class="home-shelf-title" id="shelf-{{ groupKey }}">{{ group.title }}<small>{{ group.note }}</small></h2>
+  <div class="home-vols">
+  {%- for s in sections %}{% if s.group == groupKey and collections[s.collection].length %}
+    {%- set items = collections[s.collection] %}
+    <article class="home-vol home-vol-{{ s.collection }} acc-{{ s.accent }}">
+      <span class="home-vol-glyph" aria-hidden="true">{{ s.glyph }}</span>
+      <h3 class="home-vol-slip"><a class="home-vol-link" href="{{ s.url | url }}">{{ s.name }}</a></h3>
+      <div class="home-vol-body">
+        <p class="home-vol-blurb">{{ s.blurb }}</p>
+
+        {%- if s.collection == 'people' %}
+        <p class="home-vol-count"><strong>{{ people.length }}</strong> 人入册，红料 <strong class="c-hong">{{ people | dataSum('liao.hong') }}</strong> 条，黑料 <strong class="c-hei">{{ people | dataSum('liao.hei') }}</strong> 条</p>
+        <p class="home-vol-caption"><span id="home-faces-caption">最近修订</span><button type="button" class="home-vol-more" id="home-faces-next" hidden>换一批</button></p>
+        <ul class="home-faces" id="home-faces">
+          {%- for p in people.slice(0, 15) %}
+          <li><a href="{{ p.url | url }}" title="{{ p.data.displayName }}{% if p.data.epithet %}：{{ p.data.epithet }}{% endif %}"><img src="{{ ('/portraits/' + p.data.character_id + '.jpg') | url }}" alt="" width="56" height="56" loading="lazy" decoding="async"><span>{{ p.data.displayName }}</span></a></li>
           {%- endfor %}
-        </div>
-      </details>
-    </div>
-    {%- endif %}
-  </div>
-  {%- if collections.tagMap.length %}
-  <div class="corp-filter-group">
-    <span class="corp-filter-heading" id="roster-tag-heading">标签</span>
-    <div class="tag-wrap">
-      <nav class="tag-bar" id="tag-bar" aria-labelledby="roster-tag-heading">
-        <button type="button" class="chip is-active" data-tag="" aria-pressed="true">全部<small>{{ people.length }}</small></button>
-        {%- for s in people | statusChips %}<button type="button" class="chip chip-{{ s.kind }}" data-tag="{{ s.name }}" aria-pressed="false">{{ s.name }}<small>{{ s.count }}</small></button>{% endfor %}
-        {%- for t in collections.tagMap %}<button type="button" class="chip" data-tag="{{ t.name }}" aria-pressed="false">{{ t.name }}<small>{{ t.items.length }}</small></button>{% endfor %}
-      </nav>
-      <button type="button" class="tag-more" aria-controls="tag-bar" aria-expanded="false" hidden>展开 ▾</button>
-    </div>
-  </div>
-  {%- endif %}
-</div>
-<p id="filter-status" class="filter-status" aria-live="polite" hidden></p>
+        </ul>
 
-<ol id="roster" class="cards roster">
-{%- for p in people %}
-  {% include "card.njk" %}
+        {%- elif s.collection == 'battles' %}
+        {%- set epic = items | dataWhere('tier.key', 'epic') | length %}
+        {%- set large = items | dataWhere('tier.key', 'large') | length %}
+        <p class="home-vol-count"><strong>{{ items.length }}</strong> 场，其中史诗 <strong>{{ epic }}</strong>、大型 <strong>{{ large }}</strong>；各方损失合计 <strong>{{ items | dataSum('lossTotal') | isk }}</strong></p>
+        {%- set b = items[0] %}
+        <a class="home-latest-battle" id="home-battle" href="{{ b.url | url }}">
+          {{ battleEmblem(b.data.emblem, b.data.coverImage, true, b.data.systems[0]) }}
+          <span class="home-latest-text">
+            <span class="home-latest-meta"><span class="tier tier-{{ b.data.tier.key }}">{{ b.data.tier.name }}</span><time datetime="{{ b.data.startYmd }}">{{ b.data.startYmd }}</time></span>
+            <strong>{{ b.data.title }}</strong>
+          </span>
+        </a>
+
+        {%- elif s.collection == 'corps' %}
+        {%- set active = items | dataWhere('status.state', 'active') | length %}
+        <p class="home-vol-count"><strong>{{ items.length }}</strong> 家，活跃 <strong>{{ active }}</strong>，正在招新 <strong class="c-recruit">{{ recruiting.length }}</strong></p>
+        {%- if recruiting.length %}
+        <ul class="home-crests" id="home-crests" aria-label="正在招新">
+          {%- for c in recruiting.slice(0, 10) %}
+          <li><a href="{{ c.url | url }}" title="{{ c.data.displayName }} [{{ c.data.esi.ticker }}]"><img src="{{ c.data.emblemSrc | url }}" alt="{{ c.data.displayName }}" width="64" height="64" loading="lazy" decoding="async"></a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+
+        {%- elif s.collection == 'news' %}
+        {%- set cards = items | newsCards %}
+        <p class="home-vol-count">共 <strong>{{ cards.length }}</strong> 卷</p>
+        <ul class="home-feed">
+          {%- for n in cards.slice(0, 3) %}
+          <li><a href="{{ n.url | url }}"><time datetime="{{ n.date }}">{{ n.date.slice(5) }}</time><span>{{ n.title }}</span></a></li>
+          {%- endfor %}
+        </ul>
+
+        {%- elif s.collection == 'lore' %}
+        <p class="home-vol-count">共 <strong>{{ collections.loreCards.length }}</strong> 篇</p>
+        <ul class="home-feed">
+          {%- for n in collections.loreCards.slice(0, 3) %}
+          <li><a href="{{ n.url | url }}"><time datetime="{{ n.date }}">{{ n.yc | replace('-', '.') }}</time><span>{{ n.title }}</span></a></li>
+          {%- endfor %}
+        </ul>
+
+        {%- elif s.collection == 'deals' %}
+        {%- set cal = newsCalendar %}
+        <p class="home-vol-count"><strong>{{ cal.years | last }}</strong> 年起共 <strong>{{ items.length }}</strong> 项，十二个月逐年对照</p>
+        <ul class="home-deal-tiers">
+          {%- for t in cal.tiers %}<li class="home-tier-{{ t.key }}">{{ t.name }}<strong>{{ t.total }}</strong></li>{% endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+    </article>
+  {%- endif %}{% endfor %}
+  </div>
+</section>
 {%- endfor %}
-</ol>
 
-<script type="module" src="{{ '/assets/js/roster.js' | url }}?v={{ site.build }}"></script>
+<script type="module" src="{{ '/assets/js/home.js' | url }}?v={{ site.build }}"></script>

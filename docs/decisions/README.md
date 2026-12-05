@@ -17,12 +17,14 @@
 | [0009](0009-facts-judgment-and-review-boundaries.md) | 已采纳 | 事实快照、人工判断与功能复审分别维护 | 当前／历史归属、雷达与阵营、复审指纹 |
 | [0010](0010-news-deals-registration.md) | 已采纳 | 收录天书时判断折扣增补，与页面同一提交 | 自动收录、折扣清单、失败回滚 |
 | [0011](0011-self-repairing-news-failures.md) | 已采纳 | 收录失败计次封顶，维修代理可直接修复收录脚本 | 失败计次、维修代理、搁置与重新排队、命令隔离自检 |
+| [0012](0012-home-portal.md) | 已采纳 | 根地址是全站首页，列传目录移到 /p/ | 首页、列传目录网址、旧筛选链接转跳、随机推荐 |
 
 ## 当前结构与读取入口
 
 | 要改什么 | 先读 | 实现入口 |
 | --- | --- | --- |
 | 网站技术栈、构建或资料存储 | 0002 | `eleventy.config.js`、`scripts/workspace.mjs`、`scripts/bilibili-public.mjs` |
+| 首页、板块入口或列传目录网址 | 0003、0012 | `src/index.njk`、`src/roster.njk`、`src/_data/sections.js`、`src/assets/js/home.js` |
 | 官方板块、网址或折扣功能 | 0003、0004、0010 | `src/_data/sections.js`、`scripts/news-lore.mjs`、`scripts/news-calendar.mjs` |
 | 返回、目录或长文交互 | 0004 | `src/_includes/back.njk`、`scripts/article-prose.mjs`、`src/assets/js/article-ui.js` |
 | 定时检测、工作流或部署触发 | 0005、0008 | `.github/news-worker.mjs`、`.github/workflows/news.yml`、`.github/workflows/deploy.yml` |

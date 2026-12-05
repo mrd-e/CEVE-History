@@ -5498,6 +5498,11 @@
     "98847607": {
       "name": "House of Draven"
     },
+    "98848763": {
+      "name": "Boreal Night Watch",
+      "ticker": "BNW.",
+      "chinese": true
+    },
     "103902833": {
       "name": "Omen Incorporated"
     },

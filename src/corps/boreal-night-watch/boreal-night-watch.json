@@ -1,0 +1,56 @@
+{
+  "corp": {
+    "id": 98848763,
+    "cn_name": "Boreal Night Watch",
+    "epithet": "宝宝巴士封号换壳、萝卜带班重开的北境新团",
+    "style": "neon",
+    "recruitment_closed": true,
+    "ratings": {
+      "pvp": 60,
+      "shenren": 20,
+      "influence": 30
+    }
+  },
+  "esi": {
+    "name": "Boreal Night Watch",
+    "ticker": "BNW.",
+    "member_count": 250,
+    "ceo": {
+      "id": 2124841377,
+      "name": "Nirvana Company"
+    },
+    "alliance": {
+      "id": 99009163,
+      "name": "Dracarys.",
+      "ticker": "D.C"
+    },
+    "date_founded": "2026-11-12",
+    "open_recruiting": false,
+    "invite_only": false,
+    "qq": "",
+    "as_of": "2026-12-05"
+  },
+  "zkb": {
+    "kills": 126,
+    "lost": 119,
+    "isk_destroyed": 18232571348,
+    "rank": 45183,
+    "rank_recent": 3983,
+    "zones": {
+      "high": 0,
+      "low": 0,
+      "null": 244,
+      "wh": 0,
+      "pochven": 0
+    },
+    "zones_recent": {
+      "high": 0,
+      "low": 0,
+      "null": 174,
+      "wh": 0,
+      "pochven": 0
+    },
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
+  }
+}

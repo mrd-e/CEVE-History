@@ -3,6 +3,7 @@ const list = document.getElementById('news-list');
 const entries = [...(list?.querySelectorAll('.news-entry') ?? [])];
 const months = [...(list?.querySelectorAll('.news-month') ?? [])];
 const years = [...document.querySelectorAll('.news-years a[data-year]')];
+const archiveLinks = [...document.querySelectorAll('a[data-archive-year]')];
 const chips = [...document.querySelectorAll('#news-cats .chip')];
 const input = document.getElementById('filter');
 const status = document.getElementById('filter-status');
@@ -11,7 +12,7 @@ const unit = list?.dataset.unit || '卷';
 const known = chips.map(c => c.dataset.cat);
 const params = new URLSearchParams(location.search);
 const wanted = params.getAll('t').filter(t => known.includes(t));
-const cats = new Set(wanted.length ? wanted : known);
+const cats = new Set(params.getAll('t').includes('none') ? [] : wanted.length ? wanted : known);
 if (input) input.value = params.get('f') ?? '';
 
 function apply() {
@@ -41,9 +42,15 @@ function apply() {
 
   const url = new URL(location.href);
   url.searchParams.delete('t');
+  if (!cats.size) url.searchParams.set('t', 'none');
   if (!all) for (const t of known) if (cats.has(t)) url.searchParams.append('t', t);
   if (input.value.trim()) url.searchParams.set('f', input.value.trim()); else url.searchParams.delete('f');
   history.replaceState(null, '', url);
+  for (const link of archiveLinks) {
+    const target = new URL(link.href);
+    target.search = url.search;
+    link.setAttribute('href', target.pathname + target.search);
+  }
 }
 
 if (list && input && status) {
@@ -66,4 +73,7 @@ if (list && input && status) {
     });
   }
   apply();
+  // 兼容原目录收藏的年份锚点，转到对应的独立年份页并带上筛选条件。
+  const oldYear = archiveLinks.find(a => location.hash === '#y' + a.dataset.archiveYear);
+  if (oldYear && !oldYear.hasAttribute('aria-current')) location.replace(oldYear.href);
 }

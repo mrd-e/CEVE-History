@@ -8,7 +8,7 @@ import nunjucks from 'nunjucks';
 const root = path.resolve(import.meta.dirname, '..');
 const includes = path.join(root, 'src/_includes');
 const pages = [
-  ['_includes/person.njk', '/'],
+  ['_includes/person.njk', '/p/'],
   ['_includes/battle.njk', '/battles/'],
   ['_includes/corp.njk', '/corps/'],
   ['_includes/news.njk', '/news/'],
