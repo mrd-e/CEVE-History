@@ -3,12 +3,7 @@
     "id": 98791636,
     "cn_name": "希灵帝国",
     "epithet": "坐拥埃索特亚萨沙主权星系与全套工业产线的精干军团，能刷钱能打架的不内卷港湾",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 67,
-      "shenren": 0,
-      "influence": 38
-    }
+    "style": "dynasty"
   },
   "esi": {
     "name": "Xi Linx Empire",

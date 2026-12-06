@@ -3,12 +3,7 @@
     "id": 98827799,
     "cn_name": "星火学院",
     "epithet": "领航员系的高安育新学院",
-    "style": "academy",
-    "ratings": {
-      "pvp": 55,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "academy"
   },
   "esi": {
     "name": "Navigators' Union Spark Academy",

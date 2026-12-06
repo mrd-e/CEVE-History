@@ -3,54 +3,49 @@
     "id": 98841123,
     "cn_name": "Deadspace Spearhead",
     "epithet": "死亡空间里磨砺出的穿甲长矛，锋锐无匹所向披靡，总能在攻坚战中一马当先刺穿敌阵",
-    "style": "abyss",
-    "ratings": {
-      "pvp": 80,
-      "shenren": 12,
-      "influence": 55
-    }
+    "style": "abyss"
   },
   "esi": {
     "name": "Deadspace Spearhead",
     "ticker": ".D.DS",
-    "member_count": 237,
+    "member_count": 239,
     "ceo": {
       "id": 2117717715,
       "name": "AlizeeJacotey"
     },
     "alliance": {
-      "id": 99010468,
-      "name": "Weapons Of Mass Production.",
-      "ticker": "WOMP"
+      "id": 99014783,
+      "name": "Wings Freedom.",
+      "ticker": "WINGS"
     },
     "date_founded": "2026-08-10",
     "open_recruiting": false,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 3204,
-    "lost": 1873,
-    "isk_destroyed": 1964185662095,
-    "rank": 7642,
-    "rank_recent": 251,
+    "kills": 3968,
+    "lost": 2648,
+    "isk_destroyed": 2226862899233,
+    "rank": 6819,
+    "rank_recent": 275,
     "zones": {
-      "high": 38,
-      "low": 120,
-      "null": 4872,
-      "wh": 29,
-      "pochven": 8
+      "high": 100,
+      "low": 134,
+      "null": 6165,
+      "wh": 33,
+      "pochven": 174
     },
     "zones_recent": {
-      "high": 38,
-      "low": 120,
-      "null": 4866,
-      "wh": 29,
-      "pochven": 8
+      "high": 100,
+      "low": 127,
+      "null": 4908,
+      "wh": 31,
+      "pochven": 173
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-11-01",

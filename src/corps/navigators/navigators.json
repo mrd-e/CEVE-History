@@ -3,12 +3,7 @@
     "id": 98825044,
     "cn_name": "领航员工会",
     "epithet": "掌控跳跃引擎秘密的领航公会，打通各大交通要道，是全服舰队远征不可或缺的引路人",
-    "style": "syndicate",
-    "ratings": {
-      "pvp": 88,
-      "shenren": 7,
-      "influence": 74
-    }
+    "style": "syndicate"
   },
   "recruitment": {
     "last_seen": "2026-11-14",
@@ -17,7 +12,7 @@
   "esi": {
     "name": "Navigators' Union",
     "ticker": "N-V-U",
-    "member_count": 864,
+    "member_count": 903,
     "ceo": {
       "id": 2120888832,
       "name": "MOSS 550W"
@@ -31,30 +26,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "969189169",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 24083,
-    "lost": 6687,
-    "isk_destroyed": 20291034777286,
-    "rank": 1725,
-    "rank_recent": 42,
+    "kills": 25886,
+    "lost": 7240,
+    "isk_destroyed": 20864698220787,
+    "rank": 1656,
+    "rank_recent": 44,
     "zones": {
-      "high": 168,
-      "low": 2799,
-      "null": 27286,
-      "wh": 169,
-      "pochven": 233
+      "high": 207,
+      "low": 2859,
+      "null": 29468,
+      "wh": 213,
+      "pochven": 252
     },
     "zones_recent": {
-      "high": 44,
-      "low": 928,
-      "null": 7516,
-      "wh": 73,
-      "pochven": 76
+      "high": 77,
+      "low": 830,
+      "null": 7140,
+      "wh": 92,
+      "pochven": 42
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

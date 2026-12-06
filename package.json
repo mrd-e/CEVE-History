@@ -39,6 +39,7 @@
     "names:check": "node scripts/check-game-names.mjs",
     "news": "node scripts/news-workbench.mjs",
     "news:check": "node scripts/news-workbench.mjs check",
+    "corps:monthly": "node scripts/corp-monthly.mjs",
     "corps:pilots": "node scripts/research/corp-pilots.mjs",
     "corps:snapshot": "node scripts/research/corp-snapshot.mjs"
   },

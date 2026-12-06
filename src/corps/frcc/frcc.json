@@ -3,17 +3,12 @@
     "id": 98049623,
     "cn_name": "FRCC",
     "epithet": "扎根宁静服十五年的宝岛老字号，温良恭俭却深藏武德，以醇厚人情味凝聚跨世代游侠",
-    "style": "syndicate",
-    "ratings": {
-      "pvp": 84,
-      "shenren": 8,
-      "influence": 80
-    }
+    "style": "syndicate"
   },
   "esi": {
     "name": "Formosa Research Center",
     "ticker": "FRCC",
-    "member_count": 630,
+    "member_count": 642,
     "ceo": {
       "id": 1569089360,
       "name": "ScottChen"
@@ -27,29 +22,29 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 99625,
-    "lost": 17391,
-    "isk_destroyed": 61793946409725,
-    "rank": 393,
-    "rank_recent": 133,
+    "kills": 100686,
+    "lost": 17490,
+    "isk_destroyed": 62145453542906,
+    "rank": 391,
+    "rank_recent": 162,
     "zones": {
-      "high": 1406,
-      "low": 6649,
-      "null": 105031,
-      "wh": 802,
-      "pochven": 2950
+      "high": 1407,
+      "low": 6655,
+      "null": 106159,
+      "wh": 816,
+      "pochven": 2961
     },
     "zones_recent": {
       "high": 60,
-      "low": 285,
-      "null": 4023,
-      "wh": 1,
-      "pochven": 139
+      "low": 265,
+      "null": 3750,
+      "wh": 15,
+      "pochven": 34
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   }
 }

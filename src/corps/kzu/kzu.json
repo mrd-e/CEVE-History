@@ -3,12 +3,7 @@
     "id": 98808817,
     "cn_name": "白魔爪骑士团",
     "epithet": "小鳄鱼旗下敢打敢拼的华人军团，秉持九十分靠莽的草莽豪气，生死看淡专打逆风硬仗",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 87,
-      "shenren": 82,
-      "influence": 71
-    }
+    "style": "warlord"
   },
   "esi": {
     "name": "Knight of Zero Ultra",

@@ -3,12 +3,7 @@
     "id": 98841341,
     "cn_name": "潮汐星空",
     "epithet": "高安永久零税、低安双轨护航的星海新锐门户，从安帕纳克启航直通财富自由",
-    "style": "nebula",
-    "ratings": {
-      "pvp": 10,
-      "shenren": 0,
-      "influence": 20
-    }
+    "style": "nebula"
   },
   "esi": {
     "name": "Astral Tide",

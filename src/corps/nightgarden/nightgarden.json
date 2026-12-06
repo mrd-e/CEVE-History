@@ -3,12 +3,7 @@
     "id": 98807451,
     "cn_name": "花园宝宝",
     "epithet": "以天马行空想象力点缀星际的奇兵，出奇制胜往往让陷入思维定势的敌人措手不及",
-    "style": "neon",
-    "ratings": {
-      "pvp": 77,
-      "shenren": 6,
-      "influence": 54
-    }
+    "style": "neon"
   },
   "recruitment": {
     "last_seen": "2026-11-13",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "Night Garden",
     "ticker": "HY-BB",
-    "member_count": 211,
+    "member_count": 236,
     "ceo": {
       "id": 2122388020,
       "name": "This is Azariel"
@@ -32,30 +27,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 7166,
-    "lost": 4684,
-    "isk_destroyed": 4788809033542,
-    "rank": 3732,
-    "rank_recent": 458,
+    "kills": 7913,
+    "lost": 5239,
+    "isk_destroyed": 5059258113247,
+    "rank": 3526,
+    "rank_recent": 402,
     "zones": {
       "high": 83,
-      "low": 735,
-      "null": 10807,
-      "wh": 135,
-      "pochven": 72
+      "low": 761,
+      "null": 12047,
+      "wh": 149,
+      "pochven": 94
     },
     "zones_recent": {
-      "high": 13,
-      "low": 66,
-      "null": 2547,
-      "wh": 88,
-      "pochven": 14
+      "high": 4,
+      "low": 56,
+      "null": 3141,
+      "wh": 67,
+      "pochven": 35
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

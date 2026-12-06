@@ -3,12 +3,7 @@
     "id": 98779710,
     "cn_name": "120 战术创伤小组",
     "epithet": "火线之上争分夺秒的战地创伤急救先锋，以过硬技术守护队友生命，用精准火力掩护伤员撤退",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 78,
-      "shenren": 6,
-      "influence": 70
-    }
+    "style": "warlord"
   },
   "recruitment": {
     "last_seen": "2026-07-05",
@@ -17,7 +12,7 @@
   "esi": {
     "name": "Tactical Trauma Team",
     "ticker": "-120-",
-    "member_count": 484,
+    "member_count": 466,
     "ceo": {
       "id": 2119752265,
       "name": "liethewind"
@@ -31,30 +26,30 @@
     "open_recruiting": false,
     "invite_only": false,
     "qq": "302337435",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 21180,
-    "lost": 15193,
-    "isk_destroyed": 16555203290336,
-    "rank": 1774,
-    "rank_recent": 378,
+    "kills": 21947,
+    "lost": 15558,
+    "isk_destroyed": 16777466906044,
+    "rank": 1739,
+    "rank_recent": 381,
     "zones": {
-      "high": 158,
-      "low": 1241,
-      "null": 34430,
-      "wh": 357,
+      "high": 182,
+      "low": 1264,
+      "null": 35506,
+      "wh": 366,
       "pochven": 144
     },
     "zones_recent": {
-      "high": 4,
-      "low": 14,
-      "null": 2706,
-      "wh": 79,
-      "pochven": 51
+      "high": 1,
+      "low": 34,
+      "null": 2833,
+      "wh": 40,
+      "pochven": 1
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

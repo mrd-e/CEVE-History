@@ -3,54 +3,49 @@
     "id": 98781311,
     "cn_name": "牧星",
     "epithet": "晨曦铁血远征而来的开疆狂人，在欧服大地自立门庭，雄厚战力随时掀起摧枯拉朽冲锋",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 82,
-      "shenren": 20,
-      "influence": 84
-    }
+    "style": "tycoon"
   },
   "esi": {
     "name": "Dawn's LightP",
     "ticker": "DNLTP",
-    "member_count": 2833,
+    "member_count": 2851,
     "ceo": {
-      "id": 2119928531,
-      "name": "charon1"
+      "id": 2122486361,
+      "name": "auto rfox"
     },
     "alliance": {
-      "id": 99015206,
-      "name": "Celestial Palace.",
-      "ticker": "CP."
+      "id": 99015350,
+      "name": "The Meridian",
+      "ticker": "MRDN"
     },
     "date_founded": "2024-08-21",
     "open_recruiting": true,
     "invite_only": false,
     "qq": "715409415",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 62491,
-    "lost": 87716,
-    "isk_destroyed": 14652308609181,
-    "rank": 850,
-    "rank_recent": 194,
+    "kills": 63015,
+    "lost": 88729,
+    "isk_destroyed": 14799360995647,
+    "rank": 844,
+    "rank_recent": 389,
     "zones": {
-      "high": 4135,
-      "low": 121054,
-      "null": 22587,
-      "wh": 398,
-      "pochven": 1649
+      "high": 4184,
+      "low": 121348,
+      "null": 23756,
+      "wh": 416,
+      "pochven": 1650
     },
     "zones_recent": {
-      "high": 190,
-      "low": 989,
-      "null": 5924,
-      "wh": 19,
-      "pochven": 182
+      "high": 197,
+      "low": 666,
+      "null": 4592,
+      "wh": 27,
+      "pochven": 7
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

@@ -3,12 +3,7 @@
     "id": 98588384,
     "cn_name": "叶落星海",
     "epithet": "从草根开荒一路杀穿至两千众的战争引擎，狂怒战阵铺天盖地，炽烈热血捍卫华人尊严",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 86,
-      "shenren": 13,
-      "influence": 86
-    }
+    "style": "tycoon"
   },
   "recruitment": {
     "last_seen": "2026-10-18",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "YeLuo-XingHai",
     "ticker": "YELUO",
-    "member_count": 2417,
+    "member_count": 2476,
     "ceo": {
       "id": 2119592670,
       "name": "AsunaZX"
@@ -32,30 +27,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "773032626",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 162244,
-    "lost": 82134,
-    "isk_destroyed": 77514206090407,
+    "kills": 163686,
+    "lost": 82770,
+    "isk_destroyed": 77834425814595,
     "rank": 184,
-    "rank_recent": 95,
+    "rank_recent": 83,
     "zones": {
-      "high": 3910,
-      "low": 14227,
-      "null": 217955,
-      "wh": 3167,
-      "pochven": 3581
+      "high": 3931,
+      "low": 14322,
+      "null": 219865,
+      "wh": 3187,
+      "pochven": 3594
     },
     "zones_recent": {
-      "high": 35,
-      "low": 455,
-      "null": 5114,
-      "wh": 27,
-      "pochven": 72
+      "high": 47,
+      "low": 514,
+      "null": 5647,
+      "wh": 33,
+      "pochven": 51
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

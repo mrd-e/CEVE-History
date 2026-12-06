@@ -3,17 +3,12 @@
     "id": 98817310,
     "cn_name": "Dusk",
     "epithet": "在晨昏交割之际静静出猎的暗夜行者，出击沉着冷静，以最小代价换取最为耀眼的战术胜利",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 86,
-      "shenren": 52,
-      "influence": 71
-    }
+    "style": "tycoon"
   },
   "esi": {
     "name": "Dusk dreadnought.",
     "ticker": "DUSK0",
-    "member_count": 867,
+    "member_count": 920,
     "ceo": {
       "id": 2118786461,
       "name": "Duomi D03"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "595744417",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 15022,
-    "lost": 8235,
-    "isk_destroyed": 11304239405332,
-    "rank": 2370,
-    "rank_recent": 87,
+    "kills": 16907,
+    "lost": 9271,
+    "isk_destroyed": 12034661868429,
+    "rank": 2119,
+    "rank_recent": 81,
     "zones": {
-      "high": 236,
-      "low": 3271,
-      "null": 18983,
-      "wh": 427,
-      "pochven": 292
+      "high": 244,
+      "low": 3598,
+      "null": 21469,
+      "wh": 459,
+      "pochven": 360
     },
     "zones_recent": {
-      "high": 47,
-      "low": 713,
-      "null": 6395,
-      "wh": 150,
-      "pochven": 64
+      "high": 41,
+      "low": 832,
+      "null": 6976,
+      "wh": 123,
+      "pochven": 83
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-11-14",

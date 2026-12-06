@@ -3,12 +3,7 @@
     "id": 98696463,
     "cn_name": "光斑偷猎者",
     "epithet": "专打奇袭埋伏的宇宙狩猎大师，精心编织星海陷阱，雷霆一击瞬间蒸发任何大意强敌",
-    "style": "phantom",
-    "ratings": {
-      "pvp": 84,
-      "shenren": 7,
-      "influence": 75
-    }
+    "style": "phantom"
   },
   "recruitment": {
     "last_seen": "2026-08-08",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "Light Spot Poacher",
     "ticker": "LSP.",
-    "member_count": 669,
+    "member_count": 644,
     "ceo": {
       "id": 2113249729,
       "name": "Naoxina"
@@ -29,33 +24,33 @@
       "ticker": "FRT"
     },
     "date_founded": "2021-10-18",
-    "open_recruiting": true,
+    "open_recruiting": false,
     "invite_only": true,
-    "qq": "696384225",
-    "as_of": "2026-11-07"
+    "qq": "",
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 75306,
-    "lost": 26886,
-    "isk_destroyed": 39734119719055,
-    "rank": 496,
-    "rank_recent": 149,
+    "kills": 76579,
+    "lost": 27270,
+    "isk_destroyed": 39985743181023,
+    "rank": 488,
+    "rank_recent": 127,
     "zones": {
-      "high": 1651,
-      "low": 13724,
-      "null": 83277,
-      "wh": 834,
+      "high": 1665,
+      "low": 13737,
+      "null": 84863,
+      "wh": 870,
       "pochven": 2081
     },
     "zones_recent": {
-      "high": 47,
-      "low": 626,
-      "null": 3459,
-      "wh": 39,
-      "pochven": 29
+      "high": 50,
+      "low": 548,
+      "null": 4000,
+      "wh": 60,
+      "pochven": 26
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

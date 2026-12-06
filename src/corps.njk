@@ -5,46 +5,66 @@ pageTitle: 军团
 bodyClass: page-corps
 ---
 {%- set corps = collections.corps -%}
+{%- set board = corpBoard -%}
+{%- set w = board.rules.weights -%}
 <section class="intro corp-intro">
   <h1>军团</h1>
-  <p>新伊甸华人军团黄页——招商宣传照吹，<strong>武德 · 含神量 · 声望</strong>三道横条照量。绿标活跃，蓝标招新中，共收录 <strong>{{ corps.length }}</strong> 家。</p>
+  {%- if board.month %}
+  <p class="corp-board-lede">华人军团 <strong>{{ board.label }}</strong>活跃榜。按上月全服击杀记录，统计每家有多少人在打、打了多少、每人出勤几次；每月 2 日更新。共收录 <strong>{{ corps.length }}</strong> 家，<strong>{{ board.ranked }}</strong> 家上榜。</p>
+  <details class="corp-method">
+    <summary>综合分怎么算</summary>
+    <ul>
+      <li><strong>活跃人数</strong>：当月作为攻击方或受害者上过击杀记录的本团角色数。</li>
+      <li><strong>击杀</strong>：有本团角色参与、受害者不是本团的击杀记录数。</li>
+      <li><strong>参战场次</strong>：同一星系里前后相隔不超过 1 小时的击杀记录算一场战斗。</li>
+      <li><strong>人均出勤</strong>：每人平均参加几场战斗，一人一场只算一次；出勤人次除以活跃人数（不是在册人数），不足 {{ board.rules.floor }} 人按 {{ board.rules.floor }} 人算。</li>
+      <li><strong>综合分</strong>：活跃人数、击杀、人均出勤各按数值折算成 0–100 分，当月该项第一名记 100：单项分 = 100 × ln(1 + 本团数值) ÷ ln(1 + 当月最高值)。用对数，多一倍就多一截分，十倍的体量也不会把别人压成零。三项再按 {{ w.pilots }}%、{{ w.kills }}%、{{ w.intensity }}% 相加；只出场一两次的小号会拉低人均出勤，所以它的权重最低。</li>
+      <li>活跃满 {{ board.rules.minPilots }} 人的前 {{ board.rules.limit }} 家有名次，名次后标出与上月相比的升降。</li>
+    </ul>
+    <p>击杀记录来自 <a href="https://data.everef.net/killmails/" target="_blank" rel="noopener noreferrer">EVE Ref 全服存档</a>，上榜军团的摧毁 ISK 与累计战绩取自 <a href="https://zkillboard.com/" target="_blank" rel="noopener noreferrer">zKillboard</a>。</p>
+  </details>
+  {%- else %}
+  <p class="corp-board-lede">新伊甸华人军团黄页，共收录 <strong>{{ corps.length }}</strong> 家。月度活跃榜尚未生成。</p>
+  {%- endif %}
 </section>
 
 <div class="corp-filters">
   <div class="corp-filter-row">
     <div class="toolbar corp-toolbar" role="search">
       <input id="filter" type="search" placeholder="筛选：军团名、缩写、联盟、口号…" autocomplete="off" aria-label="按军团名或联盟筛选">
-      <button id="shuffle" type="button" aria-pressed="false" title="随机排序，再点重新洗牌"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h3c5 0 7 10 12 10h3M17 13l4 4-4 4M3 17h3c1.5 0 2.7-.9 3.8-2.3M14.2 9.3C15.3 7.9 16.5 7 18 7h3M17 3l4 4-4 4"/></svg><span>随机<span class="shuffle-more">排序</span></span></button>    </div>
+      <button id="shuffle" type="button" aria-pressed="false" title="随机排序，再点重新洗牌"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h3c5 0 7 10 12 10h3M17 13l4 4-4 4M3 17h3c1.5 0 2.7-.9 3.8-2.3M14.2 9.3C15.3 7.9 16.5 7 18 7h3M17 3l4 4-4 4"/></svg><span>随机<span class="shuffle-more">排序</span></span></button>
+    </div>
     <div class="corp-filter-group">
-      <span class="corp-filter-heading" id="corp-sort-heading">评级</span>
+      <span class="corp-filter-heading" id="corp-sort-heading">排序</span>
       <div class="tag-wrap">
         <nav class="tag-bar" id="corp-sorts" aria-labelledby="corp-sort-heading">
-          <button type="button" class="chip chip-pvp is-active" data-sort="pvp" aria-pressed="true" title="按武德（前线交火与 PVP 活跃度）由高到低">武德 ↓</button>
-          <button type="button" class="chip chip-shenren" data-sort="shenren" aria-pressed="false" title="按含神量（现役神人与出格黑料浓度）由高到低">含神量 ↓</button>
-          <button type="button" class="chip chip-influence" data-sort="tank" aria-pressed="false" title="按肉度（损失数 ÷ 击杀数）由高到低">肉度 ↓</button>
+          <button type="button" class="chip is-active" data-sort="rank" aria-pressed="true" title="按综合名次，未上榜的按综合分接在后面">综合 ↓</button>
+          <button type="button" class="chip" data-sort="pilots" aria-pressed="false" title="按当月活跃人数由多到少">活跃人数 ↓</button>
+          <button type="button" class="chip" data-sort="kills" aria-pressed="false" title="按当月击杀由多到少">击杀 ↓</button>
+          <button type="button" class="chip" data-sort="intensity" aria-pressed="false" title="按人均出勤由高到低">人均出勤 ↓</button>
+          <button type="button" class="chip" data-sort="founded" aria-pressed="false" title="按创立时间，老团在前">资历 ↓</button>
         </nav>
       </div>
     </div>
   </div>
   <div class="corp-filter-row">
     <div class="corp-filter-group">
-      <span class="corp-filter-heading" id="corp-state-heading">状态</span>
+      <span class="corp-filter-heading" id="corp-zone-heading">区域</span>
       <div class="tag-wrap">
-        <nav class="tag-bar" id="corp-states" aria-labelledby="corp-state-heading">
-          {%- for group in corps | groupCorps %}<button type="button" class="chip chip-{{ group.kind }}" data-state="{{ group.key }}" data-note="{{ group.note }}" aria-pressed="false">{{ group.name }}<small>{{ group.items.length }}</small></button>{% endfor %}
-          <button type="button" class="chip" data-state="all" aria-pressed="false">全部<small>{{ corps.length }}</small></button>
+        <nav class="tag-bar zone-legend" id="corp-zones" aria-labelledby="corp-zone-heading">
+          <button type="button" class="chip is-active" data-zone="" aria-pressed="true">全部<small>{{ corps.length }}</small></button>
+          {%- for z in corps | corpZoneChips %}<button type="button" class="chip zone-chip zone-{{ z.key }}" data-zone="{{ z.key }}" aria-pressed="false"><span class="zone-swatch" aria-hidden="true"></span>{{ z.name }}<small>{{ z.count }}</small></button>{% endfor %}
         </nav>
-        <button type="button" class="tag-more" aria-controls="corp-states" aria-expanded="false" hidden>展开 ▾</button>
       </div>
     </div>
     <div class="corp-filter-group">
-      <span class="corp-filter-heading" id="corp-zone-heading">区域</span>
+      <span class="corp-filter-heading" id="corp-state-heading">状态</span>
       <div class="tag-wrap">
-        <nav class="tag-bar" id="corp-zones" aria-labelledby="corp-zone-heading">
-          <button type="button" class="chip is-active" data-zone="" aria-pressed="true">全部<small>{{ corps.length }}</small></button>
-          {%- for z in corps | corpZoneChips %}<button type="button" class="chip" data-zone="{{ z.key }}" aria-pressed="false">{{ z.name }}<small>{{ z.count }}</small></button>{% endfor %}
+        <nav class="tag-bar" id="corp-states" aria-labelledby="corp-state-heading">
+          <button type="button" class="chip is-active" data-state="all" aria-pressed="true">全部<small>{{ corps.length }}</small></button>
+          {%- for group in corps | groupCorps %}<button type="button" class="chip chip-{{ group.kind }}" data-state="{{ group.key }}" data-note="{{ group.note }}" aria-pressed="false">{{ group.name }}<small>{{ group.items.length }}</small></button>{% endfor %}
         </nav>
-        <button type="button" class="tag-more" aria-controls="corp-zones" aria-expanded="false" hidden>展开 ▾</button>
+        <button type="button" class="tag-more" aria-controls="corp-states" aria-expanded="false" hidden>展开 ▾</button>
       </div>
     </div>
   </div>
@@ -59,14 +79,12 @@ bodyClass: page-corps
     </div>
   </div>
 </div>
-<p id="filter-status" class="filter-status" aria-live="polite" hidden></p>
+<p id="filter-status" class="filter-status" aria-live="polite">共 {{ corps.length }} 家。</p>
 
-<ol id="corp-cards" class="cards corp-cards">
-{%- for c in corps %}
+<ol id="corp-cards" class="corp-cards">
+{%- for c in corps | corpsByBoard %}
   {% include "corp-card.njk" %}
 {%- endfor %}
 </ol>
-{#- 首屏就只露默认分类，免得全量卡片闪一下；无 JS 时不加这个类，全部可读。 -#}
-<script>if(!location.search)document.getElementById('corp-cards').classList.add('is-default')</script>
 
 <script type="module" src="{{ '/assets/js/corps.js' | url }}?v={{ site.build }}"></script>

@@ -46,4 +46,5 @@ export function initTagCollapse(wrap) {
     open = true;
     layout();
   }
+  wrap.classList.add('is-ready');
 }

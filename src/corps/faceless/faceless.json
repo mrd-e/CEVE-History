@@ -3,17 +3,12 @@
     "id": 98645589,
     "cn_name": "Faceless",
     "epithet": "隐去名号的深空冷血刺客集团，战术执行滴水不漏，悄无声息间令敌方重舰命丧星门",
-    "style": "phantom",
-    "ratings": {
-      "pvp": 82,
-      "shenren": 13,
-      "influence": 79
-    }
+    "style": "phantom"
   },
   "esi": {
     "name": "Faceless.",
     "ticker": "D.OK",
-    "member_count": 748,
+    "member_count": 749,
     "ceo": {
       "id": 2114644820,
       "name": "Azure bluesky"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "1106199534",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 83210,
-    "lost": 44600,
-    "isk_destroyed": 40597467360284,
-    "rank": 448,
-    "rank_recent": 188,
+    "kills": 84380,
+    "lost": 45048,
+    "isk_destroyed": 40962882336192,
+    "rank": 437,
+    "rank_recent": 205,
     "zones": {
-      "high": 1063,
-      "low": 3565,
-      "null": 118560,
-      "wh": 2090,
-      "pochven": 865
+      "high": 1067,
+      "low": 3651,
+      "null": 120062,
+      "wh": 2106,
+      "pochven": 867
     },
     "zones_recent": {
-      "high": 17,
-      "low": 114,
-      "null": 4938,
-      "wh": 163,
-      "pochven": 20
+      "high": 18,
+      "low": 170,
+      "null": 4842,
+      "wh": 101,
+      "pochven": 22
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

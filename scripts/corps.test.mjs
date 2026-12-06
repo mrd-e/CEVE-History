@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CORP_RATING_DIMENSIONS, CORP_STYLES, validateCorpArchive, validateCorpBody } from './corps.mjs';
+import { CORP_STYLES, validateCorpArchive, validateCorpBody } from './corps.mjs';
 
 const archive = () => ({
   corp: {
@@ -8,7 +8,6 @@ const archive = () => ({
     cn_name: '虚构军团',
     epithet: '一句话',
     style: 'tycoon',
-    ratings: { pvp: 80, shenren: 15, influence: 70 },
   },
   esi: { name: 'Fictional Corp', ticker: 'FICT', as_of: '2026-11-05' },
   zkb: { kills: 1, lost: 1, isk_destroyed: 1, last_active: '2026-11', as_of: '2026-11-05' },
@@ -55,27 +54,20 @@ test('手工区域只收已知键', () => {
   assert.equal(validateCorpArchive(zoned, 'fict').length, 1);
 });
 
-test('军团视觉风格与三维评价指数须合法', () => {
+test('军团视觉风格须合法', () => {
   assert.equal(CORP_STYLES.length, 11);
-  assert.deepEqual(CORP_RATING_DIMENSIONS.map(d => d.label), ['武德', '含神量', '声望']);
-
   const edge = archive();
   edge.corp.style = 'phantom';
-  edge.corp.ratings = { pvp: 0, shenren: 100, influence: 0 };
   assert.deepEqual(validateCorpArchive(edge, 'fict'), []);
-
   const badStyle = archive();
   badStyle.corp.style = 'cyberpunk';
   assert.equal(validateCorpArchive(badStyle, 'fict').length, 1);
+});
 
-  for (const badRatings of [
-    undefined,
-    { pvp: -1, shenren: 50, influence: 50 },
-    { pvp: 50, shenren: 101, influence: 50 },
-    { pvp: 50, shenren: 50, influence: 55.5 },
-  ]) {
-    const item = archive();
-    item.corp.ratings = badRatings;
-    assert.ok(validateCorpArchive(item, 'fict').length >= 1);
-  }
+test('三项印象指数已取消：残留 corp.ratings 报错并指出档案', () => {
+  const stale = archive();
+  stale.corp.ratings = { pvp: 80, shenren: 15, influence: 70 };
+  const errors = validateCorpArchive(stale, 'fict');
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /^fict：corp\.ratings/);
 });

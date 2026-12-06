@@ -3,12 +3,7 @@
     "id": 98539082,
     "cn_name": "暗月重工",
     "epithet": "扎根帝国与蜜蜂体系九年的阿斯塔特老牌强军，累计逾七万击杀与双线工业后勤体系",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 76,
-      "shenren": 0,
-      "influence": 65
-    }
+    "style": "warlord"
   },
   "esi": {
     "name": "Darkmoon Military Industrial Complex",

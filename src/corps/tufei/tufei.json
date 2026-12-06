@@ -3,17 +3,12 @@
     "id": 98648061,
     "cn_name": "兔飞",
     "epithet": "身手矫健威震星海的游击奇兵，战法灵活飘忽，以出神入化的机动性戏耍围堵的大批敌军",
-    "style": "neon",
-    "ratings": {
-      "pvp": 85,
-      "shenren": 16,
-      "influence": 77
-    }
+    "style": "neon"
   },
   "esi": {
     "name": "Tu Zi Fei Corporation",
     "ticker": "TU ZI",
-    "member_count": 641,
+    "member_count": 632,
     "ceo": {
       "id": 2116369488,
       "name": "YM sakura"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "784077365",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 48627,
-    "lost": 26385,
-    "isk_destroyed": 30833679226295,
-    "rank": 749,
-    "rank_recent": 125,
+    "kills": 49594,
+    "lost": 26749,
+    "isk_destroyed": 31139438683816,
+    "rank": 742,
+    "rank_recent": 136,
     "zones": {
-      "high": 1509,
-      "low": 8322,
-      "null": 60896,
-      "wh": 2866,
+      "high": 1498,
+      "low": 8688,
+      "null": 61842,
+      "wh": 2880,
       "pochven": 883
     },
     "zones_recent": {
-      "high": 64,
-      "low": 824,
-      "null": 4040,
-      "wh": 289,
-      "pochven": 64
+      "high": 50,
+      "low": 1084,
+      "null": 3474,
+      "wh": 195,
+      "pochven": 1
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-11-14",

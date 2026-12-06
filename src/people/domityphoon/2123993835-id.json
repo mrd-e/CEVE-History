@@ -2,11 +2,11 @@
   "id": 2123993835,
   "name": "not a dropper",
   "birthday": "2025-12-18T12:16:54Z",
-  "corporation_id": 98825114,
+  "corporation_id": 1000044,
   "affiliation": {
     "corporation_id": 98825114,
     "alliance_id": 99014783,
-    "left_at": null
+    "left_at": "2026-11-25T09:05:00Z"
   },
   "history": [
     {
@@ -25,12 +25,12 @@
       "end": "2026-01-31T16:39:00Z"
     },
     {
-      "corporation_id": 1000044,
+      "corporation_id": 98825114,
       "start": "2026-01-31T16:39:00Z",
       "end": "2026-01-31T16:39:00Z"
     },
     {
-      "corporation_id": 98825114,
+      "corporation_id": 1000044,
       "start": "2026-01-31T16:39:00Z",
       "end": "2026-04-01T14:14:00Z"
     },
@@ -42,10 +42,15 @@
     {
       "corporation_id": 98825114,
       "start": "2026-04-02T09:19:00Z",
+      "end": "2026-11-25T09:05:00Z"
+    },
+    {
+      "corporation_id": 1000044,
+      "start": "2026-11-25T09:05:00Z",
       "end": null
     }
   ],
-  "fetched_at": "2026-11-01",
+  "fetched_at": "2026-12-05",
   "person": {
     "cn_name": "夺米台风",
     "aliases": [
@@ -169,7 +174,8 @@
           "lost": 1057,
           "isk_destroyed": 7232558836524,
           "last_active": "2025-09",
-          "as_of": "2026-10-26"
+          "as_of": "2026-12-05",
+          "fc": null
         }
       },
       {
@@ -179,23 +185,88 @@
           "https://evewho.com/character/2124554055",
           "materials-domityphoon.json#11月4日脱离天宫加入创世主导wf的安排"
         ],
-        "zkb": {
-          "kills": 0,
-          "lost": 0,
-          "isk_destroyed": 0,
-          "last_active": "",
-          "as_of": "2026-10-26"
-        },
         "basis": "ESI：2026-07-18 建号，当日进入 Euphoria.（E0.，98825114），头衔“元帅哥”（见[王答答素材](../drone-wang/materials-drone-wang.json)中嗜血贴吧帖截图），QQ 群昵称“[E0]救世哥”。为台风的新号；新增QQ群通知中Brad Aivora资料卡昵称夺米台风，沿用[E0]救世哥名发布搬迁安排。"
+      },
+      {
+        "id": 2123872841,
+        "name": "Hank WhiteMan",
+        "basis": "星华专职战斗号；2025-11-02建号并于当日加入Sing Hua，与DomiTyphoon同团，既有社区爆料点名其为台风小号。",
+        "sources": [
+          "materials-domityphoon.json#小号身份与扩查边界"
+        ],
+        "zkb": {
+          "kills": 121,
+          "lost": 44,
+          "isk_destroyed": 285294795668,
+          "last_active": "2025-12",
+          "as_of": "2026-12-05",
+          "fc": {
+            "tag": "FC(LOW)",
+            "level": "low",
+            "score": 41,
+            "monitor": 0,
+            "command_ship": 35,
+            "large_fleet": 4
+          }
+        }
+      },
+      {
+        "id": 2113132171,
+        "name": "DomiTyphoon Ariana",
+        "basis": "与DomiTyphoon同词根，2017-08-23建号当天进入Sing Hua，后多次回团；两号简介共用“Eve中年男人，只有这里懂你”及同一游戏社群入口。",
+        "sources": [
+          "materials-domityphoon.json#小号身份与扩查边界"
+        ],
+        "zkb": {
+          "kills": 342,
+          "lost": 75,
+          "isk_destroyed": 272725281217,
+          "last_active": "2025-09",
+          "as_of": "2026-12-05",
+          "fc": null
+        }
+      },
+      {
+        "id": 2113141537,
+        "name": "DomiTyphoon SingHua",
+        "basis": "与DomiTyphoon同词根，2017-08-27、2018-10-06、2018-11-16三次进入Sing Hua；现已删除，ESI角色接口返回404 Character has been deleted，历史身份与战绩归并保留。",
+        "sources": [
+          "materials-domityphoon.json#小号身份与扩查边界"
+        ],
+        "zkb": {
+          "kills": 877,
+          "lost": 305,
+          "isk_destroyed": 2835423003313,
+          "last_active": "2025-02",
+          "as_of": "2026-12-05",
+          "fc": null
+        }
+      },
+      {
+        "id": 2113099903,
+        "name": "DomiTyphoon WarFighter",
+        "basis": "简介明确自报“夺米台风 小号”并以showinfo链接DomiTyphoon（2113029856）；角色同词根，且为Ariana曾加入的Xing Hua（98525380）创建者。",
+        "sources": [
+          "materials-domityphoon.json#小号身份与扩查边界"
+        ],
+        "zkb": {
+          "kills": 41,
+          "lost": 181,
+          "isk_destroyed": 618671113,
+          "last_active": "2025-07",
+          "as_of": "2026-12-05",
+          "fc": null
+        }
       }
     ],
     "accounts": {},
     "zkb": {
       "kills": 99,
       "lost": 18,
-      "isk_destroyed": 672073723582,
+      "isk_destroyed": 672073723623,
       "last_active": "2026-04",
-      "as_of": "2026-10-26"
+      "as_of": "2026-12-05",
+      "fc": null
     }
   },
   "related_snapshots": [

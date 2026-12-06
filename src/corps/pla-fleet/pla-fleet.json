@@ -3,17 +3,12 @@
     "id": 98764551,
     "cn_name": "PLA Fleet",
     "epithet": "PLA 旗下享誉全服的新星摇篮，拿出真金白银倾力栽培萌新，把雏鹰一步步磨砺成战阵雄鹰",
-    "style": "academy",
-    "ratings": {
-      "pvp": 77,
-      "shenren": 80,
-      "influence": 63
-    }
+    "style": "academy"
   },
   "esi": {
     "name": "PLA Fleet",
     "ticker": "PLA-F",
-    "member_count": 410,
+    "member_count": 419,
     "ceo": {
       "id": 945883645,
       "name": "Razor Jaxx"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "690190070",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 21118,
-    "lost": 24357,
-    "isk_destroyed": 3003089858000,
-    "rank": 2953,
-    "rank_recent": 406,
+    "kills": 22114,
+    "lost": 25166,
+    "isk_destroyed": 3348252111245,
+    "rank": 2787,
+    "rank_recent": 388,
     "zones": {
-      "high": 2160,
-      "low": 42273,
-      "null": 771,
+      "high": 2174,
+      "low": 43690,
+      "null": 1143,
       "wh": 70,
       "pochven": 168
     },
     "zones_recent": {
-      "high": 291,
-      "low": 8966,
-      "null": 251,
+      "high": 187,
+      "low": 6929,
+      "null": 602,
       "wh": 29,
       "pochven": 148
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-08-18",

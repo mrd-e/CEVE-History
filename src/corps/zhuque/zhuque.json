@@ -3,12 +3,7 @@
     "id": 98742946,
     "cn_name": "朱雀",
     "epithet": "镇守南天星域的烈火朱雀，巡防戒备密不透风，以敏锐洞察力和决绝雷霆守护联盟安全",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 76,
-      "shenren": 11,
-      "influence": 73
-    }
+    "style": "dynasty"
   },
   "recruitment": {
     "last_seen": "2026-01-04",
@@ -17,7 +12,7 @@
   "esi": {
     "name": "Zhuque squad",
     "ticker": "KR.S",
-    "member_count": 692,
+    "member_count": 719,
     "ceo": {
       "id": 2121322329,
       "name": "ZQ-EAgle-ADMIN"
@@ -31,30 +26,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "1720009270",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 44831,
-    "lost": 13573,
-    "isk_destroyed": 23722231120205,
-    "rank": 901,
-    "rank_recent": 499,
+    "kills": 45606,
+    "lost": 13992,
+    "isk_destroyed": 24111947222462,
+    "rank": 885,
+    "rank_recent": 428,
     "zones": {
-      "high": 275,
-      "low": 2405,
-      "null": 54009,
-      "wh": 1247,
+      "high": 276,
+      "low": 2459,
+      "null": 55094,
+      "wh": 1277,
       "pochven": 248
     },
     "zones_recent": {
-      "high": 23,
-      "low": 129,
-      "null": 2930,
-      "wh": 110,
-      "pochven": 17
+      "high": 17,
+      "low": 141,
+      "null": 2990,
+      "wh": 77,
+      "pochven": 4
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

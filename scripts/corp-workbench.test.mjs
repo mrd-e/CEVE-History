@@ -63,7 +63,10 @@ test('开页写骨架与华人标记，已有页面或已排除的拒绝', t => 
   const material = JSON.parse(fs.readFileSync(path.join(root, 'src/corps/foreign-corp/materials-foreign-corp.json'), 'utf8'));
   assert.equal(material.type, 'material');
   assert.match(material.sections[0].content, /军团 ID 98000003/);
-  const names = JSON.parse(fs.readFileSync(path.join(root, 'src/_data/entityNames.json'), 'utf8'));
+  const skeleton = JSON.parse(fs.readFileSync(path.join(root, 'src/corps/foreign-corp/foreign-corp.json'), 'utf8'));
+  assert.equal(skeleton.corp.style, 'tycoon');
+  assert.equal(skeleton.corp.ratings, undefined);
+  const names =JSON.parse(fs.readFileSync(path.join(root, 'src/_data/entityNames.json'), 'utf8'));
   assert.equal(names.corporations[98000003].chinese, true);
   assert.throws(() => openCorp(root, 98000001), /已有页面/);
   assert.throws(() => openCorp(root, 98000004), /已排除/);

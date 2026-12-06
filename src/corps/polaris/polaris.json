@@ -3,12 +3,7 @@
     "id": 98719670,
     "cn_name": "北极星",
     "epithet": "恒久指引游子归航的北方星斗，不论外界局势如何动荡，始终如灯塔般为成员照亮前行道路",
-    "style": "nebula",
-    "ratings": {
-      "pvp": 61,
-      "shenren": 5,
-      "influence": 49
-    }
+    "style": "nebula"
   },
   "recruitment": {
     "last_seen": "2026-02-08",

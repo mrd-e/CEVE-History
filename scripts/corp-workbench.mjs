@@ -124,7 +124,7 @@ export function openCorp(root, id) {
   const dir = path.join(root, CORPS, slug);
   fs.mkdirSync(dir, { recursive: true });
   writeJson(path.join(dir, `${slug}.json`), {
-    corp: { id, cn_name: name, epithet: '待定', style: 'tycoon', ratings: { pvp: 50, shenren: 20, influence: 30 } },
+    corp: { id, cn_name: name, epithet: '待定', style: 'tycoon' },
   });
   fs.writeFileSync(path.join(dir, `${slug}.md`), `${PLACEHOLDER}\n`);
   const materialDir = kbPath(root, `${CORPS}/${slug}`);

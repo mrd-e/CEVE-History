@@ -3,12 +3,7 @@
     "id": 98783021,
     "cn_name": "北镇抚司",
     "epithet": "高安一税全能任务矿业团",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 61,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "dynasty"
   },
   "esi": {
     "name": "BEI-ZHEN-FUSI",

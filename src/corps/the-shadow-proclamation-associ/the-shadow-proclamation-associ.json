@@ -3,12 +3,7 @@
     "id": 98604904,
     "cn_name": "The Shadow Proclamation Association",
     "epithet": "四四三洞的静默猎手",
-    "style": "phantom",
-    "ratings": {
-      "pvp": 74,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "phantom"
   },
   "esi": {
     "name": "The Shadow Proclamation Association",

@@ -3,12 +3,7 @@
     "id": 98800613,
     "cn_name": "皇帝镰刀第二帝国",
     "epithet": "背靠帝皇之镰的高安零税免宣战孵化学院，进团一日发毒蜥、两日领四亿的高频活动中心",
-    "style": "academy",
-    "ratings": {
-      "pvp": 67,
-      "shenren": 0,
-      "influence": 40
-    }
+    "style": "academy"
   },
   "esi": {
     "name": "Emperor Scythes Academy",

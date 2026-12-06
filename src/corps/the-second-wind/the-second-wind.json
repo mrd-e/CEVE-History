@@ -3,12 +3,7 @@
     "id": 98847489,
     "cn_name": "The Second Wind",
     "epithet": "无人机区独守双星系的新锐团",
-    "style": "nebula",
-    "ratings": {
-      "pvp": 56,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "nebula"
   },
   "esi": {
     "name": "The Second Wind",

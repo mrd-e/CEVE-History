@@ -3,12 +3,7 @@
     "id": 98811002,
     "cn_name": "北方十字军",
     "epithet": "多路并进的新人育成前哨",
-    "style": "academy",
-    "ratings": {
-      "pvp": 10,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "academy"
   },
   "esi": {
     "name": "Northern Crusades",

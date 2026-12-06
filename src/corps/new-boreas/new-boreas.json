@@ -3,12 +3,7 @@
     "id": 98529628,
     "cn_name": "北风之刃",
     "epithet": "如同极寒风暴席卷战场的凛冬利刃，阵列严整纪律如铁，冰冷齐射直接将对手攻势冻结",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 78,
-      "shenren": 7,
-      "influence": 70
-    }
+    "style": "warlord"
   },
   "esi": {
     "name": "New Boreas",
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "41136388",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 57532,
-    "lost": 15503,
-    "isk_destroyed": 37323771102719,
+    "kills": 58033,
+    "lost": 15614,
+    "isk_destroyed": 37587189402857,
     "rank": 547,
-    "rank_recent": 395,
+    "rank_recent": 362,
     "zones": {
       "high": 3072,
-      "low": 5722,
-      "null": 63534,
+      "low": 5744,
+      "null": 64124,
       "wh": 483,
       "pochven": 127
     },
     "zones_recent": {
       "high": 1,
-      "low": 321,
-      "null": 2067,
-      "wh": 10,
+      "low": 351,
+      "null": 2129,
+      "wh": 2,
       "pochven": 20
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

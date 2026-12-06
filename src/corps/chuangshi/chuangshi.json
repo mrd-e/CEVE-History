@@ -3,12 +3,7 @@
     "id": 98535868,
     "cn_name": "创世",
     "epithet": "跨越晨曦与宁静的双服二十年传世豪门，执掌自由之翼盟主帅印，无畏集群遮天蔽日",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 88,
-      "shenren": 21,
-      "influence": 94
-    }
+    "style": "dynasty"
   },
   "recruitment": {
     "last_seen": "2026-11-03",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "ChuangShi",
     "ticker": "CSQY",
-    "member_count": 2901,
+    "member_count": 2928,
     "ceo": {
       "id": 2113399287,
       "name": "AhulaMazda"
@@ -29,33 +24,33 @@
       "ticker": "WINGS"
     },
     "date_founded": "2017-11-05",
-    "open_recruiting": true,
+    "open_recruiting": false,
     "invite_only": false,
-    "qq": "1339736246",
-    "as_of": "2026-11-07"
+    "qq": "",
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 483650,
-    "lost": 246059,
-    "isk_destroyed": 163660459487378,
+    "kills": 486403,
+    "lost": 249179,
+    "isk_destroyed": 164429881914268,
     "rank": 16,
-    "rank_recent": 37,
+    "rank_recent": 31,
     "zones": {
-      "high": 12725,
-      "low": 50873,
-      "null": 606960,
-      "wh": 9513,
-      "pochven": 45837
+      "high": 12752,
+      "low": 51011,
+      "null": 612041,
+      "wh": 9560,
+      "pochven": 46411
     },
     "zones_recent": {
-      "high": 193,
-      "low": 928,
-      "null": 19632,
-      "wh": 99,
-      "pochven": 972
+      "high": 177,
+      "low": 751,
+      "null": 18762,
+      "wh": 96,
+      "pochven": 1322
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

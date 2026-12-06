@@ -3,12 +3,7 @@
     "id": 98755298,
     "cn_name": "抵抗之狐",
     "epithet": "欧战老牌同盟里机敏善战的反抗之狐，战术灵动多变，以精妙布局在列强夹缝中屡创奇迹",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 86,
-      "shenren": 20,
-      "influence": 72
-    }
+    "style": "warlord"
   },
   "recruitment": {
     "last_seen": "2026-11-15",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "Fox of Resistance",
     "ticker": "FOXOR",
-    "member_count": 456,
+    "member_count": 464,
     "ceo": {
       "id": 2121799880,
       "name": "Renard42"
@@ -32,30 +27,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "770214526",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 55220,
-    "lost": 31593,
-    "isk_destroyed": 31628816857027,
-    "rank": 754,
-    "rank_recent": 79,
+    "kills": 57211,
+    "lost": 32315,
+    "isk_destroyed": 32145076287607,
+    "rank": 738,
+    "rank_recent": 54,
     "zones": {
-      "high": 1034,
-      "low": 6247,
-      "null": 78067,
-      "wh": 616,
+      "high": 1044,
+      "low": 6275,
+      "null": 80701,
+      "wh": 647,
       "pochven": 543
     },
     "zones_recent": {
       "high": 51,
-      "low": 370,
-      "null": 6551,
-      "wh": 14,
-      "pochven": 72
+      "low": 362,
+      "null": 7711,
+      "wh": 43,
+      "pochven": 2
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

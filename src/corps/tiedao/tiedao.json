@@ -3,12 +3,7 @@
     "id": 98807018,
     "cn_name": "铁道军团",
     "epithet": "铺设战略铁轨连通要塞的铁道劲旅，不仅开辟坦途，战时亦能化作重装铁甲奔赴抗敌前线",
-    "style": "forge",
-    "ratings": {
-      "pvp": 67,
-      "shenren": 10,
-      "influence": 52
-    }
+    "style": "forge"
   },
   "recruitment": {
     "last_seen": "2026-02-02",

@@ -3,17 +3,12 @@
     "id": 98652614,
     "cn_name": "图万·奥斯神殿",
     "epithet": "以战神狂热立足星海的重装先锋，全员崇尚绝对火力，每逢会战必定顶在对轰最前沿",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 86,
-      "shenren": 8,
-      "influence": 76
-    }
+    "style": "dynasty"
   },
   "esi": {
     "name": "Temple of Tuvan Orth",
     "ticker": "OSYTM",
-    "member_count": 466,
+    "member_count": 487,
     "ceo": {
       "id": 91254848,
       "name": "fliet99"
@@ -27,29 +22,29 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 86848,
-    "lost": 44758,
-    "isk_destroyed": 31297844203050,
-    "rank": 363,
-    "rank_recent": 88,
+    "kills": 90109,
+    "lost": 45797,
+    "isk_destroyed": 32380016882379,
+    "rank": 351,
+    "rank_recent": 61,
     "zones": {
-      "high": 764,
-      "low": 9580,
-      "null": 115245,
-      "wh": 3971,
-      "pochven": 629
+      "high": 768,
+      "low": 9727,
+      "null": 119381,
+      "wh": 3983,
+      "pochven": 630
     },
     "zones_recent": {
-      "high": 11,
-      "low": 1012,
-      "null": 7728,
-      "wh": 340,
+      "high": 15,
+      "low": 937,
+      "null": 9554,
+      "wh": 177,
       "pochven": 2
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   }
 }

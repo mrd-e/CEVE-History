@@ -3,12 +3,7 @@
     "id": 98547771,
     "cn_name": "辉煌之祈愿",
     "epithet": "D.C 阵营凝聚力拉满的铁血大家庭，机库敞开有求必应，一声号令全员披甲奔赴火线",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 86,
-      "shenren": 29,
-      "influence": 78
-    }
+    "style": "tycoon"
   },
   "recruitment": {
     "last_seen": "2026-11-15",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "B.O.P Supplication For Glorious",
     "ticker": ".BOP",
-    "member_count": 619,
+    "member_count": 626,
     "ceo": {
       "id": 2113791371,
       "name": "Apple Reborn"
@@ -32,30 +27,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "912091135",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 151432,
-    "lost": 75138,
-    "isk_destroyed": 55472689896718,
-    "rank": 193,
-    "rank_recent": 81,
+    "kills": 153166,
+    "lost": 75808,
+    "isk_destroyed": 56698644001093,
+    "rank": 192,
+    "rank_recent": 97,
     "zones": {
-      "high": 1701,
-      "low": 5698,
-      "null": 215762,
-      "wh": 2426,
+      "high": 1697,
+      "low": 5735,
+      "null": 218064,
+      "wh": 2495,
       "pochven": 429
     },
     "zones_recent": {
-      "high": 70,
-      "low": 231,
-      "null": 8307,
-      "wh": 190,
-      "pochven": 18
+      "high": 65,
+      "low": 212,
+      "null": 7744,
+      "wh": 183,
+      "pochven": 17
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

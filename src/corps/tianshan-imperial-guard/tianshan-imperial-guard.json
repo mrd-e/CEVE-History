@@ -3,12 +3,7 @@
     "id": 98833187,
     "cn_name": "天山禁军",
     "epithet": "贝斯前线的全期免忧禁军",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 64,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "warlord"
   },
   "esi": {
     "name": "Tianshan Imperial Guard",

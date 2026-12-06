@@ -3,12 +3,7 @@
     "id": 98626718,
     "cn_name": "宽带山",
     "epithet": "海派底蕴雄厚的全天候战备金库，三十二座月矿日夜喷金，重装战舰列阵巡航固若金汤",
-    "style": "syndicate",
-    "ratings": {
-      "pvp": 87,
-      "shenren": 13,
-      "influence": 80
-    }
+    "style": "syndicate"
   },
   "recruitment": {
     "last_seen": "2026-06-05",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "Kuan.Dai.Shan",
     "ticker": "KD.S",
-    "member_count": 1054,
+    "member_count": 1070,
     "ceo": {
       "id": 2115988005,
       "name": "LED Apterbringer"
@@ -32,30 +27,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "578434701",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 96282,
-    "lost": 42185,
-    "isk_destroyed": 41430067390116,
-    "rank": 396,
-    "rank_recent": 59,
+    "kills": 98089,
+    "lost": 42915,
+    "isk_destroyed": 42040492640297,
+    "rank": 387,
+    "rank_recent": 84,
     "zones": {
-      "high": 1073,
-      "low": 3914,
-      "null": 128059,
-      "wh": 4226,
+      "high": 1079,
+      "low": 3946,
+      "null": 130480,
+      "wh": 4302,
       "pochven": 708
     },
     "zones_recent": {
-      "high": 21,
-      "low": 283,
-      "null": 7792,
-      "wh": 309,
-      "pochven": 7
+      "high": 23,
+      "low": 256,
+      "null": 7503,
+      "wh": 224,
+      "pochven": 2
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

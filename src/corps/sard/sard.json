@@ -3,12 +3,7 @@
     "id": 98540583,
     "cn_name": "SARD 特别执法部",
     "epithet": "凛冬最锋利的尖刀执法军团，重甲旗舰全线列阵，警报响起即是全服战报刷屏之时",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 94,
-      "shenren": 13,
-      "influence": 90
-    }
+    "style": "warlord"
   },
   "recruitment": {
     "last_seen": "2026-01-11",
@@ -17,7 +12,7 @@
   "esi": {
     "name": "Special law enforcement department",
     "ticker": "SARD.",
-    "member_count": 3144,
+    "member_count": 3202,
     "ceo": {
       "id": 2113483277,
       "name": "Trumps Bloodthirst Feynman"
@@ -31,30 +26,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "162894513",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 246357,
-    "lost": 71704,
-    "isk_destroyed": 114822107633153,
-    "rank": 56,
-    "rank_recent": 2,
+    "kills": 254827,
+    "lost": 74746,
+    "isk_destroyed": 116658504934942,
+    "rank": 54,
+    "rank_recent": 1,
     "zones": {
-      "high": 3451,
-      "low": 22628,
-      "null": 280641,
-      "wh": 2333,
-      "pochven": 7782
+      "high": 3510,
+      "low": 22944,
+      "null": 291671,
+      "wh": 2409,
+      "pochven": 7804
     },
     "zones_recent": {
-      "high": 235,
-      "low": 1416,
-      "null": 29833,
-      "wh": 100,
-      "pochven": 400
+      "high": 236,
+      "low": 1428,
+      "null": 31338,
+      "wh": 146,
+      "pochven": 241
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

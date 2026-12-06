@@ -1,34 +1,56 @@
-{#- 军团目录商业卡片。传入 c（军团页面对象）。 -#}
+{#- 军团目录卡片（月榜）。传入 c（军团页面对象）和 board（全站 corpBoard）。左侧安全等级脊按区域占比分段，右侧身份与月度读数；名次样式对所有军团相同。 -#}
 {%- set d = c.data -%}
+{%- set m = d.monthly -%}
+{%- set s = m.stats if m else null -%}
 {%- set status = d.status -%}
-{%- set ratings = d.corp.ratings -%}
-{%- set dims = d.ratingDimensions -%}
-{%- set ratingFull = false -%}
-<li class="card corp-card corp-style-{{ d.styleKey }}" data-group="{{ status.group }}" data-rank="{{ d.zkb.rank_recent }}" data-pvp="{{ ratings.pvp }}" data-shenren="{{ ratings.shenren }}" data-tank="{{ (d.zkb.lost / d.zkb.kills) if d.zkb.kills else 0 }}" data-alliance="{{ d.esi | corpAlliance }}" data-zones="{% for z in d.zones %}{{ z.key }} {% endfor %}" data-key="{{ d | corpKey }}">
+{%- set main = d.zones[0] -%}
+<li class="corp-card zone-{{ main.key if main else 'none' }}{% if status.state == 'dormant' %} is-dormant{% endif %}" data-group="{{ status.group }}" data-order="{{ m.position if m and m.position else 99999 }}" data-pilots="{{ s.pilots if s else -1 }}" data-kills="{{ s.kills if s else -1 }}" data-intensity="{{ s.intensity if s else -1 }}" data-founded="{{ d.esi.date_founded }}" data-alliance="{{ d.esi | corpAlliance }}" data-zones="{% for z in d.zones %}{{ z.key }} {% endfor %}" data-key="{{ d | corpKey }}">
   <a class="corp-card-link" href="{{ c.url | url }}">
-    {%- if d.allianceBackdrop %}<img class="corp-al-backdrop" src="{{ d.allianceBackdrop | url }}" alt="" width="128" height="128" loading="lazy" decoding="async">{% endif %}
-    <span class="corp-card-ribbon">
-      <span class="corp-card-meta">{% if d.esi.alliance %}<strong title="{{ d.esi.alliance.name }}">{{ d.esi.alliance.ticker }}</strong>{% else %}独立军团{% endif %}{% for z in d.zones %} · {{ z.name }}{% endfor %}</span>
-      <span class="corp-card-pills">
-        {%- if status.state == "active" %}<span class="corp-pill pill-live">活跃</span>{% else %}<span class="corp-pill pill-ash">沉寂</span>{% endif %}
-        {%- if status.recruiting %}<span class="corp-pill pill-recruit">招新</span>{% endif -%}
+    <span class="sec-spine" role="img" aria-label="常驻区域：{% for z in d.zones %}{% if not loop.first %}、{% endif %}{{ z.name }}{% if d.zones.length > 1 %} {{ z.percent }}%{% endif %}{% else %}全域，无固定驻地{% endfor %}">
+      {%- for z in d.zones %}
+      <span class="sec-seg zone-{{ z.key }}" style="flex-grow: {{ z.share }}"><span class="sec-name">{{ z.name }}</span></span>
+      {%- else %}
+      <span class="sec-seg zone-none"><span class="sec-name">全域</span></span>
+      {%- endfor %}
+    </span>
+    <span class="corp-card-body">
+      <span class="corp-card-top">
+        <span class="corp-rank">
+          {%- if m and m.rank %}第 {{ m.rank }} 名
+            {%- if m.change.kind == 'up' %}<span class="rank-move move-up" title="比上月上升 {{ m.change.by }} 名">▲{{ m.change.by }}</span>
+            {%- elif m.change.kind == 'down' %}<span class="rank-move move-down" title="比上月下降 {{ m.change.by }} 名">▼{{ m.change.by }}</span>
+            {%- elif m.change.kind == 'new' %}<span class="rank-move move-new" title="上月未上榜">新上榜</span>
+            {%- elif m.change.kind == 'same' %}<span class="rank-move move-same" title="与上月名次相同">持平</span>{% endif %}
+          {%- else %}<span class="rank-off">未上榜</span>{% endif -%}
+        </span>
+        <span class="corp-card-tags">
+          {%- if d.esi.alliance %}<span class="corp-card-al" title="{{ d.esi.alliance.name }}">{{ d.esi.alliance.ticker }}</span>{% else %}<span class="corp-card-al">独立</span>{% endif %}
+          {%- if status.state == "active" %}<span class="corp-pill pill-live">活跃</span>{% else %}<span class="corp-pill pill-ash">沉寂</span>{% endif %}
+          {%- if status.recruiting %}<span class="corp-pill pill-recruit">招新</span>{% endif -%}
+        </span>
+      </span>
+      <span class="corp-card-head">
+        <img class="corp-card-emblem" src="{{ d.emblemSrc | url }}" alt="" width="52" height="52" loading="lazy" decoding="async">
+        <span class="corp-card-id">
+          <span class="corp-card-title">{{ d.displayName }}<span class="corp-card-ticker">{{ d.esi.ticker }}</span></span>
+          <span class="corp-card-en" lang="en">{{ d.esi.name }}</span>
+        </span>
+      </span>
+      <span class="corp-card-pitch">{{ d.corp.epithet }}</span>
+      {%- if s %}
+      <span class="corp-readout" aria-label="{{ board.monthName }}战报">
+        <span class="readout"><strong>{{ s.pilots | killCount }}</strong><small>活跃人数</small></span>
+        <span class="readout"><strong>{{ s.kills | killCount }}</strong><small>击杀</small></span>
+        <span class="readout" title="出勤人次 {{ s.sorties }} ÷ 活跃人数（不是在册人数），一场战斗算一次出勤"><strong>{{ s.intensity }}</strong><small>人均出勤</small></span>
+      </span>
+      {%- else %}
+      <span class="corp-readout is-quiet">本月无战报</span>
+      {%- endif %}
+      <span class="corp-card-foot">
+        <span>{{ d.esi.date_founded | truncate(4, true, '') }} 年创立</span>
+        <span>在册 {{ d.esi.member_count }} 人</span>
+        {%- if m and m.score != null %}<span class="corp-score" title="综合分：活跃人数、击杀、人均出勤按数值折算成 0–100 分后按 40% 40% 20% 相加">综合 {{ m.score }}</span>{% endif %}
       </span>
     </span>
-    <span class="corp-card-head">
-      <span class="corp-crest-sm{% if status.state == 'dormant' %} is-dormant{% endif %}">
-        <img class="corp-emblem" src="{{ d.emblemSrc | url }}" alt="" width="64" height="64" loading="lazy" decoding="async">
-      </span>
-      <span class="corp-card-id">
-        <span class="corp-card-title">{{ d.displayName }} <span class="corp-ticker-sm">[{{ d.esi.ticker }}]</span></span>
-        <span class="corp-card-en" lang="en">{{ d.esi.name }}</span>
-      </span>
-    </span>
-    <span class="corp-card-pitch"><span class="corp-card-pitch-text">“{{ d.corp.epithet }}”</span></span>
-    {% include "corp-ratings.njk" %}
-    <span class="corp-card-foot">
-      <span>{{ d.esi.date_founded | truncate(4, true, '') }} 创立</span>
-      <span><strong>{{ d.esi.member_count }}</strong> 人</span>
-      <span><strong>{{ d.zkb.kills | killCount }}</strong> 杀</span>
-      {%- if d.zkb.rank_recent %}<span class="corp-rank-chip" title="zKillboard 全服军团排名，按近 90 天战绩计算">zKB 近期第 {{ d.zkb.rank_recent }} 名</span>{% endif %}
-    </span>
-  </a></li>
+  </a>
+</li>

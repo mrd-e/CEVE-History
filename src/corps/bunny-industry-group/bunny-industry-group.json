@@ -3,12 +3,7 @@
     "id": 98633592,
     "cn_name": "Bunny Industry Group",
     "epithet": "以活泼形象为包装的高端精密军工，自主研发尖端配件，用硬核技术实力赢得高度信赖",
-    "style": "syndicate",
-    "ratings": {
-      "pvp": 10,
-      "shenren": 10,
-      "influence": 38
-    }
+    "style": "syndicate"
   },
   "esi": {
     "name": "Bunny Industry Group",

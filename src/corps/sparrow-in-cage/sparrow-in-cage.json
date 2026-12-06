@@ -3,12 +3,7 @@
     "id": 98833956,
     "cn_name": "笼中雀",
     "epithet": "身居藩篱却心怀苍穹的远征者，暗中积蓄磅礴力量，随时准备展翅高飞翱翔万里星汉",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 71,
-      "shenren": 10,
-      "influence": 46
-    }
+    "style": "tycoon"
   },
   "recruitment": {
     "last_seen": "2026-10-08",

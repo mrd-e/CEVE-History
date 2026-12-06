@@ -4,17 +4,12 @@
     "cn_name": "Baby-Bus",
     "epithet": "前 CEO 吃脚本永封、税率拉满停招的宝宝巴士",
     "style": "neon",
-    "recruitment_closed": true,
-    "ratings": {
-      "pvp": 79,
-      "shenren": 11,
-      "influence": 50
-    }
+    "recruitment_closed": true
   },
   "esi": {
     "name": "Baby-Bus",
     "ticker": "B.Y.B",
-    "member_count": 395,
+    "member_count": 389,
     "ceo": {
       "id": 2123918599,
       "name": "FUJIE YO"
@@ -35,7 +30,7 @@
     "lost": 15835,
     "isk_destroyed": 10704956628062,
     "rank": 1924,
-    "rank_recent": 298,
+    "rank_recent": 301,
     "zones": {
       "high": 172,
       "low": 873,
@@ -46,7 +41,7 @@
     "zones_recent": {
       "high": 8,
       "low": 41,
-      "null": 4819,
+      "null": 4699,
       "wh": 53,
       "pochven": 3
     },

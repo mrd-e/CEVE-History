@@ -1,6 +1,12 @@
+// 同一个 Worker 管两件互不阻塞的事：天书订阅检测（每 10 分钟）与军团月榜检查（每天一次），见 ADR 0005、0013。
 const site = 'https://www.eveonline.com';
 const repository = 'mrd-e/CEVE-History';
 const workflow = `https://api.github.com/repos/${repository}/actions/workflows/news.yml`;
+const corpsWorkflow = `https://api.github.com/repos/${repository}/actions/workflows/corps.yml`;
+// 军团月榜每天 UTC 06:00（北京时间 14:00）查一次；上月最后一天的击杀存档约 1 日 10:00 UTC 发布，2 日起才处理。
+// 只导出 default：Cloudflare 模块 Worker 的具名导出留给入口类。
+const CORPS_CHECK_HOUR = 6;
+const CORPS_FIRST_DAY = 2;
 const loreSite = 'https://universe.eveonline.com';
 // 与 scripts/news-lore.mjs 的 LORE_COLUMNS、scripts/ci-news/sync.py 同序，测试核对三处一致。
 const loreColumns = ['new-eden-news', 'interstellar-correspondents', 'chronicles', 'short-stories',
@@ -51,30 +57,53 @@ async function loreChanged(lore) {
   return false;
 }
 
-export default {
-  async scheduled(event, env) {
-    const stateResponse = await fetch(`https://raw.githubusercontent.com/${repository}/main/.github/news-state.json`);
-    if (!stateResponse.ok && stateResponse.status !== 404) throw new Error(`读取订阅状态失败 HTTP ${stateResponse.status}`);
-    const state = stateResponse.ok ? await stateResponse.json() : null;
-    // 额度恢复前不调度翻译；已完成文章仍可请求部署。
-    if (state?.modelRetryAfter && Date.parse(state.modelRetryAfter) > event.scheduledTime && !state.deploy) return;
-    const rss = await (await checked(`${site}/rss`)).text();
-    const items = [...rss.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
-    if (!items.length) throw new Error('RSS 缺少新闻条目');
-    const hasNewArticle = items.map(([, item]) => {
-      const slug = item.match(/<link>\s*https?:\/\/(?:www\.)?eveonline\.com\/(?:en\/)?news\/view\/([\w-]+)\/?(?:[?#][^<]*)?\s*<\/link>/i)?.[1];
-      if (!slug) throw new Error('RSS 新闻链接格式异常');
-      return slug;
-    }).some(slug => !state?.feed.includes(slug) && !state?.baseline.includes(slug));
-    const hourly = new Date(event.scheduledTime).getUTCMinutes() === 0;
-    if (state && !hasNewArticle && !(hourly && (state.pending.length || state.lore?.pending.length || state.deploy ||
-      await patchChanged(state) || await loreChanged(state.lore)))) return;
+// 没有未完成的运行才唤起，避免同一工作流排队重复。
+async function dispatchIdle(url, env) {
+  const headers = { Authorization: `Bearer ${env.GITHUB_TOKEN}`, 'User-Agent': 'ceve-history-news' };
+  const runs = await (await checked(`${url}/runs?branch=main&per_page=5`, { headers })).json();
+  if (runs.workflow_runs.some(run => run.status !== 'completed')) return;
+  await checked(`${url}/dispatches`, {
+    method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main' })
+  });
+}
 
-    const headers = { Authorization: `Bearer ${env.GITHUB_TOKEN}`, 'User-Agent': 'ceve-history-news' };
-    const runs = await (await checked(`${workflow}/runs?branch=main&per_page=5`, { headers })).json();
-    if (runs.workflow_runs.some(run => run.status !== 'completed')) return;
-    await checked(`${workflow}/dispatches`, {
-      method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main' })
-    });
+async function news(event, env) {
+  const stateResponse = await fetch(`https://raw.githubusercontent.com/${repository}/main/.github/news-state.json`);
+  if (!stateResponse.ok && stateResponse.status !== 404) throw new Error(`读取订阅状态失败 HTTP ${stateResponse.status}`);
+  const state = stateResponse.ok ? await stateResponse.json() : null;
+  // 额度恢复前不调度翻译；已完成文章仍可请求部署。
+  if (state?.modelRetryAfter && Date.parse(state.modelRetryAfter) > event.scheduledTime && !state.deploy) return;
+  const rss = await (await checked(`${site}/rss`)).text();
+  const items = [...rss.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
+  if (!items.length) throw new Error('RSS 缺少新闻条目');
+  const hasNewArticle = items.map(([, item]) => {
+    const slug = item.match(/<link>\s*https?:\/\/(?:www\.)?eveonline\.com\/(?:en\/)?news\/view\/([\w-]+)\/?(?:[?#][^<]*)?\s*<\/link>/i)?.[1];
+    if (!slug) throw new Error('RSS 新闻链接格式异常');
+    return slug;
+  }).some(slug => !state?.feed.includes(slug) && !state?.baseline.includes(slug));
+  const hourly = new Date(event.scheduledTime).getUTCMinutes() === 0;
+  if (state && !hasNewArticle && !(hourly && (state.pending.length || state.lore?.pending.length || state.deploy ||
+    await patchChanged(state) || await loreChanged(state.lore)))) return;
+  await dispatchIdle(workflow, env);
+}
+
+// 军团月榜：main 上的最新一期早于上一个自然月就唤起；当天失败的，次日同一时刻再查。
+async function corps(event, env) {
+  const now = new Date(event.scheduledTime);
+  if (now.getUTCHours() !== CORPS_CHECK_HOUR || now.getUTCMinutes() !== 0 || now.getUTCDate() < CORPS_FIRST_DAY) return;
+  const response = await fetch(`https://raw.githubusercontent.com/${repository}/main/src/_data/corpMonthly.json`);
+  if (!response.ok && response.status !== 404) throw new Error(`读取军团月榜失败 HTTP ${response.status}`);
+  const latest = response.ok ? (await response.json()).months?.at(-1) ?? '' : '';
+  const target = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+  if (latest >= target) return;
+  await dispatchIdle(corpsWorkflow, env);
+}
+
+export default {
+  // 两件事各自跑完；任一出错，等另一件也结束后再报告失败。
+  async scheduled(event, env) {
+    const results = await Promise.allSettled([news(event, env), corps(event, env)]);
+    const failed = results.find(result => result.status === 'rejected');
+    if (failed) throw failed.reason;
   }
 };

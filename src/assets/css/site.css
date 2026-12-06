@@ -86,17 +86,11 @@
   --hei-fg: #e8e2d4;
   --hei-bg: rgba(0, 0, 0, 0.35);
   --hei-edge: #59606e;
-  --meter-pvp-a: #c9372c;
-  --meter-pvp-b: #f59b35;
-  --meter-pvp-ink: #f8a24b;
-  --meter-shenren-a: #7e2bd4;
-  --meter-shenren-b: #eb3b88;
-  --meter-shenren-ink: #f26ba8;
-  --meter-inf-a: #1c7ed6;
-  --meter-inf-b: #34d399;
-  --meter-inf-ink: #57dfb4;
-  --meter-track: rgba(6, 9, 14, 0.75);
-  --meter-tick: rgba(0, 0, 0, 0.5);
+  --zone-high: #4aa8ff;    /* 区域：沿用游戏安全等级配色 */
+  --zone-low: #f0a23b;
+  --zone-null: #ff4d5e;
+  --zone-wh: #a77bff;
+  --zone-pochven: #e35dbb;
   --style-tycoon-1: #e5b84b;
   --style-tycoon-2: #f7df94;
   --style-warlord-1: #ef4b3f;
@@ -119,7 +113,6 @@
   --style-corsair-2: #e9dba8;
   --style-nebula-1: #ff6f98;
   --style-nebula-2: #ffd98a;
-  --corp-plate-mix: 62%;
 
   /* 字体：默认黑体，只用读者设备自带的字体，不下载任何字库。页眉“宋／黑”按钮可切到宋体（见下方 data-font 一段）。
      --sans 黑体：界面文字，也是默认的阅读字体；有思源黑体优先。
@@ -225,17 +218,11 @@
   --hei-fg: #f4efe4;
   --hei-bg: rgba(28, 26, 23, 0.05);
   --hei-edge: #1c1a17;
-  --meter-pvp-a: #b82c22;
-  --meter-pvp-b: #e07b1c;
-  --meter-pvp-ink: #a83c14;
-  --meter-shenren-a: #6a21b8;
-  --meter-shenren-b: #c9266d;
-  --meter-shenren-ink: #9e1b56;
-  --meter-inf-a: #1664ab;
-  --meter-inf-b: #1c9e72;
-  --meter-inf-ink: #156e52;
-  --meter-track: rgba(60, 46, 26, 0.13);
-  --meter-tick: rgba(255, 252, 245, 0.7);
+  --zone-high: #1f6fc0;
+  --zone-low: #a8650c;
+  --zone-null: #c02a39;
+  --zone-wh: #6a43c4;
+  --zone-pochven: #a52c84;
   --style-tycoon-1: #966b14;
   --style-tycoon-2: #b88a28;
   --style-warlord-1: #b8281e;
@@ -258,7 +245,6 @@
   --style-corsair-2: #7a6624;
   --style-nebula-1: #b8325a;
   --style-nebula-2: #9a6a10;
-  --corp-plate-mix: 88%;
   color-scheme: light;
 }
 
@@ -469,6 +455,8 @@ main.wrap { flex: 1; padding-top: 1.5rem; padding-bottom: 3rem; }
   display: flex; flex-wrap: wrap; gap: .4rem; padding: .25rem 0;
 }
 .tag-wrap.is-collapsed .tag-bar { max-height: calc(1.9rem + .5rem); overflow: hidden; }
+/* 有 JS 时先按收起高度显示，脚本量完再定，免得刷新时整排标签先展开再收起 */
+.js .tag-wrap:not(.is-ready):has(> .tag-more) > .tag-bar { max-height: calc(1.9rem + .5rem); overflow: hidden; }
 .tag-bar .chip { flex: none; height: 1.9rem; font: inherit; font-size: .88rem; background: transparent; cursor: pointer; }
 .tag-more {
   flex: none; margin-top: .25rem; height: 1.9rem; padding: 0 .7rem;
@@ -727,8 +715,6 @@ main.wrap { flex: 1; padding-top: 1.5rem; padding-bottom: 3rem; }
 .chip-shenren:not(.is-active) { color: var(--shenren); border-color: var(--shenren); }
 .chip-upzhu:not(.is-active) { color: var(--upzhu); border-color: var(--upzhu); }
 .chip-recruit:not(.is-active) { color: var(--recruit); border-color: var(--recruit); }
-.chip-pvp:not(.is-active) { color: var(--meter-pvp-ink); border-color: color-mix(in srgb, var(--meter-pvp-ink) 55%, transparent); }
-#corp-sorts .chip-shenren:not(.is-active) { color: var(--meter-shenren-ink); border-color: color-mix(in srgb, var(--meter-shenren-ink) 55%, transparent); }
 /* 列传六维排序：未选时字与边框用本维颜色，选中时整枚填色 */
 .chip-axis:not(.is-active) { color: var(--axis); border-color: color-mix(in srgb, var(--axis) 55%, transparent); }
 .tag-bar .chip-axis.is-active { background: var(--axis); border-color: var(--axis); color: var(--bg); }
@@ -738,7 +724,6 @@ main.wrap { flex: 1; padding-top: 1.5rem; padding-bottom: 3rem; }
 .chip-axis-charisma { --axis: var(--axis-charisma); }
 .chip-axis-politics { --axis: var(--axis-politics); }
 .chip-axis-wealth { --axis: var(--axis-wealth); }
-.chip-influence:not(.is-active) { color: var(--meter-inf-ink); border-color: color-mix(in srgb, var(--meter-inf-ink) 55%, transparent); }
 
 /* ---------- 军团目录与军团页：浮夸商业招商风格 × 六大流派 ---------- */
 .corp-style-tycoon {
@@ -856,208 +841,175 @@ main.wrap { flex: 1; padding-top: 1.5rem; padding-bottom: 3rem; }
   margin: .35rem 0 0;
   line-height: 1.4;
 }
-#corp-cards.is-default > :not([data-group="recruiting"]) { display: none; }
-
-/* 目录网格：招商名片。顶上一块实色招牌门头，流派靠门头下沿的大轮廓与战徽框形状区分；正文素底，不铺纹样 */
-.cards.corp-cards {
-  margin-top: 1rem;
-  gap: 1.1rem .9rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
-}
-.corp-card .corp-card-link {
-  --edge: 12px;
-  --plate: color-mix(in srgb, var(--corp-c1) var(--corp-plate-mix), #121216);
-  position: relative; isolation: isolate; overflow: hidden;
-  display: flex; flex-direction: column; gap: .7rem; height: 100%;
-  padding: 0 .9rem .8rem; border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--corp-c1) 30%, var(--line));
-  background: var(--surface);
-  box-shadow: var(--panel-shadow);
-  transition: transform .16s, border-color .16s, box-shadow .16s;
-}
-.corp-card .corp-card-link:focus-visible { outline-offset: -4px; }
-.corp-card .corp-card-link:hover {
-  transform: translateY(-2px);
-  border-color: var(--corp-c1);
-  box-shadow: var(--panel-shadow), 0 12px 30px -14px color-mix(in srgb, var(--corp-c1) 55%, transparent);
-}
-
-/* 招牌门头：实色底，只放联盟、区域与状态 */
-.corp-card-ribbon {
-  display: flex; align-items: center; justify-content: space-between; gap: .4rem;
-  margin: 0 -.9rem; padding: .5rem .9rem calc(.5rem + var(--edge));
-  background: var(--plate); color: #fff;
-}
-.corp-card-meta {
-  min-width: 0; font-size: .74rem; color: rgba(255, 255, 255, .82);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.corp-card-meta strong { color: #fff; font-family: var(--mono); font-weight: 700; }
-/* 联盟徽标放大淡化作卡片底图：偏右下、出血裁切、向左上渐隐，压在面板底色之上、文字之下 */
 :root { --al-backdrop-opacity: .17; }
 :root[data-theme="light"] { --al-backdrop-opacity: .22; }
-.corp-al-backdrop {
-  position: absolute; z-index: -1; right: -22%; bottom: -14%;
-  width: 82%; height: auto; aspect-ratio: 1; pointer-events: none;
-  opacity: var(--al-backdrop-opacity); filter: saturate(.6);
-  -webkit-mask-image: radial-gradient(circle at 60% 60%, #000 35%, transparent 70%);
-  mask-image: radial-gradient(circle at 60% 60%, #000 35%, transparent 70%);
-  transition: opacity .3s, transform .6s;
-}
-.corp-card-link:hover .corp-al-backdrop { opacity: calc(var(--al-backdrop-opacity) * 1.4); transform: rotate(-6deg) scale(1.04); }
-@media (prefers-reduced-motion: reduce) { .corp-card-link:hover .corp-al-backdrop { transform: none; } }
-.corp-card-ribbon .pill-ash { background: rgba(0, 0, 0, .28); color: rgba(255, 255, 255, .8); }
 
-/* 财阀：证券抬头——平直门头，下压金色双线 */
-.corp-style-tycoon .corp-card-ribbon { padding-bottom: .55rem; margin-bottom: .15rem; border-bottom: 4px double var(--corp-c2); }
+/* 区域标识：沿用游戏安全等级配色，另配一种纹样与代表安全等级，灰度下也分得清。纹样走 mask，颜色随主题变。 */
+.zone-high { --zone: var(--zone-high); --tex: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 5px); --tex-size: auto; --tex-alpha: .34; }
+.zone-low { --zone: var(--zone-low); --tex: repeating-linear-gradient(-45deg, #000 0 5px, transparent 5px 12px); --tex-size: auto; --tex-alpha: .2; }
+.zone-null {
+  --zone: var(--zone-null);
+  --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='24'%3E%3Cpath d='M7 0V4L14 8V16L7 20V24M7 4L0 8V16L7 20' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+  --tex-size: 14px 24px; --tex-alpha: .32;
+}
+.zone-wh { --zone: var(--zone-wh); --tex: repeating-radial-gradient(ellipse 160% 90% at 18% 112%, transparent 0 6px, #000 6px 7.2px); --tex-size: auto; --tex-alpha: .4; }
+.zone-pochven {
+  --zone: var(--zone-pochven);
+  --tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M1 13L8 1L15 13Z' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E");
+  --tex-size: 16px 14px; --tex-alpha: .34;
+}
+.zone-none { --zone: var(--text-faint); --tex: radial-gradient(#000 1px, transparent 1.6px); --tex-size: 7px 7px; --tex-alpha: .45; }
 
-/* 军阀：装甲——门头整条斜切，八角战徽框 */
-.corp-style-warlord .corp-card-ribbon { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--edge)), 0 100%); }
-.corp-style-warlord .corp-crest-sm {
-  --oct: polygon(28% 0, 72% 0, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0 72%, 0 28%);
-  border: 0; border-radius: 0; padding: 2px;
-  background: linear-gradient(160deg, var(--corp-c1), var(--corp-c2));
-  clip-path: var(--oct);
+/* 目录：月榜卡片。左侧安全等级脊按区域占比分段，右侧身份与月度读数；名次样式人人相同。桌面一行三张，一屏多看几家 */
+.corp-cards {
+  list-style: none; margin: .8rem 0 0; padding: 0;
+  display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22.5rem), 1fr));
 }
-.corp-style-warlord .corp-crest-sm img { border-radius: 0; clip-path: var(--oct); background: var(--bg-sunk); }
+.corp-card .corp-card-link {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr); height: 100%;
+  border-radius: 8px; overflow: hidden; color: inherit; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line-soft); box-shadow: var(--panel-shadow);
+  transition: border-color .15s, transform .15s;
+}
+.corp-card .corp-card-link:hover { border-color: color-mix(in srgb, var(--zone) 60%, var(--line)); transform: translateY(-1px); }
+.corp-card .corp-card-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .corp-card .corp-card-link:hover { transform: none; } }
 
-/* 商会：档案夹——门头右侧下垂一块标签页，方角盖印战徽框 */
-.corp-style-syndicate .corp-card-link { border-radius: 3px; }
-.corp-style-syndicate .corp-card-ribbon {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 64% 100%, calc(64% - var(--edge)) calc(100% - var(--edge)), 0 calc(100% - var(--edge)));
+.sec-spine { display: flex; flex-direction: column; min-height: 100%; }
+.sec-seg {
+  position: relative; isolation: isolate; flex: 1 1 0; min-height: 2.6rem; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: .6rem 0 .45rem; color: var(--zone);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--zone) 30%, var(--bg-sunk)), color-mix(in srgb, var(--zone) 12%, var(--bg-sunk)));
 }
-.corp-style-syndicate .corp-crest-sm {
-  border-radius: 0; border-color: var(--corp-c1);
-  box-shadow: 3px 3px 0 color-mix(in srgb, var(--corp-c1) 30%, transparent);
+.sec-seg::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: var(--zone); opacity: var(--tex-alpha);
+  -webkit-mask: var(--tex) 0 0 / var(--tex-size); mask: var(--tex) 0 0 / var(--tex-size);
 }
-.corp-style-syndicate .corp-crest-sm img { border-radius: 0; }
+.sec-seg + .sec-seg { border-top: 2px solid var(--bg); }
+/* 主区域名是卡片的题签：宋体竖排大字；次区域小字居中 */
+.sec-name {
+  writing-mode: vertical-rl; text-orientation: upright;
+  font-family: var(--serif); font-size: 1.25rem; font-weight: 700; letter-spacing: .1em; line-height: 1;
+  text-shadow: 0 0 .5em color-mix(in srgb, var(--zone) var(--num-glow), transparent);
+}
+/* “00”在竖排里横着并成一格，不拆成上下两个 0 */
+.zone-null > .sec-name { text-combine-upright: all; letter-spacing: 0; font-family: var(--sans); font-weight: 800; }
+.sec-seg:not(:first-child) { justify-content: center; }
+.sec-seg:not(:first-child) .sec-name { font-size: .72rem; letter-spacing: .06em; text-shadow: none; color: color-mix(in srgb, var(--zone) 75%, var(--text)); }
+.corp-card.is-dormant .sec-spine, .corp-card.is-dormant .corp-card-emblem { filter: grayscale(.8) brightness(.85); }
 
-/* 霓虹：灯箱——双色渐变门头带一道灯光，大圆角，发光圆形战徽框 */
-.corp-style-neon .corp-card-link { border-radius: 16px; }
-.corp-style-neon .corp-card-ribbon {
-  padding-bottom: .55rem; margin-bottom: .15rem;
-  background: linear-gradient(100deg, var(--plate), color-mix(in srgb, var(--corp-c2) var(--corp-plate-mix), #121216));
-  box-shadow: 0 3px 0 -1px var(--corp-c2), 0 6px 16px -4px color-mix(in srgb, var(--corp-c2) 70%, transparent);
+.corp-card-body { display: flex; flex-direction: column; gap: .4rem; min-width: 0; padding: .55rem .75rem .5rem; }
+.corp-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .74rem; }
+.corp-rank { color: var(--text-dim); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rank-off { color: var(--text-faint); font-weight: 400; }
+.rank-move { margin-left: .4rem; font-size: .7rem; }
+.move-up { color: var(--live); }
+.move-down { color: var(--zhu); }
+.move-new { color: var(--gold); }
+.move-same { color: var(--text-faint); font-weight: 400; }
+.corp-card-tags { display: inline-flex; align-items: center; gap: .25rem; min-width: 0; }
+.corp-card-al {
+  min-width: 0; max-width: 7rem; margin-right: .15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: 700; color: var(--text-dim);
 }
-.corp-style-neon .corp-crest-sm {
-  border: 0; border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--corp-c1), 0 0 14px -3px var(--corp-c1);
+.corp-card-head { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.corp-card-emblem {
+  flex: none; width: 36px; height: 36px; padding: 1px; object-fit: contain;
+  border-radius: 5px; background: var(--bg-sunk); border: 1px solid var(--line-soft);
 }
-.corp-style-neon .corp-crest-sm img { border-radius: 50%; }
+.corp-card-id { display: flex; flex-direction: column; gap: .05rem; min-width: 0; }
+.corp-card-title { font-family: var(--read); font-size: 1rem; font-weight: 700; line-height: 1.25; color: var(--text); overflow-wrap: anywhere; }
+.corp-card-ticker { margin-left: .4rem; font-family: var(--sans); font-size: .68rem; font-weight: 700; letter-spacing: .02em; color: var(--zone); vertical-align: .1em; }
+.corp-card-en { font-size: .68rem; line-height: 1.3; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 宣传语完整显示，不截断 */
+.corp-card-pitch { font-family: var(--read); font-size: .8rem; line-height: 1.5; color: var(--text-dim); text-wrap: pretty; }
+.corp-card-pitch::before { content: "“"; color: var(--zone); }
+.corp-card-pitch::after { content: "”"; color: var(--zone); }
 
-/* 王朝：牌匾——门头正中垂下吊坠尖角，粗边印章战徽框 */
-.corp-style-dynasty .corp-card-link { border-radius: 3px; }
-.corp-style-dynasty .corp-card-ribbon {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--edge)), calc(50% + var(--edge) * 1.4) calc(100% - var(--edge)), 50% 100%, calc(50% - var(--edge) * 1.4) calc(100% - var(--edge)), 0 calc(100% - var(--edge)));
+.corp-readout {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: auto;
+  padding-top: .4rem; border-top: 1px solid var(--line-soft);
 }
-.corp-style-dynasty .corp-crest-sm {
-  border: 3px solid var(--corp-c1); border-radius: 4px;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--corp-c2) 55%, transparent);
+.readout { display: flex; flex-direction: column; min-width: 0; padding: 0 .5rem; border-left: 1px solid color-mix(in srgb, var(--zone) 40%, var(--line-soft)); }
+.readout:first-child { padding-left: 0; border-left: 0; }
+.readout strong { font-size: 1.15rem; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+.readout small { font-size: .66rem; color: var(--text-faint); }
+.corp-readout.is-quiet { display: block; font-size: .78rem; color: var(--text-faint); }
+.corp-card-foot { display: flex; flex-wrap: wrap; gap: .15rem .75rem; font-size: .68rem; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.corp-score { margin-left: auto; color: var(--text-dim); }
+
+/* 窄屏：脊转为卡片顶部横条，各段横向按占比排 */
+@media (max-width: 640px) {
+  .corp-card .corp-card-link { grid-template-columns: minmax(0, 1fr); }
+  .sec-spine { flex-direction: row; min-height: 0; height: 2rem; }
+  .sec-seg { flex-direction: row; align-items: center; justify-content: flex-start; min-width: 3.4rem; min-height: 0; padding: 0 .75rem; }
+  .sec-seg + .sec-seg { border-top: 0; border-left: 2px solid var(--bg); }
+  .sec-seg:not(:first-child) { justify-content: center; padding: 0 .35rem; }
+  .sec-name { writing-mode: horizontal-tb; font-size: .95rem; letter-spacing: .08em; }
 }
 
-/* 幽灵：暗影——门头向右渐隐，虚线外框，虚线圆形战徽框 */
-.corp-style-phantom .corp-card-link {
-  border-radius: 18px 3px 18px 3px; border-style: dashed;
-  border-color: color-mix(in srgb, var(--corp-c1) 50%, var(--line));
-}
-.corp-style-phantom .corp-card-ribbon {
-  padding-bottom: .5rem; margin-bottom: .15rem;
-  background: linear-gradient(90deg, var(--plate) 35%, color-mix(in srgb, var(--corp-c1) 12%, transparent));
-}
-.corp-style-phantom .corp-crest-sm {
-  border: 1px dashed var(--corp-c2); border-radius: 50%;
-  box-shadow: 0 0 18px -6px color-mix(in srgb, var(--corp-c1) 60%, transparent);
-}
-.corp-style-phantom .corp-crest-sm img { border-radius: 50%; }
+/* 目录页头：月份、算法说明 */
+.corp-board-lede { max-width: var(--measure); }
+.corp-method { max-width: var(--measure); margin-top: .5rem; font-size: .88rem; color: var(--text-dim); }
+.corp-method summary { cursor: pointer; width: fit-content; color: var(--link); }
+.corp-method ul { margin: .5rem 0 .4rem; padding-left: 1.2rem; line-height: 1.7; }
+.corp-method p { margin: 0; }
 
-/* 重工：船坞——门头左高右低一级台阶，厚底座，六角战徽框 */
-.corp-style-forge .corp-card-link {
-  border-radius: 3px;
-  border-bottom: 4px solid color-mix(in srgb, var(--corp-c2) 55%, var(--line));
+/* 区域色块：筛选胶囊兼作图例，详情页区域标签也用它；只有颜色与纹样，不写字 */
+.zone-swatch {
+  position: relative; isolation: isolate; overflow: hidden; flex: none;
+  display: inline-block; width: 1.3rem; height: .95rem; margin-right: .4rem; vertical-align: -.12em;
+  border-radius: 2px; background: color-mix(in srgb, var(--zone) 30%, var(--bg-sunk));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zone) 55%, transparent);
 }
-.corp-style-forge .corp-card-ribbon {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--edge)), 58% calc(100% - var(--edge)), calc(58% - var(--edge)) 100%, 0 100%);
+.zone-swatch::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; background: var(--zone); opacity: var(--tex-alpha);
+  -webkit-mask: var(--tex) 0 0 / var(--tex-size); mask: var(--tex) 0 0 / var(--tex-size);
 }
-.corp-style-forge .corp-crest-sm {
-  --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  width: calc(64px * .866); /* 正六边形宽高比 √3:2，方盒会把它撑扁 */
-  border: 0; border-radius: 0; padding: 2px;
-  background: linear-gradient(180deg, var(--corp-c2), color-mix(in srgb, var(--corp-c2) 45%, var(--bg-sunk)));
-  clip-path: var(--hex);
-}
-.corp-style-forge .corp-crest-sm img { border-radius: 0; clip-path: var(--hex); background: var(--bg-sunk); }
+.zone-chip:not(.is-active) { border-color: color-mix(in srgb, var(--zone) 45%, var(--line)); }
+.tag-bar .zone-chip.is-active { background: color-mix(in srgb, var(--zone) 22%, var(--bg-raised)); border-color: var(--zone); color: var(--text); }
 
-/* 深渊：虫洞——门头下沿挖出一道凹弧，底部圆角，同心环战徽框 */
-.corp-style-abyss .corp-card-link { border-radius: 6px 6px 20px 20px; }
-.corp-style-abyss .corp-card-ribbon {
-  -webkit-mask: radial-gradient(ellipse 58% var(--edge) at 50% 100%, transparent 97%, #000);
-  mask: radial-gradient(ellipse 58% var(--edge) at 50% 100%, transparent 97%, #000);
+/* 军团页：月度战报，接在公司卡指标格之后 */
+.corp-report {
+  margin-top: .85rem; padding: .75rem .9rem .85rem; border-radius: 6px;
+  background: color-mix(in srgb, var(--bg-sunk) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--corp-c2) 26%, var(--line));
 }
-.corp-style-abyss .corp-crest-sm {
-  border: 1px solid var(--corp-c1); border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px color-mix(in srgb, var(--corp-c1) 50%, transparent), 0 0 0 7px var(--surface), 0 0 0 8px color-mix(in srgb, var(--corp-c2) 30%, transparent);
+.corp-report-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .8rem; margin-bottom: .6rem; }
+.corp-report-title { margin: 0; font-family: var(--read); font-size: 1rem; font-weight: 700; letter-spacing: .04em; color: var(--corp-c2); }
+.corp-report-rank { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; font-size: .85rem; color: var(--text-dim); }
+.corp-report-rank strong { font-size: 1.05rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.corp-report-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: .55rem .8rem; margin: 0; }
+.corp-report-grid > div { min-width: 0; }
+.corp-report-grid dt { font-size: .74rem; color: var(--text-faint); }
+.corp-report-grid dd { margin: 0; }
+.corp-report-grid .report-val { font-size: 1.35rem; font-weight: 800; line-height: 1.2; color: var(--text); font-variant-numeric: tabular-nums; }
+.corp-report-grid .report-vs { font-size: .74rem; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.report-vs.is-up { color: var(--live); }
+.report-vs.is-down { color: var(--zhu); }
+.corp-report-empty { margin: 0; font-size: .88rem; color: var(--text-faint); }
+.corp-report-zones { margin-top: .75rem; }
+.zone-bar { display: flex; height: .9rem; border-radius: 3px; overflow: hidden; background: var(--bg-sunk); }
+.zone-bar-seg { position: relative; isolation: isolate; min-width: 4px; background: color-mix(in srgb, var(--zone) 55%, var(--bg-sunk)); }
+.zone-bar-seg + .zone-bar-seg { border-left: 2px solid var(--bg); }
+.zone-bar-seg::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; background: var(--zone); opacity: var(--tex-alpha);
+  -webkit-mask: var(--tex) 0 0 / var(--tex-size); mask: var(--tex) 0 0 / var(--tex-size);
 }
-.corp-style-abyss .corp-crest-sm img { border-radius: 50%; }
+.zone-bar-legend { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: .35rem 0 0; padding: 0; list-style: none; font-size: .78rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.zone-bar-legend li::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .35rem; border-radius: 2px; background: var(--zone); }
 
-/* 学院：练习簿——门头右侧垂下一条书签，双线圆角战徽框 */
-.corp-style-academy .corp-card-link { border-radius: 3px 12px 12px 3px; }
-.corp-style-academy .corp-card-ribbon {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--edge)), calc(100% - 1.6rem) calc(100% - var(--edge)), calc(100% - 1.6rem) 100%, calc(100% - 2.15rem) calc(100% - 5px), calc(100% - 2.7rem) 100%, calc(100% - 2.7rem) calc(100% - var(--edge)), 0 calc(100% - var(--edge)));
+/* 军团页公司卡的区域标签：与目录卡片同一套区域色 */
+.corp-zone-tag {
+  display: inline-flex; align-items: center; padding: .12rem .48rem; border-radius: 4px;
+  font-size: .74rem; font-weight: 700; color: var(--zone);
+  background: color-mix(in srgb, var(--zone) 14%, var(--bg-sunk));
+  border: 1px solid color-mix(in srgb, var(--zone) 40%, transparent);
 }
-.corp-style-academy .corp-crest-sm { border: 3px double var(--corp-c1); border-radius: 14px; padding: 2px; }
-.corp-style-academy .corp-crest-sm img { border-radius: 9px; }
+.corp-zone-tag .zone-swatch { width: 1rem; height: .75rem; margin-right: .35rem; }
 
-/* 海盗：私掠旗——门头下沿一排大锯齿，四角内凹的票券战徽框（上下左右对称，不裁徽标） */
-.corp-style-corsair .corp-card-ribbon {
-  -webkit-mask:
-    linear-gradient(#000, #000) top / 100% calc(100% - var(--edge)) no-repeat,
-    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom left / calc(var(--edge) * 2) var(--edge) repeat-x;
-  mask:
-    linear-gradient(#000, #000) top / 100% calc(100% - var(--edge)) no-repeat,
-    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom left / calc(var(--edge) * 2) var(--edge) repeat-x;
-}
-.corp-style-corsair .corp-crest-sm,
-.corp-style-corsair .corp-crest-sm img {
-  --scoop: radial-gradient(circle at 0 0, #0000 var(--r), #000 calc(var(--r) + .5px)) top left / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 0, #0000 var(--r), #000 calc(var(--r) + .5px)) top right / 51% 51% no-repeat,
-    radial-gradient(circle at 0 100%, #0000 var(--r), #000 calc(var(--r) + .5px)) bottom left / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 100%, #0000 var(--r), #000 calc(var(--r) + .5px)) bottom right / 51% 51% no-repeat;
-  -webkit-mask: var(--scoop); mask: var(--scoop);
-}
-.corp-style-corsair .corp-crest-sm {
-  --r: 11px;
-  border: 0; border-radius: 0; padding: 3px;
-  background: linear-gradient(180deg, var(--corp-c2), var(--corp-c1));
-}
-.corp-style-corsair .corp-crest-sm img { --r: 8px; border-radius: 0; background: var(--bg-sunk); }
-
-/* 星云：天穹——门头下沿鼓成一道圆弧，带卫星的轨道战徽框 */
-.corp-style-nebula .corp-card-link { border-radius: 14px; }
-.corp-style-nebula .corp-card-ribbon {
-  background: linear-gradient(100deg, var(--plate), color-mix(in srgb, var(--corp-c1) calc(var(--corp-plate-mix) - 18%), #121216));
-  -webkit-mask:
-    linear-gradient(#000, #000) top / 100% calc(100% - var(--edge)) no-repeat,
-    radial-gradient(ellipse 50% 100% at 50% 0, #000 98%, transparent) bottom / 100% var(--edge) no-repeat;
-  mask:
-    linear-gradient(#000, #000) top / 100% calc(100% - var(--edge)) no-repeat,
-    radial-gradient(ellipse 50% 100% at 50% 0, #000 98%, transparent) bottom / 100% var(--edge) no-repeat;
-}
-.corp-style-nebula .corp-crest-sm {
-  position: relative; border-radius: 50%; border-color: var(--corp-c1);
-  outline: 1px dotted var(--corp-c2); outline-offset: 4px;
-}
-.corp-style-nebula .corp-crest-sm::after {
-  content: ""; position: absolute; top: 1px; right: 1px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--corp-c2); box-shadow: 0 0 6px var(--corp-c2);
-}
-.corp-style-nebula .corp-crest-sm img { border-radius: 50%; }
-
-/* 财阀战徽：双圈 */
-.corp-style-tycoon .corp-crest-sm {
-  border-color: var(--corp-c1);
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px color-mix(in srgb, var(--corp-c1) 55%, transparent);
-}
-.corp-card-pills { display: inline-flex; align-items: center; gap: .25rem; flex: none; }
 .corp-pill {
   display: inline-flex; align-items: center; padding: .08rem .42rem; border-radius: 3px;
   font-size: .68rem; font-weight: 700; line-height: 1.35; letter-spacing: .03em; white-space: nowrap;
@@ -1067,38 +1019,7 @@ main.wrap { flex: 1; padding-top: 1.5rem; padding-bottom: 3rem; }
 .pill-ash { background: color-mix(in srgb, var(--text-faint) 30%, var(--bg-sunk)); color: var(--text-dim); }
 .pill-invite { border: 1px solid var(--line); color: var(--text-dim); background: var(--bg-sunk); }
 
-.corp-card-head { display: flex; align-items: center; gap: .8rem; min-width: 0; }
-.corp-crest-sm {
-  flex: none; display: grid; place-items: center; width: 64px; height: 64px; padding: 3px;
-  border-radius: 6px; background: var(--bg-sunk);
-  border: 1px solid color-mix(in srgb, var(--corp-c1) 55%, var(--line));
-}
-.corp-crest-sm img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
-.corp-crest-sm.is-dormant img, .corp-crest.is-dormant img { filter: grayscale(.85) brightness(.85); }
-.corp-card-id { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
-.corp-card-title {
-  font-family: var(--read); font-weight: 700; font-size: 1.18rem; line-height: 1.25;
-  color: var(--text); overflow-wrap: anywhere;
-}
-.corp-ticker-sm {
-  display: inline-block; vertical-align: .08em; padding: 0 .32rem; border-radius: 3px;
-  font-family: var(--mono); font-size: .72rem; font-weight: 700;
-  color: var(--corp-c1); background: color-mix(in srgb, var(--corp-c1) 13%, var(--bg-sunk));
-  border: 1px solid color-mix(in srgb, var(--corp-c1) 35%, transparent);
-}
-.corp-card-en {
-  font-size: .76rem; color: var(--text-faint); line-height: 1.3;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.corp-card-aff { font-size: .78rem; color: var(--text-dim); line-height: 1.35; }
-.corp-card-aff strong { color: var(--corp-c2); font-weight: 700; }
-
-/* 宣传语完整显示，不截断 */
-.corp-card-pitch {
-  display: block; margin: 0; padding: .1rem 0 .1rem .7rem;
-  border-left: 2px solid var(--corp-c1);
-  color: var(--text); font-family: var(--read); font-size: .9rem; line-height: 1.6; text-wrap: pretty;
-}
+.corp-crest.is-dormant img { filter: grayscale(.85) brightness(.85); }
 
 /* 详情页牌匾沿用流派边框 */
 .corp-style-warlord .corp-billboard { border-radius: 3px; }
@@ -1113,62 +1034,6 @@ main.wrap { flex: 1; padding-top: 1.5rem; padding-bottom: 3rem; }
 .corp-style-phantom .corp-billboard { box-shadow: var(--panel-shadow), inset 0 1px 18px -10px color-mix(in srgb, var(--corp-c1) 45%, transparent); }
 
 /* ---------- 三维评价横条（RPG 装甲/HP 条风格） ---------- */
-.corp-ratings {
-  display: grid; gap: .34rem; padding: .45rem .55rem; border-radius: 5px;
-  background: color-mix(in srgb, var(--bg-sunk) 72%, transparent);
-  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
-}
-.corp-meter { display: flex; align-items: center; gap: .48rem; min-width: 0; }
-.meter-pvp { --m-a: var(--meter-pvp-a); --m-b: var(--meter-pvp-b); --m-ink: var(--meter-pvp-ink); }
-.meter-shenren { --m-a: var(--meter-shenren-a); --m-b: var(--meter-shenren-b); --m-ink: var(--meter-shenren-ink); }
-.meter-influence { --m-a: var(--meter-inf-a); --m-b: var(--meter-inf-b); --m-ink: var(--meter-inf-ink); }
-
-.meter-label {
-  flex: 0 0 3.3em; font-size: .75rem; font-weight: 700; letter-spacing: .03em;
-  color: var(--text-dim); white-space: nowrap;
-}
-.meter-bar {
-  position: relative; flex: 1; min-width: 0; height: 9px; border-radius: 2px; overflow: hidden;
-  background: var(--meter-track);
-  border: 1px solid color-mix(in srgb, var(--m-ink) 32%, var(--line));
-  transform: skewX(-12deg);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45);
-}
-/* 10 格血条刻度线 */
-.meter-bar::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--meter-tick) calc(10% - 1px) 10%);
-}
-.meter-fill {
-  display: block; height: 100%; min-width: 2px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .32) 0%, transparent 48%, rgba(0, 0, 0, .22) 100%),
-    linear-gradient(90deg, var(--m-a), var(--m-b));
-  box-shadow: 0 0 8px color-mix(in srgb, var(--m-b) 55%, transparent);
-}
-.meter-shenren.is-alert .meter-fill {
-  background:
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .18) 0 4px, transparent 4px 8px),
-    linear-gradient(90deg, var(--m-a), var(--m-b));
-}
-.meter-num {
-  flex: 0 0 2.1em; text-align: right; font-family: var(--mono); font-size: .76rem; font-weight: 700;
-  font-variant-numeric: tabular-nums; color: var(--m-ink);
-}
-
-.corp-card-foot {
-  margin-top: auto; padding-top: .4rem; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
-  display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem;
-  font-size: .75rem; color: var(--text-faint); font-variant-numeric: tabular-nums;
-}
-.corp-card-foot strong { color: var(--text-dim); }
-.corp-rank-chip {
-  margin-left: auto; padding: 0 .38rem; border-radius: 3px;
-  font-size: .7rem; font-weight: 700; white-space: nowrap;
-  color: var(--corp-c1); background: color-mix(in srgb, var(--corp-c1) 12%, transparent);
-}
-
-/* 详情页招新横幅：群号旁的复制按钮，无 JS 时隐藏 */
 .corp-qq {
   display: inline-flex; align-items: center; margin-left: .35rem; padding: .08rem .5rem;
   border-radius: 4px; cursor: pointer; vertical-align: 1px;
@@ -1228,13 +1093,6 @@ main.wrap { flex: 1; padding-top: 1.5rem; padding-bottom: 3rem; }
   border: 1px solid color-mix(in srgb, var(--corp-c1) 42%, transparent);
 }
 a.corp-aff-tag:hover { border-color: var(--corp-c1); filter: brightness(1.1); }
-.corp-zone-tag {
-  display: inline-flex; align-items: center; padding: .12rem .48rem; border-radius: 4px;
-  font-size: .74rem; font-weight: 700; color: var(--corp-c2);
-  background: color-mix(in srgb, var(--corp-c2) 11%, var(--bg-sunk));
-  border: 1px solid color-mix(in srgb, var(--corp-c2) 34%, transparent);
-}
-
 .corp-hero-body { display: flex; align-items: flex-start; gap: 1.2rem; min-width: 0; }
 .corp-crest {
   flex: none; display: grid; place-items: center; width: 116px; height: 116px; padding: 6px;
@@ -1299,23 +1157,6 @@ a.corp-aff-tag:hover { border-color: var(--corp-c1); filter: brightness(1.1); }
 .kpi-val-zone { font-size: 1.15rem; color: var(--corp-c2); }
 .kpi-sub { font-size: .75rem; color: var(--text-dim); line-height: 1.35; }
 
-/* 详情页三维血条面板 */
-.corp-eval-box {
-  margin-top: .85rem; padding: .7rem .85rem .8rem; border-radius: 6px;
-  background: color-mix(in srgb, var(--bg-sunk) 80%, transparent);
-  border: 1px solid color-mix(in srgb, var(--corp-c2) 26%, var(--line));
-}
-.corp-eval-head {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem;
-  margin-bottom: .5rem;
-}
-.corp-eval-title { font-family: var(--read); font-size: .92rem; font-weight: 700; letter-spacing: .06em; color: var(--corp-c2); }
-.corp-eval-sub { font-size: .74rem; color: var(--text-faint); }
-.corp-ratings-lg { padding: 0; background: none; border: 0; gap: .5rem; }
-.corp-ratings-lg .meter-label { flex: 0 0 3.8em; font-size: .86rem; color: var(--text); }
-.corp-ratings-lg .meter-bar { height: 12px; border-radius: 3px; }
-.corp-ratings-lg .meter-num { flex: 0 0 2.5em; font-size: .9rem; }
-
 /* 招新皇榜专线横幅 */
 .corp-cta {
   margin-top: .85rem; padding: .65rem .85rem; border-radius: 6px;
@@ -1376,7 +1217,6 @@ a.corp-aff-tag:hover { border-color: var(--corp-c1); filter: brightness(1.1); }
   .corp-billboard { padding: .9rem .95rem 1rem; }
   .corp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .corp-crest { width: 84px; height: 84px; padding: 4px; }
-  .corp-ratings-lg .meter-label { flex: 0 0 3.5em; font-size: .8rem; }
 }
 @media (max-width: 520px) {
   .corp-hero-body { gap: .85rem; }

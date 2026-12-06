@@ -3,12 +3,7 @@
     "id": 98831386,
     "cn_name": "将进酒",
     "epithet": "零零游击与自由出击团",
-    "style": "corsair",
-    "ratings": {
-      "pvp": 72,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "corsair"
   },
   "esi": {
     "name": "Carouse",

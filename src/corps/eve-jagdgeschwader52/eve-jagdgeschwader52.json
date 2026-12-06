@@ -4,12 +4,7 @@
     "cn_name": "JG52",
     "epithet": "嘴上拒绝脚本刷子，账上淘宝五块一亿，最后整团永封。",
     "style": "corsair",
-    "recruitment_closed": true,
-    "ratings": {
-      "pvp": 10,
-      "shenren": 0,
-      "influence": 48
-    }
+    "recruitment_closed": true
   },
   "esi": {
     "name": "eve Jagdgeschwader52",

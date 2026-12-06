@@ -3,12 +3,7 @@
     "id": 98789101,
     "cn_name": "沙暴镇",
     "epithet": "在风暴中昂首挺立的狂沙硬汉镇，民风淳朴尚武，用钢铁骨气在恶劣环境下筑起乐土",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 70,
-      "shenren": 10,
-      "influence": 43
-    }
+    "style": "tycoon"
   },
   "esi": {
     "name": "Sand Storm Town INC.",

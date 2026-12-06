@@ -3,12 +3,7 @@
     "id": 98813744,
     "cn_name": "战斗姐妹修道院",
     "epithet": "战锤修道院教义武装的孤勇战团，在异国阵营独树一帜，以八成天钩守备战绩傲立无人区",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 62,
-      "shenren": 82,
-      "influence": 44
-    }
+    "style": "warlord"
   },
   "recruitment": {
     "last_seen": "2026-05-09",

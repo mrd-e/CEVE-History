@@ -3,17 +3,12 @@
     "id": 98702890,
     "cn_name": "神农",
     "epithet": "千名战士誓死追随的重装战阵，战备补损豪迈逆天，只要敢战前线战舰便永远无尽续杯",
-    "style": "syndicate",
-    "ratings": {
-      "pvp": 88,
-      "shenren": 13,
-      "influence": 80
-    }
+    "style": "syndicate"
   },
   "esi": {
     "name": "Descendants of Shen Nong",
     "ticker": ".DSN",
-    "member_count": 992,
+    "member_count": 994,
     "ceo": {
       "id": 2113941665,
       "name": "Den Like Raven"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "743920273",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 109621,
-    "lost": 35084,
-    "isk_destroyed": 57704289701395,
-    "rank": 306,
-    "rank_recent": 38,
+    "kills": 111771,
+    "lost": 35516,
+    "isk_destroyed": 58352187071653,
+    "rank": 304,
+    "rank_recent": 36,
     "zones": {
-      "high": 2407,
-      "low": 19783,
-      "null": 114430,
-      "wh": 1489,
-      "pochven": 5821
+      "high": 2430,
+      "low": 19829,
+      "null": 116912,
+      "wh": 1505,
+      "pochven": 5828
     },
     "zones_recent": {
-      "high": 76,
-      "low": 487,
-      "null": 6912,
-      "wh": 56,
-      "pochven": 690
+      "high": 90,
+      "low": 436,
+      "null": 6873,
+      "wh": 28,
+      "pochven": 476
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2025-01-01",

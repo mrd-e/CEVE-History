@@ -3,12 +3,7 @@
     "id": 98742573,
     "cn_name": "星际联盟大学",
     "epithet": "低安兔子卫队的老牌战学",
-    "style": "academy",
-    "ratings": {
-      "pvp": 61,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "academy"
   },
   "esi": {
     "name": "EDENCOM Stellar Fleet University",

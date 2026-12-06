@@ -4,12 +4,7 @@
     "cn_name": "Boreal Night Watch",
     "epithet": "宝宝巴士封号换壳、萝卜带班重开的北境新团",
     "style": "neon",
-    "recruitment_closed": true,
-    "ratings": {
-      "pvp": 60,
-      "shenren": 20,
-      "influence": 30
-    }
+    "recruitment_closed": true
   },
   "esi": {
     "name": "Boreal Night Watch",

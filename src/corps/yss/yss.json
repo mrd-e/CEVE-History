@@ -3,12 +3,7 @@
     "id": 98738067,
     "cn_name": "YSS",
     "epithet": "热衷于颠覆常规战术的硬核科研先锋，自主打造奇迹装配，用打破套路的黑科技逆转危局",
-    "style": "neon",
-    "ratings": {
-      "pvp": 80,
-      "shenren": 11,
-      "influence": 73
-    }
+    "style": "neon"
   },
   "recruitment": {
     "last_seen": "2026-11-03",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "Why So Sage",
     "ticker": "Y.S.S",
-    "member_count": 596,
+    "member_count": 582,
     "ceo": {
       "id": 2119781938,
       "name": "xxxzzzz"
@@ -32,30 +27,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "623793986",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 36663,
-    "lost": 35666,
-    "isk_destroyed": 16124413725834,
-    "rank": 1189,
-    "rank_recent": 268,
+    "kills": 38047,
+    "lost": 36770,
+    "isk_destroyed": 16443277219772,
+    "rank": 1132,
+    "rank_recent": 209,
     "zones": {
-      "high": 1098,
-      "low": 2432,
-      "null": 67063,
-      "wh": 1406,
-      "pochven": 50
+      "high": 1135,
+      "low": 2454,
+      "null": 69440,
+      "wh": 1431,
+      "pochven": 51
     },
     "zones_recent": {
-      "high": 37,
-      "low": 99,
-      "null": 4801,
-      "wh": 68,
+      "high": 71,
+      "low": 105,
+      "null": 6420,
+      "wh": 73,
       "pochven": 4
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

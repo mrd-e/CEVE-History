@@ -3,17 +3,12 @@
     "id": 98632030,
     "cn_name": "红领鲸",
     "epithet": "远征深空捕猎巨舰的重装大队，战术配合天衣无缝，巨网撒下连超级战舰也难逃重围",
-    "style": "abyss",
-    "ratings": {
-      "pvp": 81,
-      "shenren": 8,
-      "influence": 67
-    }
+    "style": "abyss"
   },
   "esi": {
     "name": "Red Scarf Humpback",
     "ticker": ".RED-",
-    "member_count": 411,
+    "member_count": 451,
     "ceo": {
       "id": 2122641476,
       "name": "Monster0001"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "1670694063",
-    "as_of": "2026-11-07"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 42801,
-    "lost": 22910,
-    "isk_destroyed": 21381561629354,
-    "rank": 944,
-    "rank_recent": 222,
+    "kills": 43652,
+    "lost": 23410,
+    "isk_destroyed": 21524124757128,
+    "rank": 933,
+    "rank_recent": 188,
     "zones": {
-      "high": 1045,
-      "low": 1924,
-      "null": 60872,
-      "wh": 337,
-      "pochven": 1096
+      "high": 1067,
+      "low": 1956,
+      "null": 62160,
+      "wh": 343,
+      "pochven": 1099
     },
     "zones_recent": {
-      "high": 104,
-      "low": 204,
-      "null": 4737,
-      "wh": 9,
-      "pochven": 27
+      "high": 95,
+      "low": 171,
+      "null": 4740,
+      "wh": 8,
+      "pochven": 11
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-11-14",

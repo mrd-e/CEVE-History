@@ -3,17 +3,12 @@
     "id": 98537981,
     "cn_name": "GECL",
     "epithet": "源自晨曦银河军团的重工豪杰，自备星城铁壁雄厚家底，毕业直接保送旗舰奔赴战场",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 88,
-      "shenren": 6,
-      "influence": 82
-    }
+    "style": "tycoon"
   },
   "esi": {
     "name": "Galactic Empire Co LTD",
     "ticker": "GECL",
-    "member_count": 833,
+    "member_count": 851,
     "ceo": {
       "id": 2118333810,
       "name": "GECL CEO"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "600751971",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 171988,
-    "lost": 48298,
-    "isk_destroyed": 89743913609562,
+    "kills": 173075,
+    "lost": 48632,
+    "isk_destroyed": 90120165866396,
     "rank": 121,
-    "rank_recent": 28,
+    "rank_recent": 41,
     "zones": {
       "high": 3253,
-      "low": 11310,
-      "null": 197636,
-      "wh": 1964,
+      "low": 11337,
+      "null": 199007,
+      "wh": 1971,
       "pochven": 4905
     },
     "zones_recent": {
-      "high": 67,
-      "low": 453,
-      "null": 7391,
-      "wh": 46,
-      "pochven": 135
+      "high": 58,
+      "low": 428,
+      "null": 6707,
+      "wh": 43,
+      "pochven": 19
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

@@ -8,7 +8,7 @@ Cloudflare Worker 每 10 分钟读取官网 RSS，与 main 上的订阅记录对
 2. 在自己的终端运行 `claude setup-token`，使用 Claude 订阅账号完成浏览器授权。在站点仓库的 **Settings → Secrets and variables → Actions → Secrets → New repository secret** 中建立 `CLAUDE_CODE_OAUTH_TOKEN`，值为终端返回的令牌。一年到期时重新生成并替换。工作流使用 Claude Code 自带的订阅认证。
 3. 用能访问翻译框架仓库的 GitHub 账号创建 fine-grained personal access token。仓库范围只选 `mrd-e/EVE-Online-Translation-Framework`，在 Repository permissions 中给 **Contents → Read-only**。在同一处建立 `TRANSLATOR_READ_TOKEN`，值为该令牌。工作流读取该仓库最新默认分支的框架、词表和复核技能，不设置 checkout `ref`；约束和理由见 [ADR 0001](decisions/0001-translator-latest.md)。实际版本和兼容指纹写入运行日志，不用于固定下一次版本。
 4. 站点工作流需要向 main 写入文章及待办，并调度部署。工作流已声明 `contents: write` 和 `actions: write`；仓库或组织策略须允许这两项权限。如果 main 强制经过 PR，当前直接推送方式会被分支规则拦下。
-5. 在 Cloudflare 的 `ceve-history` Worker 中部署仓库里的 `.github/news-worker.mjs`，将原 Cron Trigger 改为 `*/10 * * * *`（UTC）。Worker 的 `GITHUB_TOKEN` Secret 使用仅对站点仓库有 Actions 读写权限的 GitHub 凭据。Worker 从公开仓库读取上次扫描结果，无需 KV。切换前先将工作流和扫描脚本合入 main。首次整点检查会补记当前补丁的版本时间。仓库里的 Worker 脚本每次改动合入 main 后，须在 Cloudflare 重新部署该脚本；Cron 与 Secret 不变。
+5. 在 Cloudflare 的 `ceve-history` Worker 中部署仓库里的 `.github/news-worker.mjs`，将原 Cron Trigger 改为 `*/10 * * * *`（UTC）。Worker 的 `GITHUB_TOKEN` Secret 使用仅对站点仓库有 Actions 读写权限的 GitHub 凭据。Worker 从公开仓库读取上次扫描结果，无需 KV。切换前先将工作流和扫描脚本合入 main。首次整点检查会补记当前补丁的版本时间。仓库里的 Worker 脚本每次改动合入 main 后，须在 Cloudflare 重新部署该脚本；Cron 与 Secret 不变。同一个 Worker 还兼管军团月榜（每月 2 日起北京时间 14:00 检查，唤起“军团月榜”工作流），两边互不阻塞，见 [ADR 0013](decisions/0013-corp-monthly-leaderboard.md)。
 6. 打开 **Actions → 天书自动收录 → Run workflow**，选择 main 并勾选“仅用一段样文测试订阅、翻译与独立复核”。成功时日志中出现样文译文。这一步会使用少量订阅额度。随后取消勾选再运行一次，建立订阅起点。也可以等到下一次定时运行建立起点。
 
 ## 运行结果

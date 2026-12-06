@@ -18,7 +18,8 @@ function fixture(t) {
 
 test('私有路径：素材、私有 docs 目录与单个文件；规则文档和公开对象文件不算', () => {
   for (const file of ['src/people/a/materials-a.json', 'src/battles/b/materials-b.md', 'src/corps/materials-x.json',
-    'docs/leads/x.tsv', 'docs/bilibili', 'docs/tieba/1.json', 'docs/pending-characters.md', 'scratch/xiaoshen-video-comments-replies.md']) {
+    'docs/leads/x.tsv', 'docs/bilibili', 'docs/tieba/1.json', 'docs/pending-characters.md', 'scratch/xiaoshen-video-comments-replies.md',
+    'docs/corp-activity/2026-11.json']) {
     assert.ok(isPrivate(file), file);
   }
   for (const file of ['src/people/a/a.md', 'src/people/a/a.json', 'docs/rules-person.md', 'docs/leadsx/a.md', 'scratch/other.md',
@@ -47,6 +48,7 @@ test('无 kb/ 时退回仓库根；有 kb/ 时私有路径平放到 kb/，公开
   put('kb/.keep');
   assert.equal(resolve(root, 'docs/leads/a.tsv'), path.join(root, 'kb/leads/a.tsv'));
   assert.equal(resolve(root, 'docs/review-features.json'), path.join(root, 'kb/review-features.json'));
+  assert.equal(resolve(root, 'docs/corp-activity/2026-11.json'), path.join(root, 'kb/corp-activity/2026-11.json'));
   assert.equal(resolve(root, 'src/people/a/materials-a.json'), path.join(root, 'kb/people/a/materials-a.json'));
   assert.equal(resolve(root, 'src/people/a/a.md'), path.join(root, 'src/people/a/a.md'));
   assert.equal(kbPath(root, 'src/people/a'), path.join(root, 'kb/people/a'));

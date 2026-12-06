@@ -4,12 +4,7 @@
     "cn_name": "燃烧二十一克",
     "epithet": "由呆始皇创立、曾随龙焰打过北方会战的战团",
     "style": "tycoon",
-    "recruitment_closed": true,
-    "ratings": {
-      "pvp": 71,
-      "shenren": 20,
-      "influence": 46
-    }
+    "recruitment_closed": true
   },
   "esi": {
     "name": "Pyre of the Twenty-One",

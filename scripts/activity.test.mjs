@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { activityText, combatText, corpAllianceChips, corpBattles, corpKey, corpMembers, corpRecruitQq, corpStatus, corpZoneChips, corpZones, corpsOfPerson, decodeCorpDescription, describesInviteOnly, qqGroupFromDescription, describesRecruiting, groupCorps, killCount, personActivity, personCombat, personStatusTags, personUpzhu, statusChips, upzhuText, zoneKeysFromLabels } from './activity.mjs';
+import { activityText, combatText, corpAllianceChips, corpBattles, corpKey, corpMembers, corpRecruitQq, corpStatus, corpZoneChips, corpZones, corpsOfPerson, decodeCorpDescription, describesInviteOnly, qqGroupFromDescription, describesRecruiting, groupCorps, killCount, personActivity, personCombat, personStatusTags, personUpzhu, statusChips, upzhuText, zoneBreakdown, zoneKeysFromLabels } from './activity.mjs';
 
 const zkb = (last_active, as_of = '2026-11-05') => ({ kills: 1, lost: 1, isk_destroyed: 1, last_active, as_of });
 
@@ -80,13 +80,14 @@ test('状态文字与筛选计数', () => {
   assert.deepEqual(statusChips(people).map(chip => chip.count), [1, 1, 1, 1, 1, 1, 1]);
 });
 
-test('招新要有群号；一年内的帖子直接算，更老的帖子还要今年某月超过 10 人上 KB，帖子最多算三年', () => {
+test('一年内的招新帖直接算招新，不要群号；更老的证据要群号且今年某月超过 10 人上 KB，帖子里的群号最多算三年', () => {
   const live = zkb('2026-11');
   const pilots = { year: 2026, peak: 11 };
   const post = last_seen => ({ last_seen, qq: '123456' });
   assert.equal(corpStatus({ zkb: live, recruitment: post('2023-11-01'), pilots }).group, 'recruiting');
   assert.equal(corpStatus({ zkb: live, recruitment: post('2023-10-31'), pilots }).group, 'active');
-  assert.equal(corpStatus({ zkb: live, recruitment: { last_seen: '2026-10-01' }, pilots }).group, 'active');
+  assert.equal(corpStatus({ zkb: live, recruitment: { last_seen: '2026-10-01' } }).group, 'recruiting');
+  assert.equal(corpStatus({ zkb: live, recruitment: { last_seen: '2026-09-26' }, esi: { invite_only: true, qq: '' } }).group, 'recruiting');
   assert.equal(corpStatus({ zkb: live, esi: { qq: '123456' }, pilots }).group, 'recruiting');
   assert.equal(corpStatus({ zkb: live, recruitment: post('2026-10-01'), esi: { invite_only: true }, pilots }).group, 'recruiting');
   assert.equal(corpStatus({ zkb: live, recruitment: post('2026-10-01'), pilots: { year: 2026, peak: 2 } }).group, 'recruiting');
@@ -120,13 +121,13 @@ test('停招后旧帖子、群号和驾驶员记录不再触发招新', () => {
   assert.equal(corpRecruitQq({ ...archive, zkb: zkb('2026-11') }), '');
 });
 
-test('没有招新条件时按 KB 与新帖判断活跃', () => {
-  const post = { last_seen: '2026-02-04' };
+test('一年内的招新帖即使 KB 沉寂也算招新；超过一年的帖子不算', () => {
+  const post = { last_seen: '2025-10-04' };
   assert.equal(corpStatus({ zkb: zkb('2026-11'), recruitment: post }).group, 'active');
   assert.equal(corpStatus({ zkb: zkb('2026-11') }).group, 'active');
   assert.equal(corpStatus({ zkb: zkb('2023-08'), esi: { open_recruiting: true } }).group, 'dormant');
   assert.equal(corpStatus({ zkb: zkb('2023-08'), recruitment: post }).group, 'dormant');
-  assert.equal(corpStatus({ zkb: zkb('2023-08'), recruitment: { last_seen: '2026-10-01' } }).group, 'active');
+  assert.equal(corpStatus({ zkb: zkb('2023-08'), recruitment: { last_seen: '2026-10-01' } }).group, 'recruiting');
 });
 
 test('简介招新只认写明开放的', () => {
@@ -148,6 +149,30 @@ test('军团简介还原转义与标签', () => {
   assert.equal(decodeCorpDescription(undefined), '');
 });
 
+test('月榜接入活跃判定：快照过时但月榜仍在打算活跃，快照活跃但月榜两期无活动算沉寂', () => {
+  const esi = { member_count: 50 };
+  assert.equal(corpStatus({ esi, zkb: zkb('2026-06', '2026-06-20'), monthly: { lastActive: '2026-11', asOf: '2026-11-30' } }).state, 'active');
+  const stale = zkb('2026-08', '2026-09-10');
+  assert.equal(corpStatus({ esi, zkb: stale }).state, 'active');
+  assert.equal(corpStatus({ esi, zkb: stale, monthly: { lastActive: '', asOf: '2026-11-30' } }).state, 'active');
+  assert.equal(corpStatus({ esi, zkb: stale, monthly: { lastActive: '', asOf: '2026-12-31' } }).state, 'dormant');
+});
+
+test('区域构成只列有活动的区域，按占比从高到低', () => {
+  assert.deepEqual(zoneBreakdown({ low: 30, null: 70 }).map(z => [z.key, z.percent, z.percentText]), [['null', 70, '70%'], ['low', 30, '30%']]);
+  assert.equal(zoneBreakdown({ null: 999, pochven: 2 })[1].percentText, '<1%');
+  assert.deepEqual(zoneBreakdown({}), []);
+  assert.deepEqual(zoneBreakdown(undefined), []);
+});
+
+test('月榜接入区域判定：两期合计够 20 条用月榜分布，太少退回 zKB', () => {
+  const keys = d => corpZones(d).map(z => z.key);
+  const zkbHigh = { zones_recent: { high: 80 } };
+  assert.deepEqual(keys({ zkb: zkbHigh, monthly: { zones: { null: 84, low: 36 } } }), ['null', 'low']);
+  assert.deepEqual(keys({ zkb: zkbHigh, monthly: { zones: { wh: 8 } } }), ['high']);
+  assert.deepEqual(keys({ corp: { zones: ['wh'] }, zkb: zkbHigh, monthly: { zones: { null: 100 } } }), ['wh']);
+});
+
 test('区域手工优先，否则按近期击杀分布取占比够的', () => {
   const keys = d => corpZones(d).map(z => z.key);
   const zones_recent = { high: 1, low: 30, null: 100, wh: 3, pochven: 0 };
@@ -157,6 +182,8 @@ test('区域手工优先，否则按近期击杀分布取占比够的', () => {
   assert.deepEqual(keys({ zkb: { zones_recent: { low: 2 }, zones: { high: 500, low: 2 } } }), ['high']);
   assert.deepEqual(keys({ zkb: { zones: { high: 1, low: 1, null: 1, wh: 1, pochven: 1 } } }), ['high']);
   assert.deepEqual(keys({}), []);
+  assert.deepEqual(corpZones({ zkb: { zones_recent: { null: 70, low: 30 } } }).map(z => Math.round(z.share * 100)), [70, 30]);
+  assert.deepEqual(corpZones({ corp: { zones: ['high', 'low'] } }).map(z => z.share), [0.5, 0.5]);
   assert.deepEqual(zoneKeysFromLabels({ 'loc:w-space': { shipsDestroyed: 5, shipsLost: 2 }, 'loc:nullsec': { shipsLost: 2 } }), { high: 0, low: 0, null: 2, wh: 7, pochven: 0 });
   const corp = list => ({ data: { zones: list.map(key => ({ key })) } });
   assert.deepEqual(corpZoneChips([corp(['null']), corp(['null', 'wh'])]).map(c => [c.name, c.count]), [['00', 2], ['虫洞', 1]]);

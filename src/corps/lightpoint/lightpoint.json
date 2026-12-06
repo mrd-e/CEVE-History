@@ -3,17 +3,12 @@
     "id": 98772842,
     "cn_name": "新伊甸光点学院",
     "epithet": "点亮星海迷航的启蒙摇篮，倾注心血扶助新手，让初入江湖的菜鸟蜕变成独当一面战神",
-    "style": "academy",
-    "ratings": {
-      "pvp": 85,
-      "shenren": 11,
-      "influence": 66
-    }
+    "style": "academy"
   },
   "esi": {
     "name": "New Eden Light Point College",
     "ticker": "NELPC",
-    "member_count": 362,
+    "member_count": 354,
     "ceo": {
       "id": 2122349490,
       "name": "Captain Dragonfly"
@@ -27,30 +22,30 @@
     "open_recruiting": false,
     "invite_only": false,
     "qq": "778931909",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 44411,
-    "lost": 15397,
-    "isk_destroyed": 24898866566419,
-    "rank": 917,
-    "rank_recent": 118,
+    "kills": 46282,
+    "lost": 16105,
+    "isk_destroyed": 25243805711615,
+    "rank": 892,
+    "rank_recent": 76,
     "zones": {
-      "high": 404,
-      "low": 3445,
-      "null": 55133,
-      "wh": 402,
+      "high": 422,
+      "low": 3466,
+      "null": 57652,
+      "wh": 423,
       "pochven": 342
     },
     "zones_recent": {
-      "high": 54,
-      "low": 138,
-      "null": 5087,
-      "wh": 4,
+      "high": 68,
+      "low": 152,
+      "null": 6380,
+      "wh": 24,
       "pochven": 10
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

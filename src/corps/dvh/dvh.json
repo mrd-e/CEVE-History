@@ -3,12 +3,7 @@
     "id": 98749162,
     "cn_name": "DVH",
     "epithet": "兄弟齐心大碗喝酒的雇佣兵同盟，作战配合默契无间，只要接下委托必定倾尽全力使命必达",
-    "style": "corsair",
-    "ratings": {
-      "pvp": 72,
-      "shenren": 10,
-      "influence": 56
-    }
+    "style": "corsair"
   },
   "recruitment": {
     "last_seen": "2026-10-19",

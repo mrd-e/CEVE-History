@@ -30,20 +30,6 @@ const monthsBetween = (from, to) => {
 const latest = values => values.filter(Boolean).sort().at(-1) ?? '';
 
 // 自然人按收录号与全部小号里最晚的记录算；一条快照都没有时不下判断。
-// 军团武德（corp.ratings.pvp）：按 zKillboard 最近排名在对数轴上折线换算；没有最近排名记 10。
-const PVP_ANCHORS = [[1, 95], [100, 86], [1000, 72], [7000, 55]];
-export function pvpFromRank(rank) {
-  if (!Number.isFinite(rank) || rank < 1) return 10;
-  if (rank <= PVP_ANCHORS[0][0]) return PVP_ANCHORS[0][1];
-  for (let i = 1; i < PVP_ANCHORS.length; i += 1) {
-    const [r0, v0] = PVP_ANCHORS[i - 1];
-    const [r1, v1] = PVP_ANCHORS[i];
-    if (rank <= r1) return Math.round(v0 + (v1 - v0) * Math.log(rank / r0) / Math.log(r1 / r0));
-  }
-  const [rLast, vLast] = PVP_ANCHORS.at(-1);
-  return Math.max(10, Math.round(vLast - 10 * Math.log10(rank / rLast)));
-}
-
 export function personActivity(identity) {
   const snapshots = [identity?.zkb, ...(identity?.alts ?? []).map(alt => alt.zkb)].filter(Boolean);
   if (!snapshots.length) return { state: 'unknown', lastActive: '', asOf: '' };
@@ -173,16 +159,19 @@ export const corpRecruitQq = ({ corp, zkb, recruitment, esi } = {}) => {
 };
 
 // 军团：招新活动或 zKB 任一近期有动静即活跃；一年内发布或有人回复的招新帖直接算招新；旧证据则需有招新群号，且今年某月上 KB 的驾驶员超过 10 人。last_seen 包括招新帖近期回复或带该团群号的 B 站视频简介／回复日期；ESI 在册人数不超过 20 的军团，KB 不算活跃（活人太少视同沉寂）。
+// monthly 是月榜摘要（corp-ranking.mjs 的 corpBoard）：最近活动月份与数据日期都取快照和月榜里较晚的，快照过时也能跟上实际。
 export const corpHasEnoughMembers = esi => !(esi?.member_count < CORP_MIN_MEMBERS);
 
-export function corpStatus({ corp, zkb, recruitment, esi, pilots } = {}) {
-  const lastActive = zkb?.last_active ?? '';
-  const asOf = zkb?.as_of ?? '';
+export function corpStatus({ corp, zkb, recruitment, esi, pilots, monthly } = {}) {
+  const lastActive = latest([zkb?.last_active, monthly?.lastActive]);
+  const asOf = latest([zkb?.as_of, monthly?.asOf]);
   const lastSeen = recruitment?.last_seen ?? '';
   const kbActive = within(lastActive, asOf, ACTIVE_MONTHS) && corpHasEnoughMembers(esi);
   const pilotsThisYear = pilots?.year === Number(asOf.slice(0, 4)) && pilots.peak > RECRUIT_MIN_PILOTS;
   const freshPost = within(lastSeen, asOf, RECRUIT_FRESH_POST_MONTHS);
-  const recruiting = Boolean(corpRecruitQq({ corp, zkb, recruitment, esi })) && (freshPost || pilotsThisYear);
+  // 一年内的招新帖直接算招新，不要群号，简介写着仅限邀请也一样；没有新帖时才看群号加今年的上 KB 人数。
+  const recruiting = !corp?.recruitment_closed
+    && (freshPost || (Boolean(corpRecruitQq({ corp, zkb, recruitment, esi })) && pilotsThisYear));
   const active = recruiting || kbActive || (!corp?.recruitment_closed && within(lastSeen, asOf, ACTIVE_MONTHS));
   return {
     state: active ? 'active' : 'dormant',
@@ -195,8 +184,8 @@ export function corpStatus({ corp, zkb, recruitment, esi, pilots } = {}) {
 }
 
 const CORP_GROUPS = [
-  { key: 'recruiting', kind: 'recruit', name: '活跃·招新中', note: `找得到招新群号（简介或 ${RECRUIT_POST_MONTHS / 12} 年内的招新帖），且招新帖在 ${RECRUIT_FRESH_POST_MONTHS} 个月内，或今年有月份超过 ${RECRUIT_MIN_PILOTS} 人上 KB` },
-  { key: 'active', kind: 'live', name: '活跃·未见招新', note: `${ACTIVE_MONTHS} 个月内仍有动静，没找到招新群号或今年上 KB 的人不够` },
+  { key: 'recruiting', kind: 'recruit', name: '活跃·招新中', note: `${RECRUIT_FRESH_POST_MONTHS} 个月内有招新帖，或找得到招新群号且今年有月份超过 ${RECRUIT_MIN_PILOTS} 人上 KB` },
+  { key: 'active', kind: 'live', name: '活跃·未见招新', note: `${ACTIVE_MONTHS} 个月内仍有动静，但近一年没有招新帖，群号与上 KB 人数也不够` },
   { key: 'dormant', kind: 'ash', name: '已沉寂', note: '战绩与招新都已停摆，往事留档' },
 ];
 
@@ -217,22 +206,39 @@ export function corpAllianceChips(corps) {
   return [...chips.values()].sort((a, b) => (a.name === NO_ALLIANCE) - (b.name === NO_ALLIANCE) || b.count - a.count);
 }
 
-// 区域：优先手工指定（招新帖写明驻地时），否则按 zKB 击杀分布，近期不足 20 杀才退回历史累计。
+// 区域：优先手工指定（招新帖写明驻地时），其次月榜两期合计，再次 zKB 近期分布，都不足 20 条才退回 zKB 历史累计。
+// share 是该区域在列出区域里的占比，卡片按它分段；手工指定的区域平分。
 const ZONES = [['high', '高安'], ['low', '低安'], ['null', '00'], ['wh', '虫洞'], ['pochven', '波赫文']];
 const ZONE_NAMES = Object.fromEntries(ZONES);
 const ZONE_SHARE = 0.25;
 const ZONE_MIN_RECENT = 20;
 const zoneTotal = zones => Object.values(zones ?? {}).reduce((sum, kills) => sum + kills, 0);
 
-export function corpZones({ corp, zkb } = {}) {
-  const named = keys => keys.map(key => ({ key, name: ZONE_NAMES[key] }));
+export function corpZones({ corp, zkb, monthly } = {}) {
+  const named = (keys, zones) => {
+    const total = keys.reduce((sum, key) => sum + (zones?.[key] ?? 0), 0);
+    return keys.map(key => ({ key, name: ZONE_NAMES[key], share: total ? zones[key] / total : 1 / keys.length }));
+  };
   if (corp?.zones?.length) return named(corp.zones);
-  const zones = zoneTotal(zkb?.zones_recent) >= ZONE_MIN_RECENT ? zkb.zones_recent : zkb?.zones;
+  const zones = [monthly?.zones, zkb?.zones_recent].find(item => zoneTotal(item) >= ZONE_MIN_RECENT) ?? zkb?.zones;
   const total = zoneTotal(zones);
   if (!total) return [];
   const ranked = ZONES.map(([key]) => key).filter(key => zones[key]).sort((a, b) => zones[b] - zones[a]);
   const major = ranked.filter(key => zones[key] / total >= ZONE_SHARE);
-  return named(major.length ? major : ranked.slice(0, 1));
+  return named(major.length ? major : ranked.slice(0, 1), zones);
+}
+
+// 一段时间的区域构成：只列有活动的区域，按占比从高到低。军团页月度战报的构成条用它。
+export function zoneBreakdown(zones) {
+  const total = zoneTotal(zones);
+  if (!total) return [];
+  return ZONES.map(([key, name]) => ({ key, name, count: zones[key] ?? 0 }))
+    .filter(zone => zone.count)
+    .sort((a, b) => b.count - a.count)
+    .map(zone => {
+      const percent = Math.round(zone.count / total * 100);
+      return { ...zone, share: zone.count / total, percent, percentText: percent ? `${percent}%` : '<1%' };
+    });
 }
 
 // zKB 的区域标签形如 { shipsDestroyed, shipsLost, … }，按击杀加损失计活动量。

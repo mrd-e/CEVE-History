@@ -3,17 +3,12 @@
     "id": 1097611545,
     "cn_name": "行星之光",
     "epithet": "二零零九年升起的新伊甸不灭灯塔，亲手奠定联盟基业，名册翻开尽是江湖传奇老兵",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 79,
-      "shenren": 13,
-      "influence": 82
-    }
+    "style": "dynasty"
   },
   "esi": {
     "name": "Light of the moon",
     "ticker": "LOTM",
-    "member_count": 481,
+    "member_count": 480,
     "ceo": {
       "id": 133854609,
       "name": "NeisonHammer"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "187347668",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 158437,
-    "lost": 39182,
-    "isk_destroyed": 84740965252703,
-    "rank": 138,
-    "rank_recent": 326,
+    "kills": 159360,
+    "lost": 39392,
+    "isk_destroyed": 84856946077891,
+    "rank": 137,
+    "rank_recent": 260,
     "zones": {
-      "high": 2728,
-      "low": 9558,
-      "null": 181614,
-      "wh": 1076,
-      "pochven": 2258
+      "high": 2734,
+      "low": 9574,
+      "null": 182719,
+      "wh": 1078,
+      "pochven": 2260
     },
     "zones_recent": {
-      "high": 1,
-      "low": 128,
-      "null": 2051,
-      "wh": 2,
-      "pochven": 1
+      "high": 7,
+      "low": 142,
+      "null": 2497,
+      "wh": 4,
+      "pochven": 2
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-04-25",

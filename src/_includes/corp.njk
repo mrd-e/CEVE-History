@@ -16,7 +16,7 @@ bodyClass: page-corp
     <div class="corp-marquee" data-pagefind-ignore>
       <div class="corp-marquee-left">
         {%- if esi.alliance %}<a class="corp-aff-tag" href="https://evewho.com/alliance/{{ esi.alliance.id }}" target="_blank" rel="noopener noreferrer" title="{{ esi.alliance.name }}">{{ esi.alliance.ticker }} · {{ esi.alliance.name }}</a>{% else %}<span class="corp-aff-tag">独立军团</span>{% endif %}
-        {%- for z in zones %}<span class="corp-zone-tag">{{ z.name }}</span>{% endfor -%}
+        {%- for z in zones %}<span class="corp-zone-tag zone-{{ z.key }}"><span class="zone-swatch" aria-hidden="true"></span>{{ z.name }}</span>{% endfor -%}
       </div>
       <div class="corp-marquee-right">
         {%- if status.state == "active" %}<span class="corp-pill pill-live">活跃</span>{% else %}<span class="corp-pill pill-ash">沉寂</span>{% endif %}
@@ -64,16 +64,57 @@ bodyClass: page-corp
       </div>
     </div>
 
-    <div class="corp-eval-box" data-pagefind-ignore>
-      <div class="corp-eval-head">
-        <span class="corp-eval-title">野史印象评级</span>
-        <span class="corp-eval-sub">0–100 综合印象</span>
+    {%- set m = monthly -%}
+    {%- set s = m.stats if m else null -%}
+    {%- set vs = m.versus if m else null -%}
+    <section class="corp-report" aria-labelledby="corp-report-title" data-pagefind-ignore>
+      <div class="corp-report-head">
+        <h2 class="corp-report-title" id="corp-report-title">{{ corpBoard.label or '月度' }}战报</h2>
+        {%- if s %}
+        <p class="corp-report-rank">
+          {%- if m.rank %}<span><strong>第 {{ m.rank }} 名</strong>
+            {%- if m.change.kind == 'up' %} <span class="move-up">比上月上升 {{ m.change.by }} 名</span>
+            {%- elif m.change.kind == 'down' %} <span class="move-down">比上月下降 {{ m.change.by }} 名</span>
+            {%- elif m.change.kind == 'new' %} <span class="move-new">新上榜</span>
+            {%- elif m.change.kind == 'same' %} <span class="move-same">与上月持平</span>{% endif %}</span>
+          {%- else %}<span>未上榜</span>{% endif %}
+          {%- if m.score != null %}<span>综合 {{ m.score }}</span>{% endif -%}
+        </p>
+        {%- endif %}
       </div>
-      {%- set ratings = corp.ratings -%}
-      {%- set dims = ratingDimensions -%}
-      {%- set ratingFull = true -%}
-      {% include "corp-ratings.njk" %}
-    </div>
+      {%- if s %}
+      <dl class="corp-report-grid">
+        {%- for row in [['活跃人数', s.pilots, 'pilots', '人'], ['击杀', s.kills, 'kills', ''], ['损失', s.losses, 'losses', ''], ['参战场次', s.battles, 'battles', '场'], ['人均出勤', s.intensity, 'intensity', '场']] %}
+        {%- set delta = vs[row[2]] if vs else null %}
+        <div>
+          <dt{% if row[2] == 'intensity' %} title="出勤人次 ÷ 活跃人数（不是在册人数），一场战斗算一次出勤"{% endif %}>{{ row[0] }}</dt>
+          <dd class="report-val">{{ row[1] }}{% if row[3] %}<small> {{ row[3] }}</small>{% endif %}</dd>
+          {%- if vs %}<dd class="report-vs{% if delta > 0 and row[2] != 'losses' %} is-up{% elif delta < 0 and row[2] != 'losses' %} is-down{% endif %}">较上月 {% if delta > 0 %}+{% endif %}{{ delta }}</dd>
+          {%- elif m.previousQuiet %}<dd class="report-vs">上月无战报</dd>{% endif %}
+        </div>
+        {%- endfor %}
+        {%- if s.isk %}
+        <div>
+          <dt>摧毁</dt>
+          <dd class="report-val">{{ (s.isk / 1000000000) | isk }}</dd>
+          <dd class="report-vs">zKillboard 估值</dd>
+        </div>
+        {%- endif %}
+      </dl>
+      {%- if monthlyZones.length %}
+      <div class="corp-report-zones">
+        <span class="zone-bar" role="img" aria-label="区域构成：{% for z in monthlyZones %}{% if not loop.first %}、{% endif %}{{ z.name }} {{ z.percentText }}{% endfor %}">
+          {%- for z in monthlyZones %}<span class="zone-bar-seg zone-{{ z.key }}" style="flex-grow: {{ z.share }}"></span>{% endfor -%}
+        </span>
+        <ul class="zone-bar-legend" aria-hidden="true">
+          {%- for z in monthlyZones %}<li class="zone-{{ z.key }}">{{ z.name }} {{ z.percentText }}</li>{% endfor -%}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- else %}
+      <p class="corp-report-empty">{% if m and m.lastActive %}本月无战报，上月还有活动。{% else %}暂无月度数据。{% endif %}</p>
+      {%- endif %}
+    </section>
 
     {% if not corp.recruitment_closed and (status.recruiting or recruitQq or recruitment) %}
     <div class="corp-cta{% if status.recruiting %} is-open{% endif %}" data-pagefind-ignore>

@@ -3,12 +3,7 @@
     "id": 98640457,
     "cn_name": "宇宙终章",
     "epithet": "加达里永久零税的高安港湾",
-    "style": "nebula",
-    "ratings": {
-      "pvp": 10,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "nebula"
   },
   "esi": {
     "name": "END OF THE UNIVERSE",

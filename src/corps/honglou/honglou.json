@@ -3,17 +3,12 @@
     "id": 98642382,
     "cn_name": "红楼",
     "epithet": "带着豪情漫游星汉的浪漫剑客，行事洒脱快意恩仇，战场之上却是一柄无坚不摧的利剑",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 84,
-      "shenren": 20,
-      "influence": 75
-    }
+    "style": "dynasty"
   },
   "esi": {
     "name": "HongLou",
     "ticker": "H.LO",
-    "member_count": 480,
+    "member_count": 516,
     "ceo": {
       "id": 96638675,
       "name": "Captain Bo"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "1043957459",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 48163,
-    "lost": 30194,
-    "isk_destroyed": 31508475759894,
-    "rank": 809,
-    "rank_recent": 130,
+    "kills": 50129,
+    "lost": 31317,
+    "isk_destroyed": 32251013801174,
+    "rank": 789,
+    "rank_recent": 100,
     "zones": {
-      "high": 361,
-      "low": 2667,
-      "null": 74195,
-      "wh": 845,
+      "high": 404,
+      "low": 2867,
+      "null": 77025,
+      "wh": 857,
       "pochven": 218
     },
     "zones_recent": {
-      "high": 44,
-      "low": 813,
-      "null": 7862,
-      "wh": 287,
-      "pochven": 94
+      "high": 73,
+      "low": 951,
+      "null": 8399,
+      "wh": 87,
+      "pochven": 19
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

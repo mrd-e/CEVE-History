@@ -3,12 +3,7 @@
     "id": 98842146,
     "cn_name": "Phantom Arcane Revolutionaries",
     "epithet": "欧拿蒙与黑渊兼修的突击团",
-    "style": "corsair",
-    "ratings": {
-      "pvp": 63,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "corsair"
   },
   "esi": {
     "name": "Phantom Arcane Revolutionaries",

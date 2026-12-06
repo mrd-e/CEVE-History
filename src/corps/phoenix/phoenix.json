@@ -3,12 +3,7 @@
     "id": 98575144,
     "cn_name": "凤凰城",
     "epithet": "伴随联盟开疆拓土的老牌豪门，满堂皆是百战宿将，低调隐于深空随时拉起重装主力",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 86,
-      "shenren": 16,
-      "influence": 83
-    }
+    "style": "tycoon"
   },
   "recruitment": {
     "last_seen": "2026-10-21",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "Phoenix City",
     "ticker": "P  C",
-    "member_count": 1252,
+    "member_count": 1248,
     "ceo": {
       "id": 2116726862,
       "name": "mover keeper"
@@ -32,30 +27,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "883882218",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 207508,
-    "lost": 58342,
-    "isk_destroyed": 97086673745716,
-    "rank": 97,
-    "rank_recent": 82,
+    "kills": 208631,
+    "lost": 58479,
+    "isk_destroyed": 97502808476326,
+    "rank": 98,
+    "rank_recent": 96,
     "zones": {
       "high": 3081,
-      "low": 12008,
-      "null": 238170,
+      "low": 12017,
+      "null": 239416,
       "wh": 2579,
-      "pochven": 8711
+      "pochven": 8714
     },
     "zones_recent": {
-      "high": 24,
-      "low": 212,
-      "null": 4616,
-      "wh": 1,
-      "pochven": 203
+      "high": 23,
+      "low": 189,
+      "null": 4418,
+      "wh": 0,
+      "pochven": 24
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

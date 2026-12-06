@@ -3,17 +3,12 @@
     "id": 98825114,
     "cn_name": "Euphoria.",
     "epithet": "在激战中享受竞技狂欢的战斗达人，战意越浓发挥越神，把每场搏杀都演化为华丽舞台",
-    "style": "neon",
-    "ratings": {
-      "pvp": 87,
-      "shenren": 48,
-      "influence": 62
-    }
+    "style": "neon"
   },
   "esi": {
     "name": "Euphoria.",
     "ticker": "E0.",
-    "member_count": 214,
+    "member_count": 215,
     "ceo": {
       "id": 2124595045,
       "name": "Luminous Ayaa"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "1059104990",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 10009,
-    "lost": 3022,
-    "isk_destroyed": 9924635583934,
-    "rank": 2973,
-    "rank_recent": 69,
+    "kills": 11065,
+    "lost": 3703,
+    "isk_destroyed": 10408494576355,
+    "rank": 2771,
+    "rank_recent": 107,
     "zones": {
-      "high": 66,
-      "low": 1731,
-      "null": 11044,
-      "wh": 50,
-      "pochven": 134
+      "high": 107,
+      "low": 1806,
+      "null": 12540,
+      "wh": 53,
+      "pochven": 256
     },
     "zones_recent": {
-      "high": 31,
-      "low": 213,
-      "null": 6953,
-      "wh": 34,
-      "pochven": 125
+      "high": 70,
+      "low": 241,
+      "null": 5971,
+      "wh": 21,
+      "pochven": 140
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-10-27",

@@ -3,17 +3,12 @@
     "id": 98707431,
     "cn_name": "晨曦卖萌学院",
     "epithet": "充满欢声笑语的高安孵化学院，以最温暖的关怀引导新人，让新手都能无忧无虑茁壮成长",
-    "style": "academy",
-    "ratings": {
-      "pvp": 80,
-      "shenren": 5,
-      "influence": 81
-    }
+    "style": "academy"
   },
   "esi": {
     "name": "Serenity Moe University",
     "ticker": "CXMM",
-    "member_count": 2870,
+    "member_count": 2895,
     "ceo": {
       "id": 2115759889,
       "name": "EIRIO Uchonela"
@@ -27,29 +22,29 @@
     "open_recruiting": false,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 21047,
-    "lost": 38977,
-    "isk_destroyed": 15169167359436,
-    "rank": 2555,
-    "rank_recent": 267,
+    "kills": 21642,
+    "lost": 40129,
+    "isk_destroyed": 15511477935992,
+    "rank": 2482,
+    "rank_recent": 280,
     "zones": {
-      "high": 2960,
-      "low": 45141,
-      "null": 10606,
-      "wh": 467,
+      "high": 3019,
+      "low": 46644,
+      "null": 10760,
+      "wh": 496,
       "pochven": 713
     },
     "zones_recent": {
-      "high": 327,
-      "low": 5974,
-      "null": 1172,
-      "wh": 100,
-      "pochven": 17
+      "high": 253,
+      "low": 4960,
+      "null": 1044,
+      "wh": 101,
+      "pochven": 11
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   }
 }

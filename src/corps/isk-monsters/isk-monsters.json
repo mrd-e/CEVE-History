@@ -3,12 +3,7 @@
     "id": 98742553,
     "cn_name": "ISK MONSTERS",
     "epithet": "精于财富积累与资源调配的商业领航者，掌控市场，为军团壮大奠定坚不可摧的物质基石",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 10,
-      "shenren": 7,
-      "influence": 37
-    }
+    "style": "tycoon"
   },
   "esi": {
     "name": "ISK MONSTERS",

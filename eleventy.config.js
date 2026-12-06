@@ -252,12 +252,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('dataWhere', (items, path, value) =>
     (items ?? []).filter(item => (value === undefined ? Boolean(dataAt(item, path)) : dataAt(item, path) === value)),
   );
-  eleventyConfig.addFilter('allianceBackdrop', allianceBackdrop); // 人物卡片的联盟底图，规则同军团卡片
+  eleventyConfig.addFilter('allianceBackdrop', allianceBackdrop); // 人物卡片的联盟底图
   eleventyConfig.addFilter('groupCorps', groupCorps);
   eleventyConfig.addFilter('corpAlliance', corpAlliance);
   eleventyConfig.addFilter('corpAllianceChips', corpAllianceChips);
   eleventyConfig.addFilter('corpKey', corpKey);
   eleventyConfig.addFilter('corpZoneChips', corpZoneChips);
+  // 目录按月榜排：上榜的按名次、其余按综合分接在后面，当月无战报的垫底（保持创立先后）。
+  eleventyConfig.addFilter('corpsByBoard', corps => [...corps]
+    .sort((a, b) => (a.data.monthly?.position ?? Infinity) - (b.data.monthly?.position ?? Infinity) || 0));
   eleventyConfig.addFilter('killCount', killCount);
   eleventyConfig.addFilter('corpBattles', corpBattles);
   eleventyConfig.addFilter('corpMembers', (people, id, ceoId, linkedIds) => corpMembers(people, id, { ceoId, linkedIds }));

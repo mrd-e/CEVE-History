@@ -3,12 +3,7 @@
     "id": 98585972,
     "cn_name": "逆熵舰队",
     "epithet": "勇于打破常规的科学探索舰队，追求极致战斗效率，在复杂战场环境下展现高超应变力",
-    "style": "phantom",
-    "ratings": {
-      "pvp": 10,
-      "shenren": 8,
-      "influence": 59
-    }
+    "style": "phantom"
   },
   "esi": {
     "name": "Inverse Entropy Fleet",

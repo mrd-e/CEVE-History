@@ -40,10 +40,11 @@ Eleventy 3（Nunjucks + Markdown）+ Pagefind 全文搜索，GitHub Actions 部�
 
 ### 私有资料库 `kb/`
 
-写作用的原始资料存放在私有库，克隆到本仓库根目录下被忽略的 `kb/` 中，目录平放（去掉开头的 `docs/`、`src/`）：各对象旁的 `materials-*`，以及 `docs/` 下的 `leads/`、`sources/`、`tieba/`、`bilibili/`、`corporations/`、`reviews/`、`combat-statistics/` 和待查名单、排除表、复审登记等。清单以 `scripts/workspace.mjs` 的 `PRIVATE_DIRS`、`PRIVATE_FILES`、`PRIVATE_PATTERN` 为准；`.gitignore` 只忽略整个 `kb/`，不再逐项列私有路径。
+写作用的原始资料存放在私有库，克隆到本仓库根目录下被忽略的 `kb/` 中，目录平放（去掉开头的 `docs/`、`src/`）：各对象旁的 `materials-*`，以及 `docs/` 下的 `leads/`、`sources/`、`tieba/`、`bilibili/`、`corporations/`、`corp-activity/`、`reviews/`、`combat-statistics/` 和待查名单、排除表、复审登记等。清单以 `scripts/workspace.mjs` 的 `PRIVATE_DIRS`、`PRIVATE_FILES`、`PRIVATE_PATTERN` 为准；`.gitignore` 只忽略整个 `kb/`，不再逐项列私有路径。
 
 - 工具通过 `scripts/workspace.mjs` 的 `resolve`／`readdir` 读写，私有路径自动落到 `kb/`；文档和命令里写的仍是原相对路径，如 `docs/leads/`，实际文件在 `kb/leads/`；`src/people/a/materials-a.json` 在 `kb/people/a/`。新脚本读写私有路径时也走这个模块，不拼 `kb/`。
-- 网站构建与 CI 不读私有资料。网站要展示的 B站账号与 UP 主统计由 `npm run bilibili:public` 生成到 `src/_data/bilibili-public.json`，与公开仓库一起提交；`bilibili:sync` 会自动重新生成。
+- 网站构建与发布 CI 不读私有资料。网站要展示的 B站账号与 UP 主统计由 `npm run bilibili:public` 生成到 `src/_data/bilibili-public.json`，与公开仓库一起提交；`bilibili:sync` 会自动重新生成。
+- 军团月榜（`npm run corps:monthly`）是唯一写私有库的自动化：每期完整记录（名次、分数、各项数字、各军团角色出场名单）存 `docs/corp-activity/YYYY-MM.json`，永久保留；公开的 `src/_data/corpMonthly.json` 只留最新一期与上一期的数字，不含角色 ID。两份都由工具生成，不手改。见 [ADR 0013](decisions/0013-corp-monthly-leaderboard.md)。
 - 两个仓库分别查看状态、分别提交，授权规则相同。私有文件不得进入公开仓库，`doctor` 发现公开仓库跟踪了私有路径会报错。
 - 新机器先克隆公开仓库，再把私有库克隆到 `kb/`；缺少 `kb/` 时资料类命令会报错退出，构建不受影响。
 
@@ -70,6 +71,8 @@ scripts/find-character.mjs  查 ID
 scripts/glossary.mjs        术语蓝字
 scripts/make-fonts.mjs      重新生成宋体模式字体切片（一次性，不接入构建）
 scripts/make-battle-covers.mjs 把视频封面裁成战役头图（npm run covers，不接入构建）
+scripts/corp-ranking.mjs    军团月榜统计口径、综合分与名次（corp-monthly.mjs 为命令行）
+scripts/data/system-zones.json 星系区域表（corps:monthly systems 生成）
 scripts/research/           取材工具（不接入构建）
 eleventy.config.js          集合、红黑评块、过滤器
 scripts/workspace.mjs       私有路径清单与 kb/ 定位
@@ -89,6 +92,8 @@ kb/                         私有资料库克隆（不进公开仓库）
 | `npm run corporations -- --help` | 离线查询军团、历史Top 100与跨团角色调查，不刷新榜单 |
 | `npm run corporations:check` | 校验军团档案、共享角色、来源与本地引用 |
 | `npm run corps -- --help` | 军团篇工作台：列候选、开页、汇全仓线索、查门槛与流水账 |
+| `npm run corps:monthly -- run [--month YYYY-MM]` | 军团月榜：下载 EVE Ref 全服击杀存档统计上一个自然月（或指定月份），写私有存档与公开月度数据，刷新上榜军团快照；公开数据缺上一期时先取私有存档，没有再一并统计。`--no-refresh` 不刷新快照。一个月约下载 100 MB，需要系统 `tar` |
+| `npm run corps:monthly -- systems` | 从 EVE Ref 参考数据重新生成星系区域表 `scripts/data/system-zones.json`；月榜提示有表外星系时运行 |
 | `npm run names:check` | 校验正文舰船、建筑、星系、星域名写中文；例外在 `docs/game-name-exceptions.json` |
 | `npm run finish -- person:短名` | 依次跑差异空白、check、build 及本人两项 `verify`，通过只报一行，首个失败打印末尾输出后停止 |
 | `npm run review -- --help` | 按功能筛复查候选、读对象卡片和段落、查变更影响；无参数只报数量 |
@@ -100,6 +105,6 @@ kb/                         私有资料库克隆（不进公开仓库）
 | `npm run build` | 构建到 `_site/` |
 | `npm run serve` | 本地预览 `http://localhost:8080/` |
 
-- 数据来源：EveWho（雇佣记录）、CCP ESI（创号时间、军团联盟）、images.evetech.net（头像）。删号角色 ESI 404 时自动用 EveWho。
+- 数据来源：EveWho（雇佣记录）、CCP ESI（创号时间、军团联盟）、images.evetech.net（头像）、EVE Ref（军团月榜的全服击杀存档与星系参考数据）。删号角色 ESI 404 时自动用 EveWho。
 - 模拟子路径构建：将环境变量 `PATH_PREFIX` 设为部署子路径后运行 `npx @11ty/eleventy`，完成后清除该变量。
 - 新增本地 CSS/JS 引用带 `?v={{ site.build }}`。Markdown 正文不经模板引擎，写 `{{ }}` 无妨。

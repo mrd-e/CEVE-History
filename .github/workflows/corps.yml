@@ -1,0 +1,78 @@
+# 军团月榜：由 Cloudflare Worker 每月 2 日起北京时间 14:00 唤起，也可手动运行（见 ADR 0013）。
+# 先把整期存档推到私有库，再按明确路径提交公开月度数据与快照，推送成功后请求部署。不强推。
+name: 军团月榜
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: '统计月份 YYYY-MM，留空为上一个自然月'
+        type: string
+        default: ''
+
+concurrency:
+  group: corps
+  cancel-in-progress: false
+
+jobs:
+  corps:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: 检查私有库令牌
+        env:
+          KB_TOKEN: ${{ secrets.KB_TOKEN }}
+        run: |
+          if [ -z "$KB_TOKEN" ]; then
+            echo "::error::缺少 Actions Secret KB_TOKEN（只对私有资料库有 Contents 读写权限的细粒度令牌），见 ADR 0013"
+            exit 1
+          fi
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/checkout@v5
+        with:
+          repository: ddd4512kk-source/Tranquility-Chinese-Personas-Knowledge-Base
+          token: ${{ secrets.KB_TOKEN }}
+          path: kb
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 确定月份
+        id: month
+        env:
+          CORPS_MONTH: ${{ inputs.month }}
+        run: echo "month=${CORPS_MONTH:-$(date -u -d "$(date -u +%Y-%m-01) -1 month" +%Y-%m)}" >> "$GITHUB_OUTPUT"
+      - name: 统计月榜
+        env:
+          MONTH: ${{ steps.month.outputs.month }}
+        run: node scripts/corp-monthly.mjs run --month "$MONTH"
+      - name: 存档推送私有库
+        working-directory: kb
+        env:
+          MONTH: ${{ steps.month.outputs.month }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- corp-activity
+          if git diff --cached --quiet; then echo "私有库存档无变化"; exit 0; fi
+          git commit -m "军团月榜存档：$MONTH"
+          git push || { git pull --rebase && git push; }
+      - name: 提交公开月榜并请求部署
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ steps.month.outputs.month }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- src/_data/corpMonthly.json 'src/corps/*/*.json'
+          if git diff --cached --quiet; then echo "公开月榜无变化，不部署"; exit 0; fi
+          git commit -m "军团：$MONTH 月榜"
+          git push || { git pull --rebase && git push; }
+          gh workflow run deploy.yml --ref main

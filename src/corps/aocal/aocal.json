@@ -3,17 +3,12 @@
     "id": 98599181,
     "cn_name": "AOCAL",
     "epithet": "老牌海盗血脉涅槃重生的决战先锋，打法凶悍霸道，以暴风骤雨般攻势撕裂常规阵型",
-    "style": "corsair",
-    "ratings": {
-      "pvp": 87,
-      "shenren": 5,
-      "influence": 71
-    }
+    "style": "corsair"
   },
   "esi": {
     "name": "Attack On CALDARI",
     "ticker": "AOCAL",
-    "member_count": 505,
+    "member_count": 527,
     "ceo": {
       "id": 2113235803,
       "name": "Napoleon Codie"
@@ -27,30 +22,30 @@
     "open_recruiting": false,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 98116,
-    "lost": 36381,
-    "isk_destroyed": 58279413953304,
-    "rank": 315,
-    "rank_recent": 48,
+    "kills": 100202,
+    "lost": 37467,
+    "isk_destroyed": 58872270511049,
+    "rank": 308,
+    "rank_recent": 26,
     "zones": {
-      "high": 2333,
-      "low": 8518,
-      "null": 96847,
-      "wh": 1152,
-      "pochven": 25267
+      "high": 2339,
+      "low": 8534,
+      "null": 99948,
+      "wh": 1180,
+      "pochven": 25284
     },
     "zones_recent": {
-      "high": 52,
-      "low": 436,
-      "null": 6675,
-      "wh": 13,
-      "pochven": 149
+      "high": 49,
+      "low": 346,
+      "null": 7805,
+      "wh": 37,
+      "pochven": 90
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-11-15",

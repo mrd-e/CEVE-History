@@ -3,17 +3,12 @@
     "id": 98702000,
     "cn_name": "雪月城",
     "epithet": "千名机师汇聚的巍峨星海重镇，十万击杀横贯各大战场，随联盟大军征战八方未尝一败",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 85,
-      "shenren": 58,
-      "influence": 79
-    }
+    "style": "dynasty"
   },
   "esi": {
     "name": "Snow Moon City",
     "ticker": ".SMAC",
-    "member_count": 1186,
+    "member_count": 1190,
     "ceo": {
       "id": 2116162416,
       "name": "Six bamboo"
@@ -27,30 +22,30 @@
     "open_recruiting": false,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 101110,
-    "lost": 34159,
-    "isk_destroyed": 52097773547799,
-    "rank": 318,
-    "rank_recent": 127,
+    "kills": 102080,
+    "lost": 34320,
+    "isk_destroyed": 52323979012380,
+    "rank": 320,
+    "rank_recent": 110,
     "zones": {
-      "high": 1422,
-      "low": 7173,
-      "null": 119024,
-      "wh": 2932,
-      "pochven": 4001
+      "high": 1424,
+      "low": 7178,
+      "null": 120142,
+      "wh": 2936,
+      "pochven": 4003
     },
     "zones_recent": {
-      "high": 42,
-      "low": 198,
-      "null": 3972,
-      "wh": 12,
-      "pochven": 54
+      "high": 38,
+      "low": 184,
+      "null": 4156,
+      "wh": 15,
+      "pochven": 17
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-07-03",

@@ -3,17 +3,12 @@
     "id": 98725089,
     "cn_name": "Arknights",
     "epithet": "高举罗德岛战旗的跨次元铁血卫队，老兵云集麾下，以绝对火力将幻想化作星海胜利",
-    "style": "neon",
-    "ratings": {
-      "pvp": 87,
-      "shenren": 13,
-      "influence": 78
-    }
+    "style": "neon"
   },
   "esi": {
     "name": "Arknights.",
     "ticker": "AMIYA",
-    "member_count": 557,
+    "member_count": 597,
     "ceo": {
       "id": 2116478004,
       "name": "Jolange Jogua"
@@ -27,29 +22,29 @@
     "open_recruiting": false,
     "invite_only": true,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 150686,
-    "lost": 16601,
-    "isk_destroyed": 78636285655591,
-    "rank": 162,
-    "rank_recent": 53,
+    "kills": 154020,
+    "lost": 17111,
+    "isk_destroyed": 79743268762247,
+    "rank": 153,
+    "rank_recent": 19,
     "zones": {
-      "high": 1048,
-      "low": 11153,
-      "null": 151899,
-      "wh": 979,
-      "pochven": 1851
+      "high": 1051,
+      "low": 11201,
+      "null": 155627,
+      "wh": 1020,
+      "pochven": 1870
     },
     "zones_recent": {
-      "high": 71,
-      "low": 463,
-      "null": 5268,
-      "wh": 17,
-      "pochven": 34
+      "high": 73,
+      "low": 364,
+      "null": 7849,
+      "wh": 56,
+      "pochven": 51
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   }
 }

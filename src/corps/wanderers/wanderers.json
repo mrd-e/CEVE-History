@@ -3,12 +3,7 @@
     "id": 98769610,
     "cn_name": "宇宙流浪者",
     "epithet": "心向远方无拘无束的宇宙漫游者，结伴漂泊笑看风云，以豁达胸襟在全宇宙结下无数挚友",
-    "style": "nebula",
-    "ratings": {
-      "pvp": 84,
-      "shenren": 13,
-      "influence": 66
-    }
+    "style": "nebula"
   },
   "recruitment": {
     "last_seen": "2026-11-13",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "Cosmic-Wanderers",
     "ticker": "CO.WA",
-    "member_count": 423,
+    "member_count": 403,
     "ceo": {
       "id": 2121685477,
       "name": "KK Huang"
@@ -32,30 +27,30 @@
     "open_recruiting": false,
     "invite_only": false,
     "qq": "817599800",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 24120,
-    "lost": 19084,
-    "isk_destroyed": 8274474762116,
-    "rank": 1798,
-    "rank_recent": 145,
+    "kills": 25143,
+    "lost": 19846,
+    "isk_destroyed": 8549075443831,
+    "rank": 1768,
+    "rank_recent": 187,
     "zones": {
       "high": 312,
-      "low": 2618,
-      "null": 39650,
-      "wh": 294,
+      "low": 2626,
+      "null": 41401,
+      "wh": 308,
       "pochven": 243
     },
     "zones_recent": {
-      "high": 11,
-      "low": 238,
-      "null": 7743,
-      "wh": 69,
-      "pochven": 165
+      "high": 10,
+      "low": 199,
+      "null": 7334,
+      "wh": 51,
+      "pochven": 51
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

@@ -3,17 +3,12 @@
     "id": 98626494,
     "cn_name": "采星者",
     "epithet": "与凛冬并肩血战至今的开国元勋，历经风雨淬炼，麾下铁军永远顶在大战最危急之处",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 89,
-      "shenren": 16,
-      "influence": 87
-    }
+    "style": "tycoon"
   },
   "esi": {
     "name": "STARCHASER Inc",
     "ticker": "SC-UN",
-    "member_count": 2120,
+    "member_count": 2140,
     "ceo": {
       "id": 2114324589,
       "name": "DY HEII K"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "1020392920",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 202484,
-    "lost": 72782,
-    "isk_destroyed": 102132881795939,
-    "rank": 118,
-    "rank_recent": 26,
+    "kills": 205779,
+    "lost": 73517,
+    "isk_destroyed": 103222432914768,
+    "rank": 114,
+    "rank_recent": 15,
     "zones": {
-      "high": 4756,
-      "low": 16156,
-      "null": 235513,
-      "wh": 7032,
-      "pochven": 10428
+      "high": 4770,
+      "low": 16223,
+      "null": 239287,
+      "wh": 7184,
+      "pochven": 10446
     },
     "zones_recent": {
-      "high": 111,
-      "low": 603,
-      "null": 9253,
-      "wh": 142,
-      "pochven": 187
+      "high": 124,
+      "low": 592,
+      "null": 10555,
+      "wh": 254,
+      "pochven": 70
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

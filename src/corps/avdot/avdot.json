@@ -3,12 +3,7 @@
     "id": 98556933,
     "cn_name": "AVDOT",
     "epithet": "欧洲顶级海盗核心里的华语王牌，战术刀锋凌厉狠辣，专打硬仗险仗收割高价值巨舰",
-    "style": "corsair",
-    "ratings": {
-      "pvp": 85,
-      "shenren": 36,
-      "influence": 74
-    }
+    "style": "corsair"
   },
   "esi": {
     "name": "Infinity Avenger",
@@ -27,29 +22,29 @@
     "open_recruiting": false,
     "invite_only": true,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 169528,
-    "lost": 13097,
-    "isk_destroyed": 118067515800968,
+    "kills": 170585,
+    "lost": 13221,
+    "isk_destroyed": 118709672472580,
     "rank": 63,
-    "rank_recent": 116,
+    "rank_recent": 90,
     "zones": {
-      "high": 1801,
-      "low": 124936,
-      "null": 46547,
-      "wh": 4143,
-      "pochven": 4453
+      "high": 1802,
+      "low": 125220,
+      "null": 47361,
+      "wh": 4214,
+      "pochven": 4464
     },
     "zones_recent": {
-      "high": 8,
-      "low": 1585,
-      "null": 1101,
-      "wh": 37,
-      "pochven": 8
+      "high": 5,
+      "low": 1406,
+      "null": 1521,
+      "wh": 106,
+      "pochven": 11
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   }
 }

@@ -3,12 +3,7 @@
     "id": 1619726607,
     "cn_name": "悟空",
     "epithet": "宛如齐天大圣般桀骜不驯的无双斗士，敢挑战任何权威，挥动金箍棒在重围中大破强敌",
-    "style": "dynasty",
-    "ratings": {
-      "pvp": 10,
-      "shenren": 8,
-      "influence": 78
-    }
+    "style": "dynasty"
   },
   "esi": {
     "name": "Great Sage Equaling Heaven",

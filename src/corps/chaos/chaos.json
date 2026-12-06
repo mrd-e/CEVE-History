@@ -3,17 +3,12 @@
     "id": 98598862,
     "cn_name": "混沌",
     "epithet": "六千在册横扫星海的人口航母，单团数百战舰压境，航母级财阀底蕴托起无限火力",
-    "style": "tycoon",
-    "ratings": {
-      "pvp": 95,
-      "shenren": 13,
-      "influence": 95
-    }
+    "style": "tycoon"
   },
   "esi": {
     "name": "Chaos arbiter",
     "ticker": "CACX",
-    "member_count": 6287,
+    "member_count": 6336,
     "ceo": {
       "id": 2114589633,
       "name": "s2eirio"
@@ -27,30 +22,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "1007805049",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 334905,
-    "lost": 226982,
-    "isk_destroyed": 113830316046016,
-    "rank": 46,
-    "rank_recent": 1,
+    "kills": 343541,
+    "lost": 233437,
+    "isk_destroyed": 115708197715428,
+    "rank": 44,
+    "rank_recent": 2,
     "zones": {
-      "high": 12528,
-      "low": 185148,
-      "null": 342691,
-      "wh": 3937,
-      "pochven": 14806
+      "high": 12828,
+      "low": 190988,
+      "null": 351114,
+      "wh": 4438,
+      "pochven": 14824
     },
     "zones_recent": {
-      "high": 673,
-      "low": 18018,
-      "null": 27892,
-      "wh": 473,
-      "pochven": 448
+      "high": 751,
+      "low": 16646,
+      "null": 27910,
+      "wh": 826,
+      "pochven": 107
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "recruitment": {
     "last_seen": "2026-10-17",

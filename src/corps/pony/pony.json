@@ -3,12 +3,7 @@
     "id": 98562360,
     "cn_name": "小马军团",
     "epithet": "看似温和实则武装到牙齿的采矿要塞，白天开掘无尽金山，遇袭秒切战舰把强盗撕碎",
-    "style": "forge",
-    "ratings": {
-      "pvp": 81,
-      "shenren": 6,
-      "influence": 74
-    }
+    "style": "forge"
   },
   "recruitment": {
     "last_seen": "2026-09-26",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "My Little Pony.",
     "ticker": "M-M-P",
-    "member_count": 706,
+    "member_count": 702,
     "ceo": {
       "id": 90119586,
       "name": "emir1987"
@@ -32,30 +27,30 @@
     "open_recruiting": true,
     "invite_only": false,
     "qq": "958184975",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 111726,
-    "lost": 30481,
-    "isk_destroyed": 69470082374078,
-    "rank": 338,
-    "rank_recent": 217,
+    "kills": 112571,
+    "lost": 30746,
+    "isk_destroyed": 69881391377111,
+    "rank": 335,
+    "rank_recent": 197,
     "zones": {
-      "high": 1944,
-      "low": 9600,
-      "null": 124166,
+      "high": 1947,
+      "low": 9602,
+      "null": 125271,
       "wh": 1247,
       "pochven": 4866
     },
     "zones_recent": {
-      "high": 1,
-      "low": 192,
-      "null": 3262,
+      "high": 4,
+      "low": 181,
+      "null": 3495,
       "wh": 11,
-      "pochven": 36
+      "pochven": 28
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

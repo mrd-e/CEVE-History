@@ -3,12 +3,7 @@
     "id": 98701730,
     "cn_name": "皇家战斗部队",
     "epithet": "源泉天蛇任务区的零零旧旅",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 10,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "warlord"
   },
   "esi": {
     "name": "Central Royal Force",

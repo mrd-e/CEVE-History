@@ -3,12 +3,7 @@
     "id": 98843425,
     "cn_name": "猫猫头军团",
     "epithet": "米玛塔尔低安的喵系游骑",
-    "style": "neon",
-    "ratings": {
-      "pvp": 56,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "neon"
   },
   "esi": {
     "name": "Cathead Horde",

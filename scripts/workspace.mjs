@@ -8,7 +8,7 @@ import path from 'node:path';
 export const KB = 'kb';
 // 与 openspec/changes/split-private-materials/private-paths.txt 保持一致。
 export const PRIVATE_DIRS = ['docs/leads/', 'docs/sources/', 'docs/tieba/', 'docs/bilibili/', 'docs/corporations/',
-  'docs/reviews/', 'docs/combat-statistics/'];
+  'docs/reviews/', 'docs/combat-statistics/', 'docs/corp-activity/'];
 export const PRIVATE_FILES = ['docs/pending-characters.md', 'docs/corps-excluded.json', 'docs/review-features.json',
   'docs/tieba-review-2026-10-10.md', 'docs/tieba-review-inventory-2026-10-10.tsv', 'docs/battle-review-2026-10-11.md',
   'docs/bilibili-uploaders.md', 'src/people/reisen-evil/alt-candidates.tsv',

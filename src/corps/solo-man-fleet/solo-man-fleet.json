@@ -3,12 +3,7 @@
     "id": 98768364,
     "cn_name": "Solo Man Fleet",
     "epithet": "专猎单杀战果的零税独狼",
-    "style": "phantom",
-    "ratings": {
-      "pvp": 68,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "phantom"
   },
   "esi": {
     "name": "Solo Man Fleet",

@@ -1,0 +1,4590 @@
+{
+  "updated": "2026-12-05T15:17:19Z",
+  "source": "https://data.everef.net/killmails/",
+  "months": [
+    "2026-10",
+    "2026-11"
+  ],
+  "corps": {
+    "98049623": {
+      "2026-10": {
+        "pilots": 56,
+        "kills": 1572,
+        "losses": 170,
+        "battles": 275,
+        "sorties": 484,
+        "zones": {
+          "high": 16,
+          "low": 178,
+          "null": 1502,
+          "wh": 16,
+          "pochven": 23
+        }
+      },
+      "2026-11": {
+        "pilots": 43,
+        "kills": 976,
+        "losses": 95,
+        "battles": 169,
+        "sorties": 268,
+        "zones": {
+          "high": 2,
+          "low": 61,
+          "null": 984,
+          "wh": 11,
+          "pochven": 13
+        }
+      }
+    },
+    "98108175": {
+      "2026-10": {
+        "pilots": 8,
+        "kills": 392,
+        "losses": 30,
+        "battles": 44,
+        "sorties": 56,
+        "zones": {
+          "high": 2,
+          "low": 22,
+          "null": 398
+        }
+      },
+      "2026-11": {
+        "pilots": 8,
+        "kills": 184,
+        "losses": 61,
+        "battles": 70,
+        "sorties": 99,
+        "zones": {
+          "high": 3,
+          "low": 50,
+          "null": 192
+        }
+      }
+    },
+    "98178881": {
+      "2026-10": {
+        "pilots": 48,
+        "kills": 1197,
+        "losses": 81,
+        "battles": 198,
+        "sorties": 316,
+        "zones": {
+          "high": 1,
+          "low": 67,
+          "null": 1188,
+          "wh": 2,
+          "pochven": 20
+        }
+      },
+      "2026-11": {
+        "pilots": 46,
+        "kills": 1087,
+        "losses": 77,
+        "battles": 213,
+        "sorties": 279,
+        "zones": {
+          "high": 1,
+          "low": 54,
+          "null": 1106,
+          "wh": 3
+        }
+      }
+    },
+    "98185110": {
+      "2026-10": {
+        "pilots": 636,
+        "kills": 7071,
+        "losses": 3094,
+        "battles": 2475,
+        "sorties": 6590,
+        "zones": {
+          "high": 104,
+          "low": 1213,
+          "null": 8448,
+          "wh": 72,
+          "pochven": 85
+        }
+      },
+      "2026-11": {
+        "pilots": 559,
+        "kills": 5808,
+        "losses": 2556,
+        "battles": 2096,
+        "sorties": 5139,
+        "zones": {
+          "high": 62,
+          "low": 535,
+          "null": 7359,
+          "wh": 99,
+          "pochven": 57
+        },
+        "isk": 1553479439641
+      }
+    },
+    "98190062": {
+      "2026-10": {
+        "pilots": 826,
+        "kills": 4170,
+        "losses": 4516,
+        "battles": 2047,
+        "sorties": 6439,
+        "zones": {
+          "high": 102,
+          "low": 1389,
+          "null": 7020,
+          "wh": 104,
+          "pochven": 13
+        }
+      },
+      "2026-11": {
+        "pilots": 760,
+        "kills": 3846,
+        "losses": 6156,
+        "battles": 1779,
+        "sorties": 5513,
+        "zones": {
+          "high": 87,
+          "low": 3016,
+          "null": 6838,
+          "wh": 36
+        },
+        "isk": 3015272531952
+      }
+    },
+    "98285865": {
+      "2026-10": {
+        "pilots": 2,
+        "kills": 23,
+        "losses": 0,
+        "battles": 19,
+        "sorties": 20,
+        "zones": {
+          "low": 23
+        }
+      },
+      "2026-11": {
+        "pilots": 1,
+        "kills": 34,
+        "losses": 2,
+        "battles": 24,
+        "sorties": 24,
+        "zones": {
+          "low": 36
+        }
+      }
+    },
+    "98446928": {
+      "2026-10": {
+        "pilots": 27,
+        "kills": 400,
+        "losses": 39,
+        "battles": 58,
+        "sorties": 90,
+        "zones": {
+          "high": 2,
+          "low": 44,
+          "null": 373,
+          "pochven": 20
+        }
+      },
+      "2026-11": {
+        "pilots": 16,
+        "kills": 173,
+        "losses": 27,
+        "battles": 33,
+        "sorties": 45,
+        "zones": {
+          "low": 2,
+          "null": 198
+        }
+      }
+    },
+    "98456550": {
+      "2026-10": {
+        "pilots": 52,
+        "kills": 365,
+        "losses": 78,
+        "battles": 94,
+        "sorties": 138,
+        "zones": {
+          "low": 8,
+          "null": 395,
+          "wh": 40
+        }
+      },
+      "2026-11": {
+        "pilots": 46,
+        "kills": 252,
+        "losses": 70,
+        "battles": 61,
+        "sorties": 117,
+        "zones": {
+          "low": 9,
+          "null": 313
+        }
+      }
+    },
+    "98456980": {
+      "2026-10": {
+        "pilots": 23,
+        "kills": 177,
+        "losses": 135,
+        "battles": 115,
+        "sorties": 164,
+        "zones": {
+          "high": 8,
+          "low": 56,
+          "null": 246
+        }
+      },
+      "2026-11": {
+        "pilots": 19,
+        "kills": 221,
+        "losses": 81,
+        "battles": 67,
+        "sorties": 108,
+        "zones": {
+          "null": 302
+        }
+      }
+    },
+    "98474063": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 2,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "low": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 2,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "null": 2
+        }
+      }
+    },
+    "98505151": {
+      "2026-10": {
+        "pilots": 35,
+        "kills": 234,
+        "losses": 75,
+        "battles": 64,
+        "sorties": 95,
+        "zones": {
+          "low": 4,
+          "null": 285
+        }
+      },
+      "2026-11": {
+        "pilots": 34,
+        "kills": 533,
+        "losses": 45,
+        "battles": 72,
+        "sorties": 128,
+        "zones": {
+          "low": 198,
+          "null": 380
+        }
+      }
+    },
+    "98524084": {
+      "2026-10": {
+        "pilots": 171,
+        "kills": 2884,
+        "losses": 1162,
+        "battles": 937,
+        "sorties": 2766,
+        "zones": {
+          "high": 17,
+          "low": 218,
+          "null": 3564,
+          "wh": 90,
+          "pochven": 36
+        }
+      },
+      "2026-11": {
+        "pilots": 168,
+        "kills": 2334,
+        "losses": 1187,
+        "battles": 890,
+        "sorties": 2717,
+        "zones": {
+          "high": 21,
+          "low": 162,
+          "null": 3249,
+          "wh": 18,
+          "pochven": 9
+        },
+        "isk": 833925398799
+      }
+    },
+    "98524939": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 1,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "high": 1
+        }
+      }
+    },
+    "98529628": {
+      "2026-10": {
+        "pilots": 30,
+        "kills": 795,
+        "losses": 86,
+        "battles": 184,
+        "sorties": 573,
+        "zones": {
+          "high": 1,
+          "low": 4,
+          "null": 874,
+          "wh": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 23,
+        "kills": 801,
+        "losses": 141,
+        "battles": 136,
+        "sorties": 452,
+        "zones": {
+          "low": 320,
+          "null": 622
+        }
+      }
+    },
+    "98530802": {
+      "2026-10": {
+        "pilots": 119,
+        "kills": 1612,
+        "losses": 438,
+        "battles": 547,
+        "sorties": 928,
+        "zones": {
+          "high": 8,
+          "low": 160,
+          "null": 1854,
+          "wh": 25,
+          "pochven": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 75,
+        "kills": 697,
+        "losses": 192,
+        "battles": 320,
+        "sorties": 457,
+        "zones": {
+          "high": 1,
+          "low": 96,
+          "null": 775,
+          "wh": 9,
+          "pochven": 8
+        }
+      }
+    },
+    "98535868": {
+      "2026-10": {
+        "pilots": 611,
+        "kills": 3489,
+        "losses": 5709,
+        "battles": 2008,
+        "sorties": 8300,
+        "zones": {
+          "high": 161,
+          "low": 182,
+          "null": 8163,
+          "wh": 11,
+          "pochven": 428
+        }
+      },
+      "2026-11": {
+        "pilots": 569,
+        "kills": 2747,
+        "losses": 4117,
+        "battles": 1802,
+        "sorties": 6452,
+        "zones": {
+          "high": 69,
+          "low": 255,
+          "null": 6045,
+          "wh": 57,
+          "pochven": 292
+        },
+        "isk": 946068744477
+      }
+    },
+    "98537981": {
+      "2026-10": {
+        "pilots": 170,
+        "kills": 2762,
+        "losses": 1008,
+        "battles": 903,
+        "sorties": 1796,
+        "zones": {
+          "high": 15,
+          "low": 290,
+          "null": 3274,
+          "wh": 49,
+          "pochven": 22
+        }
+      },
+      "2026-11": {
+        "pilots": 125,
+        "kills": 1209,
+        "losses": 691,
+        "battles": 505,
+        "sorties": 810,
+        "zones": {
+          "high": 6,
+          "low": 79,
+          "null": 1559,
+          "wh": 15
+        },
+        "isk": 689670400878
+      }
+    },
+    "98538099": {
+      "2026-10": {
+        "pilots": 34,
+        "kills": 1236,
+        "losses": 111,
+        "battles": 265,
+        "sorties": 337,
+        "zones": {
+          "high": 13,
+          "low": 102,
+          "null": 1193,
+          "wh": 23,
+          "pochven": 16
+        }
+      },
+      "2026-11": {
+        "pilots": 35,
+        "kills": 648,
+        "losses": 73,
+        "battles": 149,
+        "sorties": 184,
+        "zones": {
+          "high": 1,
+          "low": 57,
+          "null": 654,
+          "wh": 9
+        }
+      }
+    },
+    "98538918": {
+      "2026-10": {
+        "pilots": 100,
+        "kills": 2791,
+        "losses": 407,
+        "battles": 622,
+        "sorties": 1039,
+        "zones": {
+          "high": 58,
+          "low": 170,
+          "null": 2919,
+          "wh": 20,
+          "pochven": 31
+        }
+      },
+      "2026-11": {
+        "pilots": 93,
+        "kills": 1553,
+        "losses": 249,
+        "battles": 353,
+        "sorties": 638,
+        "zones": {
+          "high": 2,
+          "low": 98,
+          "null": 1680,
+          "wh": 20
+        },
+        "isk": 646913264315
+      }
+    },
+    "98539082": {
+      "2026-10": {
+        "pilots": 58,
+        "kills": 867,
+        "losses": 344,
+        "battles": 281,
+        "sorties": 629,
+        "zones": {
+          "high": 5,
+          "low": 17,
+          "null": 1157,
+          "wh": 32
+        }
+      },
+      "2026-11": {
+        "pilots": 46,
+        "kills": 619,
+        "losses": 265,
+        "battles": 148,
+        "sorties": 313,
+        "zones": {
+          "high": 2,
+          "low": 165,
+          "null": 714,
+          "wh": 1
+        }
+      }
+    },
+    "98540583": {
+      "2026-10": {
+        "pilots": 752,
+        "kills": 8566,
+        "losses": 4091,
+        "battles": 3076,
+        "sorties": 7272,
+        "zones": {
+          "high": 48,
+          "low": 677,
+          "null": 11649,
+          "wh": 123,
+          "pochven": 134
+        }
+      },
+      "2026-11": {
+        "pilots": 661,
+        "kills": 7309,
+        "losses": 3816,
+        "battles": 2859,
+        "sorties": 6266,
+        "zones": {
+          "high": 104,
+          "low": 480,
+          "null": 10391,
+          "wh": 75,
+          "pochven": 26
+        },
+        "isk": 2210489309129
+      }
+    },
+    "98542815": {
+      "2026-10": {
+        "pilots": 42,
+        "kills": 472,
+        "losses": 158,
+        "battles": 179,
+        "sorties": 224,
+        "zones": {
+          "high": 1,
+          "low": 94,
+          "null": 510,
+          "wh": 7,
+          "pochven": 18
+        }
+      },
+      "2026-11": {
+        "pilots": 12,
+        "kills": 319,
+        "losses": 65,
+        "battles": 85,
+        "sorties": 91,
+        "zones": {
+          "high": 1,
+          "low": 2,
+          "null": 381
+        }
+      }
+    },
+    "98547771": {
+      "2026-10": {
+        "pilots": 211,
+        "kills": 2115,
+        "losses": 1259,
+        "battles": 969,
+        "sorties": 2583,
+        "zones": {
+          "high": 22,
+          "low": 107,
+          "null": 3177,
+          "wh": 56,
+          "pochven": 4
+        }
+      },
+      "2026-11": {
+        "pilots": 186,
+        "kills": 1787,
+        "losses": 970,
+        "battles": 800,
+        "sorties": 2070,
+        "zones": {
+          "high": 7,
+          "low": 78,
+          "null": 2596,
+          "wh": 72
+        },
+        "isk": 415220471706
+      }
+    },
+    "98550682": {
+      "2026-10": {
+        "pilots": 297,
+        "kills": 4197,
+        "losses": 1745,
+        "battles": 1177,
+        "sorties": 2824,
+        "zones": {
+          "high": 763,
+          "low": 1151,
+          "null": 3866,
+          "wh": 74,
+          "pochven": 74
+        }
+      },
+      "2026-11": {
+        "pilots": 247,
+        "kills": 3322,
+        "losses": 1515,
+        "battles": 1175,
+        "sorties": 2542,
+        "zones": {
+          "high": 596,
+          "low": 217,
+          "null": 3890,
+          "wh": 53,
+          "pochven": 67
+        },
+        "isk": 1443333055211
+      }
+    },
+    "98552685": {
+      "2026-10": {
+        "pilots": 4,
+        "kills": 125,
+        "losses": 14,
+        "battles": 53,
+        "sorties": 55,
+        "zones": {
+          "high": 3,
+          "low": 57,
+          "null": 77,
+          "wh": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 3,
+        "kills": 8,
+        "losses": 6,
+        "battles": 11,
+        "sorties": 10,
+        "zones": {
+          "high": 2,
+          "low": 9,
+          "null": 2,
+          "wh": 1
+        }
+      }
+    },
+    "98556933": {
+      "2026-10": {
+        "pilots": 79,
+        "kills": 939,
+        "losses": 79,
+        "battles": 217,
+        "sorties": 362,
+        "zones": {
+          "high": 2,
+          "low": 444,
+          "null": 548,
+          "wh": 24
+        }
+      },
+      "2026-11": {
+        "pilots": 59,
+        "kills": 1058,
+        "losses": 133,
+        "battles": 282,
+        "sorties": 534,
+        "zones": {
+          "high": 3,
+          "low": 362,
+          "null": 768,
+          "wh": 47,
+          "pochven": 11
+        },
+        "isk": 1108919599668
+      }
+    },
+    "98562360": {
+      "2026-10": {
+        "pilots": 62,
+        "kills": 1296,
+        "losses": 432,
+        "battles": 347,
+        "sorties": 554,
+        "zones": {
+          "low": 100,
+          "null": 1591,
+          "wh": 9,
+          "pochven": 28
+        }
+      },
+      "2026-11": {
+        "pilots": 50,
+        "kills": 790,
+        "losses": 378,
+        "battles": 264,
+        "sorties": 443,
+        "zones": {
+          "high": 3,
+          "low": 64,
+          "null": 1095,
+          "wh": 3,
+          "pochven": 1
+        }
+      }
+    },
+    "98568863": {
+      "2026-10": {
+        "pilots": 51,
+        "kills": 235,
+        "losses": 217,
+        "battles": 160,
+        "sorties": 213,
+        "zones": {
+          "high": 1,
+          "low": 1,
+          "null": 442,
+          "wh": 8
+        }
+      },
+      "2026-11": {
+        "pilots": 52,
+        "kills": 145,
+        "losses": 410,
+        "battles": 231,
+        "sorties": 314,
+        "zones": {
+          "high": 1,
+          "low": 37,
+          "null": 517
+        }
+      }
+    },
+    "98570132": {
+      "2026-10": {
+        "pilots": 41,
+        "kills": 680,
+        "losses": 149,
+        "battles": 184,
+        "sorties": 270,
+        "zones": {
+          "high": 2,
+          "low": 144,
+          "null": 682,
+          "wh": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 33,
+        "kills": 353,
+        "losses": 132,
+        "battles": 122,
+        "sorties": 193,
+        "zones": {
+          "high": 2,
+          "low": 40,
+          "null": 443
+        }
+      }
+    },
+    "98575120": {
+      "2026-10": {
+        "pilots": 32,
+        "kills": 685,
+        "losses": 226,
+        "battles": 263,
+        "sorties": 471,
+        "zones": {
+          "high": 5,
+          "low": 131,
+          "null": 765,
+          "pochven": 10
+        }
+      },
+      "2026-11": {
+        "pilots": 52,
+        "kills": 537,
+        "losses": 206,
+        "battles": 232,
+        "sorties": 409,
+        "zones": {
+          "high": 11,
+          "low": 49,
+          "null": 678,
+          "wh": 3,
+          "pochven": 2
+        }
+      }
+    },
+    "98575144": {
+      "2026-10": {
+        "pilots": 104,
+        "kills": 1844,
+        "losses": 375,
+        "battles": 469,
+        "sorties": 854,
+        "zones": {
+          "high": 2,
+          "low": 96,
+          "null": 2069,
+          "wh": 25,
+          "pochven": 23
+        }
+      },
+      "2026-11": {
+        "pilots": 73,
+        "kills": 1131,
+        "losses": 205,
+        "battles": 260,
+        "sorties": 435,
+        "zones": {
+          "high": 1,
+          "low": 76,
+          "null": 1211
+        }
+      }
+    },
+    "98583462": {
+      "2026-10": {
+        "pilots": 7,
+        "kills": 183,
+        "losses": 31,
+        "battles": 72,
+        "sorties": 72,
+        "zones": {
+          "low": 1,
+          "null": 206,
+          "wh": 7
+        }
+      },
+      "2026-11": {
+        "pilots": 4,
+        "kills": 3,
+        "losses": 10,
+        "battles": 9,
+        "sorties": 9,
+        "zones": {
+          "null": 13
+        }
+      }
+    },
+    "98588384": {
+      "2026-10": {
+        "pilots": 314,
+        "kills": 1634,
+        "losses": 1074,
+        "battles": 803,
+        "sorties": 1578,
+        "zones": {
+          "high": 26,
+          "low": 306,
+          "null": 2259,
+          "wh": 39,
+          "pochven": 33
+        }
+      },
+      "2026-11": {
+        "pilots": 284,
+        "kills": 1376,
+        "losses": 1110,
+        "battles": 741,
+        "sorties": 1397,
+        "zones": {
+          "high": 74,
+          "low": 156,
+          "null": 2166,
+          "wh": 22,
+          "pochven": 15
+        },
+        "isk": 428960655317
+      }
+    },
+    "98588509": {
+      "2026-10": {
+        "pilots": 8,
+        "kills": 168,
+        "losses": 14,
+        "battles": 34,
+        "sorties": 38,
+        "zones": {
+          "high": 3,
+          "low": 9,
+          "null": 170
+        }
+      },
+      "2026-11": {
+        "pilots": 5,
+        "kills": 260,
+        "losses": 4,
+        "battles": 13,
+        "sorties": 15,
+        "zones": {
+          "low": 46,
+          "null": 218
+        }
+      }
+    },
+    "98589755": {
+      "2026-10": {
+        "pilots": 51,
+        "kills": 137,
+        "losses": 85,
+        "battles": 64,
+        "sorties": 125,
+        "zones": {
+          "high": 1,
+          "low": 4,
+          "null": 217
+        }
+      },
+      "2026-11": {
+        "pilots": 43,
+        "kills": 284,
+        "losses": 195,
+        "battles": 112,
+        "sorties": 228,
+        "zones": {
+          "low": 4,
+          "null": 462,
+          "wh": 13
+        }
+      }
+    },
+    "98592004": {
+      "2026-10": {
+        "pilots": 28,
+        "kills": 1009,
+        "losses": 196,
+        "battles": 341,
+        "sorties": 437,
+        "zones": {
+          "high": 13,
+          "low": 61,
+          "null": 1096,
+          "wh": 5,
+          "pochven": 26
+        }
+      },
+      "2026-11": {
+        "pilots": 29,
+        "kills": 1309,
+        "losses": 183,
+        "battles": 342,
+        "sorties": 482,
+        "zones": {
+          "high": 5,
+          "low": 70,
+          "null": 1375,
+          "wh": 42
+        }
+      }
+    },
+    "98595110": {
+      "2026-10": {
+        "pilots": 186,
+        "kills": 195,
+        "losses": 660,
+        "battles": 525,
+        "sorties": 547,
+        "zones": {
+          "high": 325,
+          "low": 283,
+          "null": 165,
+          "wh": 37,
+          "pochven": 27
+        }
+      },
+      "2026-11": {
+        "pilots": 155,
+        "kills": 264,
+        "losses": 614,
+        "battles": 396,
+        "sorties": 458,
+        "zones": {
+          "high": 260,
+          "low": 332,
+          "null": 154,
+          "wh": 56,
+          "pochven": 56
+        }
+      }
+    },
+    "98598066": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 3,
+        "losses": 2,
+        "battles": 3,
+        "sorties": 3,
+        "zones": {
+          "null": 5
+        }
+      }
+    },
+    "98598483": {
+      "2026-10": {
+        "pilots": 134,
+        "kills": 842,
+        "losses": 751,
+        "battles": 550,
+        "sorties": 890,
+        "zones": {
+          "high": 12,
+          "low": 112,
+          "null": 1418,
+          "wh": 17,
+          "pochven": 9
+        }
+      },
+      "2026-11": {
+        "pilots": 142,
+        "kills": 883,
+        "losses": 895,
+        "battles": 636,
+        "sorties": 1106,
+        "zones": {
+          "high": 2,
+          "low": 63,
+          "null": 1656,
+          "wh": 31,
+          "pochven": 16
+        },
+        "isk": 436322640026
+      }
+    },
+    "98598862": {
+      "2026-10": {
+        "pilots": 1484,
+        "kills": 10079,
+        "losses": 9032,
+        "battles": 4571,
+        "sorties": 15226,
+        "zones": {
+          "high": 421,
+          "low": 6533,
+          "null": 11790,
+          "wh": 227,
+          "pochven": 78
+        }
+      },
+      "2026-11": {
+        "pilots": 1407,
+        "kills": 8612,
+        "losses": 8640,
+        "battles": 3823,
+        "sorties": 13739,
+        "zones": {
+          "high": 639,
+          "low": 6473,
+          "null": 9411,
+          "wh": 563,
+          "pochven": 29
+        },
+        "isk": 2263036502284
+      }
+    },
+    "98599181": {
+      "2026-10": {
+        "pilots": 238,
+        "kills": 1689,
+        "losses": 1537,
+        "battles": 904,
+        "sorties": 2273,
+        "zones": {
+          "high": 29,
+          "low": 201,
+          "null": 2844,
+          "wh": 12,
+          "pochven": 63
+        }
+      },
+      "2026-11": {
+        "pilots": 214,
+        "kills": 1763,
+        "losses": 1529,
+        "battles": 860,
+        "sorties": 2406,
+        "zones": {
+          "high": 28,
+          "low": 100,
+          "null": 3082,
+          "wh": 32,
+          "pochven": 21
+        },
+        "isk": 710349471641
+      }
+    },
+    "98599315": {
+      "2026-10": {
+        "pilots": 92,
+        "kills": 366,
+        "losses": 299,
+        "battles": 126,
+        "sorties": 431,
+        "zones": {
+          "high": 10,
+          "low": 1,
+          "null": 549,
+          "pochven": 105
+        }
+      },
+      "2026-11": {
+        "pilots": 72,
+        "kills": 237,
+        "losses": 214,
+        "battles": 88,
+        "sorties": 421,
+        "zones": {
+          "low": 22,
+          "null": 340,
+          "wh": 22,
+          "pochven": 67
+        }
+      }
+    },
+    "98599770": {
+      "2026-10": {
+        "pilots": 10,
+        "kills": 14,
+        "losses": 24,
+        "battles": 26,
+        "sorties": 21,
+        "zones": {
+          "high": 4,
+          "low": 7,
+          "null": 27
+        }
+      },
+      "2026-11": {
+        "pilots": 4,
+        "kills": 17,
+        "losses": 8,
+        "battles": 14,
+        "sorties": 14,
+        "zones": {
+          "low": 2,
+          "null": 23
+        }
+      }
+    },
+    "98600350": {
+      "2026-10": {
+        "pilots": 137,
+        "kills": 486,
+        "losses": 836,
+        "battles": 432,
+        "sorties": 972,
+        "zones": {
+          "high": 11,
+          "low": 190,
+          "null": 1059,
+          "wh": 26,
+          "pochven": 30
+        }
+      },
+      "2026-11": {
+        "pilots": 145,
+        "kills": 405,
+        "losses": 715,
+        "battles": 362,
+        "sorties": 988,
+        "zones": {
+          "high": 8,
+          "low": 137,
+          "null": 940,
+          "wh": 35
+        }
+      }
+    },
+    "98601277": {
+      "2026-10": {
+        "pilots": 28,
+        "kills": 139,
+        "losses": 67,
+        "battles": 69,
+        "sorties": 98,
+        "zones": {
+          "low": 7,
+          "null": 199
+        }
+      },
+      "2026-11": {
+        "pilots": 24,
+        "kills": 444,
+        "losses": 95,
+        "battles": 129,
+        "sorties": 196,
+        "zones": {
+          "low": 14,
+          "null": 520,
+          "wh": 5
+        }
+      }
+    },
+    "98601548": {
+      "2026-10": {
+        "pilots": 6,
+        "kills": 190,
+        "losses": 12,
+        "battles": 24,
+        "sorties": 28,
+        "zones": {
+          "low": 11,
+          "null": 188,
+          "wh": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 7,
+        "kills": 136,
+        "losses": 9,
+        "battles": 34,
+        "sorties": 37,
+        "zones": {
+          "low": 22,
+          "null": 116,
+          "wh": 7
+        }
+      }
+    },
+    "98604904": {
+      "2026-10": {
+        "pilots": 27,
+        "kills": 250,
+        "losses": 66,
+        "battles": 127,
+        "sorties": 363,
+        "zones": {
+          "high": 2,
+          "low": 15,
+          "null": 25,
+          "wh": 274
+        }
+      },
+      "2026-11": {
+        "pilots": 22,
+        "kills": 319,
+        "losses": 45,
+        "battles": 121,
+        "sorties": 398,
+        "zones": {
+          "high": 2,
+          "low": 25,
+          "null": 7,
+          "wh": 330
+        }
+      }
+    },
+    "98606029": {
+      "2026-10": {
+        "pilots": 114,
+        "kills": 525,
+        "losses": 586,
+        "battles": 363,
+        "sorties": 691,
+        "zones": {
+          "high": 7,
+          "low": 92,
+          "null": 976,
+          "wh": 36
+        }
+      },
+      "2026-11": {
+        "pilots": 100,
+        "kills": 557,
+        "losses": 489,
+        "battles": 343,
+        "sorties": 590,
+        "zones": {
+          "high": 1,
+          "low": 141,
+          "null": 895,
+          "wh": 9
+        }
+      }
+    },
+    "98608055": {
+      "2026-10": {
+        "pilots": 47,
+        "kills": 517,
+        "losses": 103,
+        "battles": 109,
+        "sorties": 219,
+        "zones": {
+          "high": 1,
+          "low": 4,
+          "null": 615
+        }
+      },
+      "2026-11": {
+        "pilots": 41,
+        "kills": 551,
+        "losses": 102,
+        "battles": 94,
+        "sorties": 175,
+        "zones": {
+          "high": 3,
+          "low": 75,
+          "null": 572,
+          "wh": 3
+        }
+      }
+    },
+    "98608765": {
+      "2026-11": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 1,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "null": 1
+        }
+      }
+    },
+    "98613748": {
+      "2026-10": {
+        "pilots": 120,
+        "kills": 1721,
+        "losses": 659,
+        "battles": 555,
+        "sorties": 1831,
+        "zones": {
+          "high": 37,
+          "low": 1896,
+          "null": 442,
+          "wh": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 123,
+        "kills": 2132,
+        "losses": 566,
+        "battles": 486,
+        "sorties": 1284,
+        "zones": {
+          "high": 23,
+          "low": 2178,
+          "null": 455,
+          "pochven": 16
+        },
+        "isk": 2159238989243
+      }
+    },
+    "98615098": {
+      "2026-10": {
+        "pilots": 5,
+        "kills": 118,
+        "losses": 5,
+        "battles": 16,
+        "sorties": 18,
+        "zones": {
+          "low": 1,
+          "null": 105,
+          "pochven": 17
+        }
+      },
+      "2026-11": {
+        "pilots": 3,
+        "kills": 279,
+        "losses": 0,
+        "battles": 19,
+        "sorties": 19,
+        "zones": {
+          "null": 279
+        }
+      }
+    },
+    "98617103": {
+      "2026-10": {
+        "pilots": 9,
+        "kills": 55,
+        "losses": 50,
+        "battles": 32,
+        "sorties": 43,
+        "zones": {
+          "null": 105
+        }
+      },
+      "2026-11": {
+        "pilots": 9,
+        "kills": 134,
+        "losses": 31,
+        "battles": 41,
+        "sorties": 48,
+        "zones": {
+          "low": 1,
+          "null": 151,
+          "wh": 13
+        }
+      }
+    },
+    "98617920": {
+      "2026-10": {
+        "pilots": 19,
+        "kills": 368,
+        "losses": 18,
+        "battles": 29,
+        "sorties": 47,
+        "zones": {
+          "high": 4,
+          "low": 40,
+          "null": 337,
+          "wh": 5
+        }
+      },
+      "2026-11": {
+        "pilots": 18,
+        "kills": 128,
+        "losses": 38,
+        "battles": 42,
+        "sorties": 48,
+        "zones": {
+          "high": 4,
+          "low": 4,
+          "null": 146,
+          "wh": 12
+        }
+      }
+    },
+    "98618014": {
+      "2026-10": {
+        "pilots": 11,
+        "kills": 791,
+        "losses": 71,
+        "battles": 205,
+        "sorties": 268,
+        "zones": {
+          "high": 1,
+          "low": 297,
+          "null": 560,
+          "wh": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 12,
+        "kills": 590,
+        "losses": 43,
+        "battles": 186,
+        "sorties": 255,
+        "zones": {
+          "low": 133,
+          "null": 496,
+          "wh": 4
+        }
+      }
+    },
+    "98626494": {
+      "2026-10": {
+        "pilots": 247,
+        "kills": 4131,
+        "losses": 921,
+        "battles": 1091,
+        "sorties": 2299,
+        "zones": {
+          "high": 18,
+          "low": 346,
+          "null": 4532,
+          "wh": 118,
+          "pochven": 30
+        }
+      },
+      "2026-11": {
+        "pilots": 256,
+        "kills": 3103,
+        "losses": 756,
+        "battles": 865,
+        "sorties": 1780,
+        "zones": {
+          "high": 20,
+          "low": 142,
+          "null": 3514,
+          "wh": 157,
+          "pochven": 18
+        },
+        "isk": 1199834220801
+      }
+    },
+    "98626718": {
+      "2026-10": {
+        "pilots": 239,
+        "kills": 2073,
+        "losses": 825,
+        "battles": 615,
+        "sorties": 2100,
+        "zones": {
+          "high": 14,
+          "low": 110,
+          "null": 2707,
+          "wh": 63,
+          "pochven": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 204,
+        "kills": 1967,
+        "losses": 746,
+        "battles": 487,
+        "sorties": 1858,
+        "zones": {
+          "high": 32,
+          "low": 112,
+          "null": 2498,
+          "wh": 69
+        },
+        "isk": 911731903964
+      }
+    },
+    "98629605": {
+      "2026-10": {
+        "pilots": 2,
+        "kills": 2,
+        "losses": 4,
+        "battles": 2,
+        "sorties": 3,
+        "zones": {
+          "null": 6
+        }
+      },
+      "2026-11": {
+        "pilots": 9,
+        "kills": 334,
+        "losses": 34,
+        "battles": 68,
+        "sorties": 142,
+        "zones": {
+          "null": 346,
+          "wh": 22
+        }
+      }
+    },
+    "98631475": {
+      "2026-10": {
+        "pilots": 54,
+        "kills": 207,
+        "losses": 315,
+        "battles": 225,
+        "sorties": 325,
+        "zones": {
+          "high": 5,
+          "low": 10,
+          "null": 505,
+          "wh": 1,
+          "pochven": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 43,
+        "kills": 216,
+        "losses": 177,
+        "battles": 146,
+        "sorties": 216,
+        "zones": {
+          "high": 3,
+          "low": 6,
+          "null": 382,
+          "wh": 2
+        }
+      }
+    },
+    "98632030": {
+      "2026-10": {
+        "pilots": 137,
+        "kills": 1232,
+        "losses": 972,
+        "battles": 639,
+        "sorties": 1279,
+        "zones": {
+          "high": 58,
+          "low": 97,
+          "null": 1966,
+          "wh": 9,
+          "pochven": 10
+        }
+      },
+      "2026-11": {
+        "pilots": 138,
+        "kills": 673,
+        "losses": 703,
+        "battles": 438,
+        "sorties": 967,
+        "zones": {
+          "high": 56,
+          "low": 33,
+          "null": 1257,
+          "pochven": 5
+        },
+        "isk": 157823230665
+      }
+    },
+    "98632312": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 2,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "null": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 3,
+        "kills": 0,
+        "losses": 5,
+        "battles": 4,
+        "sorties": 4,
+        "zones": {
+          "high": 5
+        }
+      }
+    },
+    "98633272": {
+      "2026-10": {
+        "pilots": 9,
+        "kills": 51,
+        "losses": 14,
+        "battles": 26,
+        "sorties": 26,
+        "zones": {
+          "high": 2,
+          "low": 12,
+          "null": 51
+        }
+      },
+      "2026-11": {
+        "pilots": 4,
+        "kills": 13,
+        "losses": 7,
+        "battles": 14,
+        "sorties": 14,
+        "zones": {
+          "high": 1,
+          "low": 3,
+          "null": 16
+        }
+      }
+    },
+    "98635855": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 12,
+        "losses": 6,
+        "battles": 7,
+        "sorties": 7,
+        "zones": {
+          "high": 1,
+          "null": 17
+        }
+      },
+      "2026-11": {
+        "pilots": 1,
+        "kills": 3,
+        "losses": 8,
+        "battles": 4,
+        "sorties": 4,
+        "zones": {
+          "null": 9,
+          "pochven": 2
+        }
+      }
+    },
+    "98640194": {
+      "2026-10": {
+        "pilots": 79,
+        "kills": 505,
+        "losses": 201,
+        "battles": 297,
+        "sorties": 407,
+        "zones": {
+          "high": 75,
+          "low": 167,
+          "null": 229,
+          "wh": 219,
+          "pochven": 12
+        }
+      },
+      "2026-11": {
+        "pilots": 112,
+        "kills": 393,
+        "losses": 223,
+        "battles": 186,
+        "sorties": 311,
+        "zones": {
+          "high": 14,
+          "low": 55,
+          "null": 280,
+          "wh": 252,
+          "pochven": 9
+        }
+      }
+    },
+    "98640457": {
+      "2026-10": {
+        "pilots": 5,
+        "kills": 5,
+        "losses": 17,
+        "battles": 12,
+        "sorties": 12,
+        "zones": {
+          "high": 17,
+          "low": 5
+        }
+      },
+      "2026-11": {
+        "pilots": 7,
+        "kills": 3,
+        "losses": 12,
+        "battles": 10,
+        "sorties": 10,
+        "zones": {
+          "high": 7,
+          "low": 8
+        }
+      }
+    },
+    "98642382": {
+      "2026-10": {
+        "pilots": 215,
+        "kills": 2046,
+        "losses": 1682,
+        "battles": 868,
+        "sorties": 2969,
+        "zones": {
+          "high": 23,
+          "low": 26,
+          "null": 3634,
+          "wh": 45
+        }
+      },
+      "2026-11": {
+        "pilots": 220,
+        "kills": 2548,
+        "losses": 1836,
+        "battles": 990,
+        "sorties": 3541,
+        "zones": {
+          "high": 178,
+          "low": 888,
+          "null": 3295,
+          "wh": 15,
+          "pochven": 1
+        },
+        "isk": 1591922880380
+      }
+    },
+    "98643246": {
+      "2026-10": {
+        "pilots": 12,
+        "kills": 562,
+        "losses": 107,
+        "battles": 206,
+        "sorties": 241,
+        "zones": {
+          "high": 7,
+          "low": 189,
+          "null": 456,
+          "pochven": 17
+        }
+      },
+      "2026-11": {
+        "pilots": 42,
+        "kills": 318,
+        "losses": 90,
+        "battles": 128,
+        "sorties": 314,
+        "zones": {
+          "low": 25,
+          "null": 286,
+          "wh": 90,
+          "pochven": 7
+        }
+      }
+    },
+    "98645589": {
+      "2026-10": {
+        "pilots": 143,
+        "kills": 1091,
+        "losses": 686,
+        "battles": 487,
+        "sorties": 896,
+        "zones": {
+          "high": 15,
+          "low": 42,
+          "null": 1671,
+          "wh": 46,
+          "pochven": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 151,
+        "kills": 1253,
+        "losses": 646,
+        "battles": 560,
+        "sorties": 1070,
+        "zones": {
+          "high": 7,
+          "low": 112,
+          "null": 1740,
+          "wh": 22,
+          "pochven": 4
+        },
+        "isk": 456320290981
+      }
+    },
+    "98648061": {
+      "2026-10": {
+        "pilots": 165,
+        "kills": 1185,
+        "losses": 735,
+        "battles": 606,
+        "sorties": 1009,
+        "zones": {
+          "high": 48,
+          "low": 458,
+          "null": 1217,
+          "wh": 33,
+          "pochven": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 133,
+        "kills": 1163,
+        "losses": 560,
+        "battles": 468,
+        "sorties": 924,
+        "zones": {
+          "high": 15,
+          "low": 466,
+          "null": 1178,
+          "wh": 20
+        },
+        "isk": 410589946624
+      }
+    },
+    "98650314": {
+      "2026-10": {
+        "pilots": 14,
+        "kills": 6,
+        "losses": 32,
+        "battles": 23,
+        "sorties": 27,
+        "zones": {
+          "high": 6,
+          "low": 2,
+          "null": 30
+        }
+      },
+      "2026-11": {
+        "pilots": 16,
+        "kills": 21,
+        "losses": 29,
+        "battles": 25,
+        "sorties": 29,
+        "zones": {
+          "high": 18,
+          "low": 1,
+          "null": 28,
+          "wh": 2,
+          "pochven": 1
+        }
+      }
+    },
+    "98652614": {
+      "2026-10": {
+        "pilots": 172,
+        "kills": 2490,
+        "losses": 3454,
+        "battles": 648,
+        "sorties": 2856,
+        "zones": {
+          "high": 13,
+          "low": 674,
+          "null": 5235,
+          "wh": 21,
+          "pochven": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 202,
+        "kills": 4107,
+        "losses": 1280,
+        "battles": 805,
+        "sorties": 3971,
+        "zones": {
+          "high": 5,
+          "low": 195,
+          "null": 5129,
+          "wh": 55,
+          "pochven": 1
+        },
+        "isk": 708920528754
+      }
+    },
+    "98664770": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 83,
+        "losses": 0,
+        "battles": 4,
+        "sorties": 4,
+        "zones": {
+          "null": 83
+        }
+      }
+    },
+    "98669644": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 109,
+        "losses": 1,
+        "battles": 16,
+        "sorties": 16,
+        "zones": {
+          "low": 110
+        }
+      },
+      "2026-11": {
+        "pilots": 1,
+        "kills": 33,
+        "losses": 0,
+        "battles": 2,
+        "sorties": 2,
+        "zones": {
+          "low": 33
+        }
+      }
+    },
+    "98670400": {
+      "2026-10": {
+        "pilots": 21,
+        "kills": 846,
+        "losses": 199,
+        "battles": 316,
+        "sorties": 608,
+        "zones": {
+          "high": 2,
+          "low": 54,
+          "null": 984,
+          "wh": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 22,
+        "kills": 593,
+        "losses": 140,
+        "battles": 204,
+        "sorties": 414,
+        "zones": {
+          "low": 80,
+          "null": 651,
+          "wh": 2
+        }
+      }
+    },
+    "98688253": {
+      "2026-10": {
+        "pilots": 2,
+        "kills": 45,
+        "losses": 0,
+        "battles": 1,
+        "sorties": 2,
+        "zones": {
+          "low": 45
+        }
+      }
+    },
+    "98694557": {
+      "2026-10": {
+        "pilots": 100,
+        "kills": 955,
+        "losses": 370,
+        "battles": 361,
+        "sorties": 491,
+        "zones": {
+          "high": 9,
+          "low": 188,
+          "null": 1107,
+          "wh": 18,
+          "pochven": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 82,
+        "kills": 1517,
+        "losses": 500,
+        "battles": 424,
+        "sorties": 579,
+        "zones": {
+          "high": 4,
+          "low": 268,
+          "null": 1683,
+          "wh": 48,
+          "pochven": 9
+        },
+        "isk": 660566656970
+      }
+    },
+    "98696463": {
+      "2026-10": {
+        "pilots": 92,
+        "kills": 1459,
+        "losses": 695,
+        "battles": 516,
+        "sorties": 986,
+        "zones": {
+          "high": 22,
+          "low": 346,
+          "null": 1722,
+          "wh": 47,
+          "pochven": 15
+        }
+      },
+      "2026-11": {
+        "pilots": 80,
+        "kills": 1122,
+        "losses": 585,
+        "battles": 464,
+        "sorties": 783,
+        "zones": {
+          "high": 20,
+          "low": 114,
+          "null": 1494,
+          "wh": 40
+        },
+        "isk": 347174500601
+      }
+    },
+    "98701186": {
+      "2026-10": {
+        "pilots": 23,
+        "kills": 676,
+        "losses": 64,
+        "battles": 120,
+        "sorties": 184,
+        "zones": {
+          "low": 20,
+          "null": 709,
+          "wh": 11
+        }
+      },
+      "2026-11": {
+        "pilots": 20,
+        "kills": 631,
+        "losses": 58,
+        "battles": 116,
+        "sorties": 201,
+        "zones": {
+          "high": 17,
+          "low": 49,
+          "null": 607,
+          "wh": 16
+        }
+      }
+    },
+    "98702000": {
+      "2026-10": {
+        "pilots": 101,
+        "kills": 1517,
+        "losses": 508,
+        "battles": 573,
+        "sorties": 1151,
+        "zones": {
+          "high": 6,
+          "low": 89,
+          "null": 1909,
+          "wh": 10,
+          "pochven": 11
+        }
+      },
+      "2026-11": {
+        "pilots": 96,
+        "kills": 984,
+        "losses": 192,
+        "battles": 321,
+        "sorties": 526,
+        "zones": {
+          "high": 2,
+          "low": 54,
+          "null": 1109,
+          "wh": 5,
+          "pochven": 6
+        },
+        "isk": 309048909493
+      }
+    },
+    "98702890": {
+      "2026-10": {
+        "pilots": 159,
+        "kills": 2557,
+        "losses": 746,
+        "battles": 886,
+        "sorties": 1463,
+        "zones": {
+          "high": 12,
+          "low": 287,
+          "null": 2791,
+          "wh": 14,
+          "pochven": 154
+        }
+      },
+      "2026-11": {
+        "pilots": 130,
+        "kills": 1965,
+        "losses": 605,
+        "battles": 830,
+        "sorties": 1179,
+        "zones": {
+          "high": 28,
+          "low": 100,
+          "null": 2383,
+          "wh": 18,
+          "pochven": 11
+        },
+        "isk": 708853993518
+      }
+    },
+    "98703426": {
+      "2026-11": {
+        "pilots": 8,
+        "kills": 3,
+        "losses": 33,
+        "battles": 9,
+        "sorties": 13,
+        "zones": {
+          "low": 2,
+          "null": 33,
+          "pochven": 1
+        }
+      }
+    },
+    "98703703": {
+      "2026-11": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 5,
+        "battles": 5,
+        "sorties": 5,
+        "zones": {
+          "low": 5
+        }
+      }
+    },
+    "98704682": {
+      "2026-11": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 14,
+        "battles": 11,
+        "sorties": 11,
+        "zones": {
+          "low": 1,
+          "null": 10,
+          "wh": 3
+        }
+      }
+    },
+    "98705642": {
+      "2026-10": {
+        "pilots": 153,
+        "kills": 781,
+        "losses": 1062,
+        "battles": 662,
+        "sorties": 1077,
+        "zones": {
+          "high": 45,
+          "low": 88,
+          "null": 1667,
+          "wh": 1,
+          "pochven": 42
+        }
+      },
+      "2026-11": {
+        "pilots": 120,
+        "kills": 675,
+        "losses": 837,
+        "battles": 515,
+        "sorties": 804,
+        "zones": {
+          "high": 35,
+          "low": 87,
+          "null": 1353,
+          "wh": 6,
+          "pochven": 31
+        },
+        "isk": 327301585866
+      }
+    },
+    "98707431": {
+      "2026-10": {
+        "pilots": 231,
+        "kills": 990,
+        "losses": 1433,
+        "battles": 780,
+        "sorties": 1252,
+        "zones": {
+          "high": 152,
+          "low": 1618,
+          "null": 613,
+          "wh": 36
+        }
+      },
+      "2026-11": {
+        "pilots": 174,
+        "kills": 661,
+        "losses": 1332,
+        "battles": 570,
+        "sorties": 988,
+        "zones": {
+          "high": 77,
+          "low": 1486,
+          "null": 402,
+          "wh": 27,
+          "pochven": 1
+        },
+        "isk": 402994920776
+      }
+    },
+    "98709916": {
+      "2026-10": {
+        "pilots": 20,
+        "kills": 30,
+        "losses": 24,
+        "battles": 27,
+        "sorties": 38,
+        "zones": {
+          "null": 54
+        }
+      },
+      "2026-11": {
+        "pilots": 15,
+        "kills": 73,
+        "losses": 26,
+        "battles": 22,
+        "sorties": 31,
+        "zones": {
+          "low": 29,
+          "null": 68
+        }
+      }
+    },
+    "98710383": {
+      "2026-10": {
+        "pilots": 64,
+        "kills": 276,
+        "losses": 109,
+        "battles": 171,
+        "sorties": 306,
+        "zones": {
+          "high": 42,
+          "low": 187,
+          "null": 147,
+          "wh": 2,
+          "pochven": 7
+        }
+      },
+      "2026-11": {
+        "pilots": 60,
+        "kills": 313,
+        "losses": 171,
+        "battles": 172,
+        "sorties": 355,
+        "zones": {
+          "high": 10,
+          "low": 170,
+          "null": 208,
+          "wh": 18,
+          "pochven": 5
+        }
+      }
+    },
+    "98715582": {
+      "2026-10": {
+        "pilots": 260,
+        "kills": 1893,
+        "losses": 1508,
+        "battles": 974,
+        "sorties": 2020,
+        "zones": {
+          "high": 138,
+          "low": 87,
+          "null": 3077,
+          "wh": 39,
+          "pochven": 35
+        }
+      },
+      "2026-11": {
+        "pilots": 281,
+        "kills": 1641,
+        "losses": 2015,
+        "battles": 1186,
+        "sorties": 2775,
+        "zones": {
+          "high": 55,
+          "low": 17,
+          "null": 3386,
+          "wh": 41,
+          "pochven": 90
+        },
+        "isk": 563075789673
+      }
+    },
+    "98719670": {
+      "2026-10": {
+        "pilots": 12,
+        "kills": 58,
+        "losses": 467,
+        "battles": 174,
+        "sorties": 290,
+        "zones": {
+          "low": 16,
+          "null": 508,
+          "wh": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 11,
+        "kills": 40,
+        "losses": 303,
+        "battles": 117,
+        "sorties": 195,
+        "zones": {
+          "null": 343
+        }
+      }
+    },
+    "98723369": {
+      "2026-10": {
+        "pilots": 10,
+        "kills": 427,
+        "losses": 16,
+        "battles": 32,
+        "sorties": 45,
+        "zones": {
+          "low": 5,
+          "null": 437,
+          "pochven": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 9,
+        "kills": 593,
+        "losses": 13,
+        "battles": 36,
+        "sorties": 56,
+        "zones": {
+          "low": 163,
+          "null": 441,
+          "wh": 2
+        }
+      }
+    },
+    "98725089": {
+      "2026-10": {
+        "pilots": 185,
+        "kills": 2709,
+        "losses": 653,
+        "battles": 666,
+        "sorties": 1532,
+        "zones": {
+          "high": 5,
+          "low": 217,
+          "null": 3087,
+          "wh": 16,
+          "pochven": 37
+        }
+      },
+      "2026-11": {
+        "pilots": 148,
+        "kills": 3215,
+        "losses": 602,
+        "battles": 754,
+        "sorties": 1486,
+        "zones": {
+          "high": 5,
+          "low": 126,
+          "null": 3604,
+          "wh": 40,
+          "pochven": 24
+        },
+        "isk": 1427127523624
+      }
+    },
+    "98725234": {
+      "2026-10": {
+        "pilots": 227,
+        "kills": 1308,
+        "losses": 1981,
+        "battles": 981,
+        "sorties": 3112,
+        "zones": {
+          "high": 20,
+          "low": 53,
+          "null": 3140,
+          "wh": 15,
+          "pochven": 21
+        }
+      },
+      "2026-11": {
+        "pilots": 231,
+        "kills": 1649,
+        "losses": 2194,
+        "battles": 1024,
+        "sorties": 3006,
+        "zones": {
+          "high": 11,
+          "low": 70,
+          "null": 3718,
+          "wh": 36
+        },
+        "isk": 732011532034
+      }
+    },
+    "98731219": {
+      "2026-10": {
+        "pilots": 38,
+        "kills": 463,
+        "losses": 31,
+        "battles": 61,
+        "sorties": 147,
+        "zones": {
+          "low": 60,
+          "null": 426,
+          "wh": 3,
+          "pochven": 5
+        }
+      },
+      "2026-11": {
+        "pilots": 39,
+        "kills": 374,
+        "losses": 47,
+        "battles": 72,
+        "sorties": 172,
+        "zones": {
+          "high": 3,
+          "low": 4,
+          "null": 412
+        }
+      }
+    },
+    "98733239": {
+      "2026-10": {
+        "pilots": 2,
+        "kills": 14,
+        "losses": 3,
+        "battles": 7,
+        "sorties": 7,
+        "zones": {
+          "null": 16,
+          "wh": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 3,
+        "kills": 8,
+        "losses": 8,
+        "battles": 11,
+        "sorties": 11,
+        "zones": {
+          "null": 12,
+          "wh": 4
+        }
+      }
+    },
+    "98736699": {
+      "2026-10": {
+        "pilots": 9,
+        "kills": 313,
+        "losses": 22,
+        "battles": 131,
+        "sorties": 200,
+        "zones": {
+          "high": 4,
+          "low": 317,
+          "null": 12,
+          "wh": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 11,
+        "kills": 218,
+        "losses": 26,
+        "battles": 115,
+        "sorties": 167,
+        "zones": {
+          "high": 1,
+          "low": 103,
+          "null": 138,
+          "pochven": 2
+        }
+      }
+    },
+    "98738067": {
+      "2026-10": {
+        "pilots": 177,
+        "kills": 1105,
+        "losses": 1785,
+        "battles": 695,
+        "sorties": 1844,
+        "zones": {
+          "high": 33,
+          "low": 22,
+          "null": 2736,
+          "wh": 26,
+          "pochven": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 151,
+        "kills": 1183,
+        "losses": 1857,
+        "battles": 802,
+        "sorties": 2097,
+        "zones": {
+          "high": 75,
+          "low": 47,
+          "null": 2811,
+          "wh": 28,
+          "pochven": 1
+        },
+        "isk": 389835516608
+      }
+    },
+    "98740294": {
+      "2026-10": {
+        "pilots": 24,
+        "kills": 40,
+        "losses": 99,
+        "battles": 52,
+        "sorties": 98,
+        "zones": {
+          "high": 4,
+          "low": 15,
+          "null": 120
+        }
+      },
+      "2026-11": {
+        "pilots": 21,
+        "kills": 30,
+        "losses": 72,
+        "battles": 40,
+        "sorties": 58,
+        "zones": {
+          "high": 6,
+          "null": 95,
+          "wh": 1
+        }
+      }
+    },
+    "98742573": {
+      "2026-10": {
+        "pilots": 13,
+        "kills": 79,
+        "losses": 458,
+        "battles": 205,
+        "sorties": 292,
+        "zones": {
+          "high": 19,
+          "low": 436,
+          "null": 65
+        }
+      },
+      "2026-11": {
+        "pilots": 10,
+        "kills": 41,
+        "losses": 142,
+        "battles": 72,
+        "sorties": 103,
+        "zones": {
+          "high": 9,
+          "low": 172
+        }
+      }
+    },
+    "98742946": {
+      "2026-10": {
+        "pilots": 136,
+        "kills": 522,
+        "losses": 430,
+        "battles": 284,
+        "sorties": 785,
+        "zones": {
+          "high": 10,
+          "low": 45,
+          "null": 850,
+          "wh": 35
+        }
+      },
+      "2026-11": {
+        "pilots": 157,
+        "kills": 582,
+        "losses": 630,
+        "battles": 307,
+        "sorties": 1030,
+        "zones": {
+          "high": 5,
+          "low": 54,
+          "null": 1021,
+          "wh": 26,
+          "pochven": 1
+        },
+        "isk": 402448694263
+      }
+    },
+    "98746392": {
+      "2026-10": {
+        "pilots": 41,
+        "kills": 227,
+        "losses": 100,
+        "battles": 91,
+        "sorties": 126,
+        "zones": {
+          "low": 3,
+          "null": 301,
+          "pochven": 7
+        }
+      },
+      "2026-11": {
+        "pilots": 41,
+        "kills": 85,
+        "losses": 84,
+        "battles": 45,
+        "sorties": 85,
+        "zones": {
+          "low": 28,
+          "null": 137,
+          "pochven": 4
+        }
+      }
+    },
+    "98748177": {
+      "2026-10": {
+        "pilots": 5,
+        "kills": 11,
+        "losses": 5,
+        "battles": 6,
+        "sorties": 7,
+        "zones": {
+          "high": 12,
+          "low": 3,
+          "pochven": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 4,
+        "kills": 1,
+        "losses": 9,
+        "battles": 7,
+        "sorties": 7,
+        "zones": {
+          "high": 2,
+          "low": 3,
+          "null": 2,
+          "wh": 2,
+          "pochven": 1
+        }
+      }
+    },
+    "98749004": {
+      "2026-10": {
+        "pilots": 3,
+        "kills": 77,
+        "losses": 9,
+        "battles": 21,
+        "sorties": 22,
+        "zones": {
+          "null": 31,
+          "wh": 55
+        }
+      },
+      "2026-11": {
+        "pilots": 11,
+        "kills": 469,
+        "losses": 22,
+        "battles": 73,
+        "sorties": 114,
+        "zones": {
+          "null": 384,
+          "wh": 107
+        }
+      }
+    },
+    "98749162": {
+      "2026-10": {
+        "pilots": 24,
+        "kills": 271,
+        "losses": 140,
+        "battles": 96,
+        "sorties": 157,
+        "zones": {
+          "low": 3,
+          "null": 407,
+          "wh": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 35,
+        "kills": 511,
+        "losses": 222,
+        "battles": 166,
+        "sorties": 246,
+        "zones": {
+          "high": 37,
+          "low": 17,
+          "null": 666,
+          "wh": 7
+        }
+      }
+    },
+    "98750570": {
+      "2026-10": {
+        "pilots": 3,
+        "kills": 67,
+        "losses": 4,
+        "battles": 13,
+        "sorties": 13,
+        "zones": {
+          "low": 2,
+          "null": 69
+        }
+      },
+      "2026-11": {
+        "pilots": 63,
+        "kills": 306,
+        "losses": 64,
+        "battles": 42,
+        "sorties": 323,
+        "zones": {
+          "null": 354,
+          "pochven": 16
+        }
+      }
+    },
+    "98755298": {
+      "2026-10": {
+        "pilots": 230,
+        "kills": 2002,
+        "losses": 1098,
+        "battles": 785,
+        "sorties": 2144,
+        "zones": {
+          "high": 16,
+          "low": 179,
+          "null": 2875,
+          "wh": 9,
+          "pochven": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 219,
+        "kills": 1876,
+        "losses": 1030,
+        "battles": 580,
+        "sorties": 1683,
+        "zones": {
+          "high": 37,
+          "low": 97,
+          "null": 2697,
+          "wh": 40,
+          "pochven": 1
+        },
+        "isk": 621615811515
+      }
+    },
+    "98761581": {
+      "2026-10": {
+        "pilots": 130,
+        "kills": 586,
+        "losses": 827,
+        "battles": 387,
+        "sorties": 984,
+        "zones": {
+          "high": 7,
+          "low": 43,
+          "null": 1311,
+          "wh": 10,
+          "pochven": 42
+        }
+      },
+      "2026-11": {
+        "pilots": 134,
+        "kills": 561,
+        "losses": 575,
+        "battles": 325,
+        "sorties": 683,
+        "zones": {
+          "high": 4,
+          "low": 35,
+          "null": 1003,
+          "wh": 78,
+          "pochven": 7
+        }
+      }
+    },
+    "98761593": {
+      "2026-10": {
+        "pilots": 17,
+        "kills": 11,
+        "losses": 25,
+        "battles": 6,
+        "sorties": 25,
+        "zones": {
+          "low": 36
+        }
+      },
+      "2026-11": {
+        "pilots": 7,
+        "kills": 3,
+        "losses": 4,
+        "battles": 3,
+        "sorties": 7,
+        "zones": {
+          "low": 7
+        }
+      }
+    },
+    "98764551": {
+      "2026-10": {
+        "pilots": 224,
+        "kills": 1259,
+        "losses": 1665,
+        "battles": 616,
+        "sorties": 3038,
+        "zones": {
+          "high": 67,
+          "low": 2623,
+          "null": 177,
+          "wh": 17,
+          "pochven": 40
+        }
+      },
+      "2026-11": {
+        "pilots": 162,
+        "kills": 2283,
+        "losses": 1975,
+        "battles": 400,
+        "sorties": 2091,
+        "zones": {
+          "high": 65,
+          "low": 3807,
+          "null": 384
+        },
+        "isk": 450766241089
+      }
+    },
+    "98765090": {
+      "2026-10": {
+        "pilots": 70,
+        "kills": 588,
+        "losses": 92,
+        "battles": 102,
+        "sorties": 234,
+        "zones": {
+          "low": 86,
+          "null": 594
+        }
+      },
+      "2026-11": {
+        "pilots": 44,
+        "kills": 724,
+        "losses": 212,
+        "battles": 156,
+        "sorties": 335,
+        "zones": {
+          "low": 126,
+          "null": 753,
+          "pochven": 57
+        }
+      }
+    },
+    "98768255": {
+      "2026-10": {
+        "pilots": 3,
+        "kills": 2,
+        "losses": 11,
+        "battles": 8,
+        "sorties": 8,
+        "zones": {
+          "high": 1,
+          "low": 12
+        }
+      },
+      "2026-11": {
+        "pilots": 3,
+        "kills": 3,
+        "losses": 2,
+        "battles": 4,
+        "sorties": 4,
+        "zones": {
+          "high": 5
+        }
+      }
+    },
+    "98768364": {
+      "2026-10": {
+        "pilots": 3,
+        "kills": 104,
+        "losses": 11,
+        "battles": 33,
+        "sorties": 33,
+        "zones": {
+          "high": 21,
+          "low": 79,
+          "null": 15
+        }
+      },
+      "2026-11": {
+        "pilots": 2,
+        "kills": 55,
+        "losses": 2,
+        "battles": 29,
+        "sorties": 29,
+        "zones": {
+          "high": 47,
+          "low": 10
+        }
+      }
+    },
+    "98769610": {
+      "2026-10": {
+        "pilots": 197,
+        "kills": 1502,
+        "losses": 1667,
+        "battles": 889,
+        "sorties": 2779,
+        "zones": {
+          "high": 28,
+          "low": 59,
+          "null": 3003,
+          "wh": 26,
+          "pochven": 53
+        }
+      },
+      "2026-11": {
+        "pilots": 169,
+        "kills": 1159,
+        "losses": 1025,
+        "battles": 543,
+        "sorties": 1630,
+        "zones": {
+          "low": 23,
+          "null": 2136,
+          "wh": 25
+        },
+        "isk": 342500706313
+      }
+    },
+    "98770326": {
+      "2026-10": {
+        "pilots": 14,
+        "kills": 216,
+        "losses": 26,
+        "battles": 36,
+        "sorties": 41,
+        "zones": {
+          "high": 2,
+          "null": 240
+        }
+      },
+      "2026-11": {
+        "pilots": 19,
+        "kills": 193,
+        "losses": 57,
+        "battles": 53,
+        "sorties": 68,
+        "zones": {
+          "low": 2,
+          "null": 219,
+          "wh": 17
+        }
+      }
+    },
+    "98772842": {
+      "2026-10": {
+        "pilots": 137,
+        "kills": 1696,
+        "losses": 777,
+        "battles": 576,
+        "sorties": 1889,
+        "zones": {
+          "high": 5,
+          "low": 115,
+          "null": 2249,
+          "wh": 2,
+          "pochven": 10
+        }
+      },
+      "2026-11": {
+        "pilots": 124,
+        "kills": 1585,
+        "losses": 855,
+        "battles": 612,
+        "sorties": 1737,
+        "zones": {
+          "high": 19,
+          "low": 41,
+          "null": 2317,
+          "wh": 31
+        },
+        "isk": 343945870646
+      }
+    },
+    "98775430": {
+      "2026-10": {
+        "pilots": 78,
+        "kills": 418,
+        "losses": 345,
+        "battles": 229,
+        "sorties": 409,
+        "zones": {
+          "high": 2,
+          "low": 27,
+          "null": 720,
+          "wh": 4,
+          "pochven": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 78,
+        "kills": 621,
+        "losses": 391,
+        "battles": 291,
+        "sorties": 614,
+        "zones": {
+          "low": 21,
+          "null": 973,
+          "wh": 10,
+          "pochven": 2
+        }
+      }
+    },
+    "98776981": {
+      "2026-10": {
+        "pilots": 28,
+        "kills": 251,
+        "losses": 198,
+        "battles": 151,
+        "sorties": 201,
+        "zones": {
+          "high": 3,
+          "low": 5,
+          "null": 438,
+          "pochven": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 18,
+        "kills": 288,
+        "losses": 128,
+        "battles": 108,
+        "sorties": 134,
+        "zones": {
+          "low": 1,
+          "null": 405,
+          "wh": 2
+        }
+      }
+    },
+    "98777152": {
+      "2026-10": {
+        "pilots": 4,
+        "kills": 21,
+        "losses": 3,
+        "battles": 10,
+        "sorties": 11,
+        "zones": {
+          "low": 14,
+          "null": 7,
+          "wh": 3
+        }
+      }
+    },
+    "98777401": {
+      "2026-10": {
+        "pilots": 213,
+        "kills": 803,
+        "losses": 1019,
+        "battles": 499,
+        "sorties": 1371,
+        "zones": {
+          "high": 8,
+          "low": 13,
+          "null": 1745,
+          "wh": 25,
+          "pochven": 5
+        }
+      },
+      "2026-11": {
+        "pilots": 172,
+        "kills": 613,
+        "losses": 759,
+        "battles": 364,
+        "sorties": 1013,
+        "zones": {
+          "high": 3,
+          "low": 22,
+          "null": 1329,
+          "wh": 10
+        },
+        "isk": 203325812267
+      }
+    },
+    "98779710": {
+      "2026-10": {
+        "pilots": 92,
+        "kills": 453,
+        "losses": 446,
+        "battles": 214,
+        "sorties": 526,
+        "zones": {
+          "low": 11,
+          "null": 839,
+          "wh": 7,
+          "pochven": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 129,
+        "kills": 750,
+        "losses": 505,
+        "battles": 275,
+        "sorties": 732,
+        "zones": {
+          "high": 4,
+          "low": 23,
+          "null": 1219,
+          "wh": 4
+        },
+        "isk": 263554645093
+      }
+    },
+    "98780269": {
+      "2026-10": {
+        "pilots": 14,
+        "kills": 267,
+        "losses": 26,
+        "battles": 129,
+        "sorties": 203,
+        "zones": {
+          "high": 2,
+          "low": 64,
+          "null": 220,
+          "wh": 3,
+          "pochven": 4
+        }
+      },
+      "2026-11": {
+        "pilots": 18,
+        "kills": 174,
+        "losses": 19,
+        "battles": 88,
+        "sorties": 160,
+        "zones": {
+          "high": 2,
+          "low": 60,
+          "null": 129,
+          "wh": 1,
+          "pochven": 1
+        }
+      }
+    },
+    "98781311": {
+      "2026-10": {
+        "pilots": 266,
+        "kills": 979,
+        "losses": 1564,
+        "battles": 792,
+        "sorties": 1854,
+        "zones": {
+          "high": 96,
+          "low": 221,
+          "null": 2210,
+          "wh": 10,
+          "pochven": 6
+        }
+      },
+      "2026-11": {
+        "pilots": 218,
+        "kills": 484,
+        "losses": 1678,
+        "battles": 807,
+        "sorties": 1588,
+        "zones": {
+          "high": 425,
+          "low": 345,
+          "null": 1314,
+          "wh": 19,
+          "pochven": 6
+        },
+        "isk": 89143142459
+      }
+    },
+    "98782638": {
+      "2026-10": {
+        "pilots": 17,
+        "kills": 166,
+        "losses": 63,
+        "battles": 62,
+        "sorties": 72,
+        "zones": {
+          "high": 6,
+          "low": 5,
+          "null": 218
+        }
+      },
+      "2026-11": {
+        "pilots": 12,
+        "kills": 214,
+        "losses": 43,
+        "battles": 63,
+        "sorties": 78,
+        "zones": {
+          "low": 11,
+          "null": 244,
+          "wh": 2
+        }
+      }
+    },
+    "98783021": {
+      "2026-10": {
+        "pilots": 56,
+        "kills": 83,
+        "losses": 262,
+        "battles": 144,
+        "sorties": 375,
+        "zones": {
+          "high": 41,
+          "low": 177,
+          "null": 122,
+          "wh": 2,
+          "pochven": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 38,
+        "kills": 91,
+        "losses": 195,
+        "battles": 118,
+        "sorties": 235,
+        "zones": {
+          "high": 45,
+          "low": 211,
+          "null": 30
+        }
+      }
+    },
+    "98783407": {
+      "2026-10": {
+        "pilots": 155,
+        "kills": 371,
+        "losses": 698,
+        "battles": 285,
+        "sorties": 1003,
+        "zones": {
+          "high": 8,
+          "low": 28,
+          "null": 1006,
+          "wh": 25,
+          "pochven": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 121,
+        "kills": 293,
+        "losses": 306,
+        "battles": 196,
+        "sorties": 610,
+        "zones": {
+          "high": 2,
+          "low": 38,
+          "null": 528,
+          "wh": 29,
+          "pochven": 2
+        }
+      }
+    },
+    "98784786": {
+      "2026-10": {
+        "pilots": 12,
+        "kills": 28,
+        "losses": 36,
+        "battles": 25,
+        "sorties": 57,
+        "zones": {
+          "high": 7,
+          "low": 3,
+          "null": 46,
+          "wh": 3,
+          "pochven": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 9,
+        "kills": 32,
+        "losses": 44,
+        "battles": 30,
+        "sorties": 80,
+        "zones": {
+          "high": 14,
+          "null": 51,
+          "wh": 7
+        }
+      }
+    },
+    "98786009": {
+      "2026-11": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 1,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "null": 1
+        }
+      }
+    },
+    "98787453": {
+      "2026-10": {
+        "pilots": 7,
+        "kills": 5,
+        "losses": 24,
+        "battles": 16,
+        "sorties": 16,
+        "zones": {
+          "high": 7,
+          "low": 22
+        }
+      }
+    },
+    "98789101": {
+      "2026-10": {
+        "pilots": 15,
+        "kills": 160,
+        "losses": 22,
+        "battles": 25,
+        "sorties": 40,
+        "zones": {
+          "null": 182
+        }
+      },
+      "2026-11": {
+        "pilots": 13,
+        "kills": 317,
+        "losses": 53,
+        "battles": 55,
+        "sorties": 105,
+        "zones": {
+          "high": 1,
+          "low": 13,
+          "null": 354
+        }
+      }
+    },
+    "98791636": {
+      "2026-10": {
+        "pilots": 44,
+        "kills": 88,
+        "losses": 119,
+        "battles": 75,
+        "sorties": 143,
+        "zones": {
+          "high": 1,
+          "low": 12,
+          "null": 193,
+          "wh": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 28,
+        "kills": 117,
+        "losses": 157,
+        "battles": 73,
+        "sorties": 164,
+        "zones": {
+          "low": 38,
+          "null": 231,
+          "wh": 1
+        }
+      }
+    },
+    "98791741": {
+      "2026-10": {
+        "pilots": 63,
+        "kills": 483,
+        "losses": 349,
+        "battles": 270,
+        "sorties": 596,
+        "zones": {
+          "high": 6,
+          "low": 31,
+          "null": 789,
+          "wh": 6
+        }
+      },
+      "2026-11": {
+        "pilots": 84,
+        "kills": 512,
+        "losses": 392,
+        "battles": 280,
+        "sorties": 750,
+        "zones": {
+          "high": 15,
+          "low": 3,
+          "null": 853,
+          "wh": 33
+        }
+      }
+    },
+    "98794444": {
+      "2026-10": {
+        "pilots": 9,
+        "kills": 179,
+        "losses": 23,
+        "battles": 24,
+        "sorties": 32,
+        "zones": {
+          "low": 29,
+          "null": 147,
+          "wh": 26
+        }
+      },
+      "2026-11": {
+        "pilots": 9,
+        "kills": 86,
+        "losses": 28,
+        "battles": 12,
+        "sorties": 19,
+        "zones": {
+          "null": 114
+        }
+      }
+    },
+    "98795533": {
+      "2026-10": {
+        "pilots": 3,
+        "kills": 5,
+        "losses": 25,
+        "battles": 17,
+        "sorties": 17,
+        "zones": {
+          "high": 2,
+          "null": 5,
+          "wh": 7
+        }
+      },
+      "2026-11": {
+        "pilots": 6,
+        "kills": 159,
+        "losses": 60,
+        "battles": 105,
+        "sorties": 105,
+        "zones": {
+          "high": 2,
+          "low": 17,
+          "null": 153,
+          "wh": 10,
+          "pochven": 3
+        }
+      }
+    },
+    "98798876": {
+      "2026-10": {
+        "pilots": 101,
+        "kills": 2462,
+        "losses": 472,
+        "battles": 418,
+        "sorties": 1556,
+        "zones": {
+          "high": 9,
+          "low": 1324,
+          "null": 1601
+        }
+      },
+      "2026-11": {
+        "pilots": 111,
+        "kills": 1824,
+        "losses": 472,
+        "battles": 390,
+        "sorties": 1600,
+        "zones": {
+          "high": 2,
+          "low": 797,
+          "null": 1490,
+          "wh": 5,
+          "pochven": 2
+        },
+        "isk": 1427145185160
+      }
+    },
+    "98799349": {
+      "2026-10": {
+        "pilots": 67,
+        "kills": 294,
+        "losses": 22,
+        "battles": 20,
+        "sorties": 114,
+        "zones": {
+          "low": 244,
+          "null": 66,
+          "wh": 6
+        }
+      },
+      "2026-11": {
+        "pilots": 31,
+        "kills": 59,
+        "losses": 20,
+        "battles": 19,
+        "sorties": 64,
+        "zones": {
+          "high": 1,
+          "low": 70,
+          "null": 6,
+          "wh": 2
+        }
+      }
+    },
+    "98800613": {
+      "2026-10": {
+        "pilots": 96,
+        "kills": 187,
+        "losses": 609,
+        "battles": 365,
+        "sorties": 563,
+        "zones": {
+          "high": 347,
+          "low": 148,
+          "null": 245,
+          "wh": 9,
+          "pochven": 21
+        }
+      },
+      "2026-11": {
+        "pilots": 82,
+        "kills": 160,
+        "losses": 419,
+        "battles": 269,
+        "sorties": 373,
+        "zones": {
+          "high": 274,
+          "low": 119,
+          "null": 154,
+          "wh": 15,
+          "pochven": 7
+        }
+      }
+    },
+    "98802264": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 102,
+        "losses": 2,
+        "battles": 16,
+        "sorties": 16,
+        "zones": {
+          "low": 44,
+          "null": 54,
+          "pochven": 6
+        }
+      },
+      "2026-11": {
+        "pilots": 4,
+        "kills": 69,
+        "losses": 7,
+        "battles": 16,
+        "sorties": 18,
+        "zones": {
+          "high": 7,
+          "low": 4,
+          "null": 65
+        }
+      }
+    },
+    "98802914": {
+      "2026-10": {
+        "pilots": 54,
+        "kills": 619,
+        "losses": 326,
+        "battles": 325,
+        "sorties": 565,
+        "zones": {
+          "high": 7,
+          "low": 152,
+          "null": 770,
+          "wh": 16
+        }
+      },
+      "2026-11": {
+        "pilots": 58,
+        "kills": 905,
+        "losses": 389,
+        "battles": 391,
+        "sorties": 651,
+        "zones": {
+          "high": 21,
+          "low": 197,
+          "null": 1023,
+          "wh": 53
+        },
+        "isk": 313537720561
+      }
+    },
+    "98803292": {
+      "2026-10": {
+        "pilots": 71,
+        "kills": 269,
+        "losses": 296,
+        "battles": 213,
+        "sorties": 365,
+        "zones": {
+          "high": 1,
+          "low": 12,
+          "null": 530,
+          "wh": 21,
+          "pochven": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 99,
+        "kills": 406,
+        "losses": 370,
+        "battles": 321,
+        "sorties": 554,
+        "zones": {
+          "high": 1,
+          "low": 40,
+          "null": 712,
+          "wh": 23
+        }
+      }
+    },
+    "98803702": {
+      "2026-10": {
+        "pilots": 101,
+        "kills": 115,
+        "losses": 333,
+        "battles": 247,
+        "sorties": 379,
+        "zones": {
+          "high": 9,
+          "low": 4,
+          "null": 433,
+          "wh": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 84,
+        "kills": 108,
+        "losses": 367,
+        "battles": 263,
+        "sorties": 407,
+        "zones": {
+          "high": 34,
+          "low": 21,
+          "null": 416,
+          "wh": 4
+        }
+      }
+    },
+    "98804833": {
+      "2026-10": {
+        "pilots": 85,
+        "kills": 1091,
+        "losses": 428,
+        "battles": 311,
+        "sorties": 1057,
+        "zones": {
+          "low": 6,
+          "null": 1473,
+          "wh": 40
+        }
+      },
+      "2026-11": {
+        "pilots": 98,
+        "kills": 948,
+        "losses": 310,
+        "battles": 292,
+        "sorties": 935,
+        "zones": {
+          "high": 7,
+          "low": 174,
+          "null": 1066,
+          "wh": 11
+        },
+        "isk": 626953381415
+      }
+    },
+    "98806126": {
+      "2026-10": {
+        "pilots": 221,
+        "kills": 453,
+        "losses": 1641,
+        "battles": 367,
+        "sorties": 2127,
+        "zones": {
+          "high": 1,
+          "low": 9,
+          "null": 403,
+          "pochven": 1679
+        }
+      },
+      "2026-11": {
+        "pilots": 145,
+        "kills": 253,
+        "losses": 922,
+        "battles": 172,
+        "sorties": 1236,
+        "zones": {
+          "high": 3,
+          "low": 92,
+          "null": 263,
+          "wh": 1,
+          "pochven": 798
+        }
+      }
+    },
+    "98806237": {
+      "2026-10": {
+        "pilots": 8,
+        "kills": 21,
+        "losses": 53,
+        "battles": 40,
+        "sorties": 47,
+        "zones": {
+          "high": 33,
+          "low": 33,
+          "null": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 3,
+        "kills": 18,
+        "losses": 13,
+        "battles": 17,
+        "sorties": 19,
+        "zones": {
+          "low": 10,
+          "null": 21
+        }
+      }
+    },
+    "98806948": {
+      "2026-10": {
+        "pilots": 73,
+        "kills": 163,
+        "losses": 188,
+        "battles": 136,
+        "sorties": 248,
+        "zones": {
+          "low": 6,
+          "null": 316,
+          "wh": 12,
+          "pochven": 5
+        }
+      },
+      "2026-11": {
+        "pilots": 71,
+        "kills": 232,
+        "losses": 163,
+        "battles": 113,
+        "sorties": 197,
+        "zones": {
+          "high": 7,
+          "low": 34,
+          "null": 322,
+          "wh": 14
+        }
+      }
+    },
+    "98807018": {
+      "2026-10": {
+        "pilots": 11,
+        "kills": 72,
+        "losses": 55,
+        "battles": 48,
+        "sorties": 55,
+        "zones": {
+          "high": 15,
+          "low": 20,
+          "null": 87,
+          "wh": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 4,
+        "kills": 75,
+        "losses": 17,
+        "battles": 25,
+        "sorties": 25,
+        "zones": {
+          "high": 2,
+          "low": 2,
+          "null": 85,
+          "wh": 3
+        }
+      }
+    },
+    "98807136": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 1,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "high": 1
+        }
+      }
+    },
+    "98807451": {
+      "2026-10": {
+        "pilots": 75,
+        "kills": 645,
+        "losses": 464,
+        "battles": 248,
+        "sorties": 557,
+        "zones": {
+          "high": 7,
+          "low": 15,
+          "null": 1065,
+          "wh": 22
+        }
+      },
+      "2026-11": {
+        "pilots": 83,
+        "kills": 701,
+        "losses": 624,
+        "battles": 272,
+        "sorties": 713,
+        "zones": {
+          "low": 30,
+          "null": 1258,
+          "wh": 9,
+          "pochven": 22
+        }
+      }
+    },
+    "98808817": {
+      "2026-10": {
+        "pilots": 160,
+        "kills": 813,
+        "losses": 556,
+        "battles": 408,
+        "sorties": 701,
+        "zones": {
+          "high": 34,
+          "low": 222,
+          "null": 1077,
+          "wh": 26,
+          "pochven": 10
+        }
+      },
+      "2026-11": {
+        "pilots": 130,
+        "kills": 246,
+        "losses": 352,
+        "battles": 224,
+        "sorties": 390,
+        "zones": {
+          "high": 10,
+          "low": 69,
+          "null": 440,
+          "wh": 6,
+          "pochven": 12
+        }
+      }
+    },
+    "98809395": {
+      "2026-10": {
+        "pilots": 13,
+        "kills": 174,
+        "losses": 67,
+        "battles": 68,
+        "sorties": 87,
+        "zones": {
+          "high": 2,
+          "low": 10,
+          "null": 222,
+          "wh": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 6,
+        "kills": 24,
+        "losses": 14,
+        "battles": 14,
+        "sorties": 14,
+        "zones": {
+          "low": 2,
+          "null": 36
+        }
+      }
+    },
+    "98811002": {
+      "2026-10": {
+        "pilots": 7,
+        "kills": 2,
+        "losses": 81,
+        "battles": 48,
+        "sorties": 48,
+        "zones": {
+          "high": 8,
+          "low": 73,
+          "null": 1,
+          "wh": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 14,
+        "kills": 53,
+        "losses": 82,
+        "battles": 59,
+        "sorties": 63,
+        "zones": {
+          "high": 41,
+          "low": 35,
+          "null": 57,
+          "wh": 2
+        }
+      }
+    },
+    "98813744": {
+      "2026-10": {
+        "pilots": 18,
+        "kills": 24,
+        "losses": 30,
+        "battles": 23,
+        "sorties": 64,
+        "zones": {
+          "high": 20,
+          "low": 6,
+          "null": 25,
+          "wh": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 5,
+        "kills": 5,
+        "losses": 6,
+        "battles": 6,
+        "sorties": 10,
+        "zones": {
+          "high": 1,
+          "null": 10
+        }
+      }
+    },
+    "98813843": {
+      "2026-10": {
+        "pilots": 21,
+        "kills": 0,
+        "losses": 102,
+        "battles": 14,
+        "sorties": 32,
+        "zones": {
+          "high": 10,
+          "low": 2,
+          "null": 3,
+          "wh": 87
+        }
+      },
+      "2026-11": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 16,
+        "battles": 2,
+        "sorties": 1,
+        "zones": {
+          "high": 2,
+          "wh": 14
+        }
+      }
+    },
+    "98817310": {
+      "2026-10": {
+        "pilots": 329,
+        "kills": 1582,
+        "losses": 1240,
+        "battles": 798,
+        "sorties": 1818,
+        "zones": {
+          "high": 24,
+          "low": 178,
+          "null": 2579,
+          "wh": 32,
+          "pochven": 7
+        }
+      },
+      "2026-11": {
+        "pilots": 296,
+        "kills": 1913,
+        "losses": 1441,
+        "battles": 827,
+        "sorties": 1909,
+        "zones": {
+          "high": 59,
+          "low": 507,
+          "null": 2604,
+          "wh": 38,
+          "pochven": 69
+        },
+        "isk": 1153015045293
+      }
+    },
+    "98817783": {
+      "2026-10": {
+        "pilots": 64,
+        "kills": 815,
+        "losses": 216,
+        "battles": 402,
+        "sorties": 1681,
+        "zones": {
+          "high": 27,
+          "low": 680,
+          "null": 269,
+          "pochven": 11
+        }
+      },
+      "2026-11": {
+        "pilots": 71,
+        "kills": 892,
+        "losses": 275,
+        "battles": 507,
+        "sorties": 2279,
+        "zones": {
+          "high": 25,
+          "low": 679,
+          "null": 406,
+          "wh": 10,
+          "pochven": 20
+        },
+        "isk": 379554933156
+      }
+    },
+    "98821601": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 1,
+        "losses": 0,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "wh": 1
+        }
+      }
+    },
+    "98825044": {
+      "2026-10": {
+        "pilots": 206,
+        "kills": 3151,
+        "losses": 943,
+        "battles": 1104,
+        "sorties": 1780,
+        "zones": {
+          "high": 42,
+          "low": 529,
+          "null": 3425,
+          "wh": 66,
+          "pochven": 32
+        }
+      },
+      "2026-11": {
+        "pilots": 219,
+        "kills": 1742,
+        "losses": 799,
+        "battles": 823,
+        "sorties": 1190,
+        "zones": {
+          "high": 48,
+          "low": 149,
+          "null": 2229,
+          "wh": 46,
+          "pochven": 19
+        },
+        "isk": 696806506267
+      }
+    },
+    "98825114": {
+      "2026-10": {
+        "pilots": 147,
+        "kills": 1624,
+        "losses": 1083,
+        "battles": 576,
+        "sorties": 1810,
+        "zones": {
+          "high": 37,
+          "low": 114,
+          "null": 2511,
+          "wh": 12,
+          "pochven": 31
+        }
+      },
+      "2026-11": {
+        "pilots": 139,
+        "kills": 1161,
+        "losses": 948,
+        "battles": 607,
+        "sorties": 1395,
+        "zones": {
+          "high": 78,
+          "low": 64,
+          "null": 1870,
+          "wh": 3,
+          "pochven": 64
+        },
+        "isk": 527541651439
+      }
+    },
+    "98825299": {
+      "2026-10": {
+        "pilots": 65,
+        "kills": 454,
+        "losses": 358,
+        "battles": 266,
+        "sorties": 546,
+        "zones": {
+          "high": 65,
+          "low": 124,
+          "null": 568,
+          "wh": 9,
+          "pochven": 37
+        }
+      },
+      "2026-11": {
+        "pilots": 48,
+        "kills": 707,
+        "losses": 167,
+        "battles": 157,
+        "sorties": 228,
+        "zones": {
+          "high": 547,
+          "low": 24,
+          "null": 293,
+          "wh": 4,
+          "pochven": 6
+        }
+      }
+    },
+    "98825941": {
+      "2026-10": {
+        "pilots": 383,
+        "kills": 4114,
+        "losses": 2091,
+        "battles": 1243,
+        "sorties": 3033,
+        "zones": {
+          "high": 13,
+          "low": 165,
+          "null": 5959,
+          "wh": 20
+        }
+      },
+      "2026-11": {
+        "pilots": 390,
+        "kills": 2086,
+        "losses": 1968,
+        "battles": 1141,
+        "sorties": 2933,
+        "zones": {
+          "high": 16,
+          "low": 534,
+          "null": 3400,
+          "wh": 47
+        },
+        "isk": 1484774680629
+      }
+    },
+    "98827799": {
+      "2026-10": {
+        "pilots": 29,
+        "kills": 29,
+        "losses": 356,
+        "battles": 204,
+        "sorties": 238,
+        "zones": {
+          "high": 52,
+          "low": 293,
+          "null": 35,
+          "wh": 2,
+          "pochven": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 19,
+        "kills": 21,
+        "losses": 107,
+        "battles": 77,
+        "sorties": 92,
+        "zones": {
+          "high": 4,
+          "low": 114,
+          "null": 10
+        }
+      }
+    },
+    "98831386": {
+      "2026-10": {
+        "pilots": 57,
+        "kills": 175,
+        "losses": 349,
+        "battles": 215,
+        "sorties": 493,
+        "zones": {
+          "low": 4,
+          "null": 503,
+          "wh": 7,
+          "pochven": 2
+        }
+      },
+      "2026-11": {
+        "pilots": 60,
+        "kills": 144,
+        "losses": 403,
+        "battles": 254,
+        "sorties": 488,
+        "zones": {
+          "low": 4,
+          "null": 529,
+          "wh": 3,
+          "pochven": 9
+        }
+      }
+    },
+    "98833187": {
+      "2026-10": {
+        "pilots": 4,
+        "kills": 1,
+        "losses": 10,
+        "battles": 7,
+        "sorties": 8,
+        "zones": {
+          "null": 10,
+          "wh": 1
+        }
+      },
+      "2026-11": {
+        "pilots": 20,
+        "kills": 137,
+        "losses": 66,
+        "battles": 45,
+        "sorties": 69,
+        "zones": {
+          "high": 3,
+          "low": 2,
+          "null": 182,
+          "wh": 16
+        }
+      }
+    },
+    "98833956": {
+      "2026-10": {
+        "pilots": 69,
+        "kills": 169,
+        "losses": 305,
+        "battles": 257,
+        "sorties": 454,
+        "zones": {
+          "high": 5,
+          "low": 81,
+          "null": 382
+        }
+      },
+      "2026-11": {
+        "pilots": 55,
+        "kills": 168,
+        "losses": 269,
+        "battles": 189,
+        "sorties": 348,
+        "zones": {
+          "high": 1,
+          "low": 115,
+          "null": 319,
+          "wh": 2
+        }
+      }
+    },
+    "98839215": {
+      "2026-10": {
+        "pilots": 19,
+        "kills": 10,
+        "losses": 46,
+        "battles": 34,
+        "sorties": 52,
+        "zones": {
+          "low": 4,
+          "null": 47,
+          "wh": 2,
+          "pochven": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 26,
+        "kills": 19,
+        "losses": 59,
+        "battles": 46,
+        "sorties": 72,
+        "zones": {
+          "low": 1,
+          "null": 77
+        }
+      }
+    },
+    "98840736": {
+      "2026-10": {
+        "pilots": 2,
+        "kills": 0,
+        "losses": 3,
+        "battles": 1,
+        "sorties": 2,
+        "zones": {
+          "high": 3
+        }
+      },
+      "2026-11": {
+        "pilots": 1,
+        "kills": 0,
+        "losses": 1,
+        "battles": 1,
+        "sorties": 1,
+        "zones": {
+          "low": 1
+        }
+      }
+    },
+    "98841123": {
+      "2026-10": {
+        "pilots": 152,
+        "kills": 1081,
+        "losses": 1178,
+        "battles": 583,
+        "sorties": 1665,
+        "zones": {
+          "high": 62,
+          "low": 80,
+          "null": 2063,
+          "wh": 5,
+          "pochven": 13
+        }
+      },
+      "2026-11": {
+        "pilots": 190,
+        "kills": 651,
+        "losses": 1033,
+        "battles": 538,
+        "sorties": 1431,
+        "zones": {
+          "high": 88,
+          "low": 18,
+          "null": 1453,
+          "wh": 10,
+          "pochven": 93
+        },
+        "isk": 242345348364
+      }
+    },
+    "98841341": {
+      "2026-10": {
+        "pilots": 9,
+        "kills": 0,
+        "losses": 17,
+        "battles": 11,
+        "sorties": 14,
+        "zones": {
+          "high": 2,
+          "low": 5,
+          "null": 4,
+          "wh": 6
+        }
+      },
+      "2026-11": {
+        "pilots": 7,
+        "kills": 0,
+        "losses": 43,
+        "battles": 11,
+        "sorties": 11,
+        "zones": {
+          "high": 31,
+          "low": 10,
+          "null": 2
+        }
+      }
+    },
+    "98842146": {
+      "2026-10": {
+        "pilots": 18,
+        "kills": 91,
+        "losses": 99,
+        "battles": 68,
+        "sorties": 160,
+        "zones": {
+          "high": 6,
+          "low": 166,
+          "null": 18
+        }
+      },
+      "2026-11": {
+        "pilots": 20,
+        "kills": 112,
+        "losses": 109,
+        "battles": 87,
+        "sorties": 226,
+        "zones": {
+          "high": 11,
+          "low": 134,
+          "null": 76
+        }
+      }
+    },
+    "98843425": {
+      "2026-10": {
+        "pilots": 1,
+        "kills": 2,
+        "losses": 2,
+        "battles": 2,
+        "sorties": 2,
+        "zones": {
+          "low": 4
+        }
+      }
+    },
+    "98847489": {
+      "2026-10": {
+        "pilots": 7,
+        "kills": 1,
+        "losses": 10,
+        "battles": 9,
+        "sorties": 10,
+        "zones": {
+          "high": 2,
+          "null": 9
+        }
+      },
+      "2026-11": {
+        "pilots": 44,
+        "kills": 69,
+        "losses": 164,
+        "battles": 102,
+        "sorties": 218,
+        "zones": {
+          "high": 2,
+          "low": 4,
+          "null": 219,
+          "wh": 2,
+          "pochven": 4
+        }
+      }
+    },
+    "98848763": {
+      "2026-11": {
+        "pilots": 8,
+        "kills": 0,
+        "losses": 14,
+        "battles": 3,
+        "sorties": 8,
+        "zones": {
+          "null": 14
+        }
+      }
+    },
+    "992634837": {
+      "2026-10": {
+        "pilots": 7,
+        "kills": 126,
+        "losses": 21,
+        "battles": 49,
+        "sorties": 57,
+        "zones": {
+          "high": 1,
+          "low": 12,
+          "null": 134
+        }
+      },
+      "2026-11": {
+        "pilots": 8,
+        "kills": 144,
+        "losses": 11,
+        "battles": 50,
+        "sorties": 66,
+        "zones": {
+          "low": 13,
+          "null": 142
+        }
+      }
+    },
+    "1097611545": {
+      "2026-10": {
+        "pilots": 61,
+        "kills": 844,
+        "losses": 158,
+        "battles": 303,
+        "sorties": 772,
+        "zones": {
+          "high": 6,
+          "low": 70,
+          "null": 901,
+          "wh": 15
+        }
+      },
+      "2026-11": {
+        "pilots": 52,
+        "kills": 867,
+        "losses": 233,
+        "battles": 350,
+        "sorties": 804,
+        "zones": {
+          "high": 7,
+          "low": 64,
+          "null": 1024,
+          "wh": 1,
+          "pochven": 2
+        },
+        "isk": 165851441528
+      }
+    },
+    "1218670486": {
+      "2026-10": {
+        "pilots": 24,
+        "kills": 1094,
+        "losses": 105,
+        "battles": 360,
+        "sorties": 453,
+        "zones": {
+          "high": 14,
+          "low": 42,
+          "null": 1134,
+          "wh": 5,
+          "pochven": 4
+        }
+      },
+      "2026-11": {
+        "pilots": 25,
+        "kills": 978,
+        "losses": 87,
+        "battles": 267,
+        "sorties": 312,
+        "zones": {
+          "high": 7,
+          "low": 18,
+          "null": 969,
+          "wh": 31,
+          "pochven": 40
+        }
+      }
+    }
+  }
+}

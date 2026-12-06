@@ -18,6 +18,7 @@
 | [0010](0010-news-deals-registration.md) | 已采纳 | 收录天书时判断折扣增补，与页面同一提交 | 自动收录、折扣清单、失败回滚 |
 | [0011](0011-self-repairing-news-failures.md) | 已采纳 | 收录失败计次封顶，维修代理可直接修复收录脚本 | 失败计次、维修代理、搁置与重新排队、命令隔离自检 |
 | [0012](0012-home-portal.md) | 已采纳 | 根地址是全站首页，列传目录移到 /p/ | 首页、列传目录网址、旧筛选链接转跳、随机推荐 |
+| [0013](0013-corp-monthly-leaderboard.md) | 已采纳 | 军团月榜由全服击杀存档统计，Worker 每月唤起，历史只进私有库 | 军团目录、月度数据、私有存档、Worker、月榜工作流、取消印象指数 |
 
 ## 当前结构与读取入口
 
@@ -31,6 +32,7 @@
 | 翻译版本、模型、复核或重试 | 0001、0006、0011 | `scripts/ci-news/sync.py`、`scripts/ci-news/runtime.py`、独立 `translator/` |
 | 收录、补丁更新或订阅状态 | 0007、0008、0010 | `scripts/news-workbench.mjs`、`scripts/news-publication.mjs`、`scripts/ci-news/publication.py` |
 | 身份、快照、评分或复审失效 | 0009 | `scripts/person-identity.mjs`、`scripts/activity.mjs`、`scripts/review.mjs` |
+| 军团月榜、目录排名或月度战报 | 0013、0002、0005 | `scripts/corp-ranking.mjs`、`scripts/corp-monthly.mjs`、`src/_data/corpBoard.js`、`.github/workflows/corps.yml` |
 
 “已采纳”表示后续工作须遵守的选择，不代表本地改动已提交、相关回归已通过或线上部署已生效。具体字段、取材与写作规则、视觉尺寸和命令参数仍以关联专题规范维护，不在本索引复制。
 

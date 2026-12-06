@@ -3,17 +3,12 @@
     "id": 98798876,
     "cn_name": "Family Guy",
     "epithet": "融汇幽默自嘲与硬核战力的传奇组织，看似玩世不恭，真打起大仗来却是全场最可靠铁壁",
-    "style": "warlord",
-    "ratings": {
-      "pvp": 88,
-      "shenren": 12,
-      "influence": 65
-    }
+    "style": "warlord"
   },
   "esi": {
     "name": "Family Guy.",
     "ticker": "F.GUY",
-    "member_count": 178,
+    "member_count": 183,
     "ceo": {
       "id": 2122229391,
       "name": "Cyan nomi"
@@ -27,29 +22,29 @@
     "open_recruiting": false,
     "invite_only": false,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 40666,
-    "lost": 9071,
-    "isk_destroyed": 27257561245314,
-    "rank": 765,
-    "rank_recent": 40,
+    "kills": 42243,
+    "lost": 9515,
+    "isk_destroyed": 28695743242334,
+    "rank": 729,
+    "rank_recent": 34,
     "zones": {
-      "high": 343,
-      "low": 29555,
-      "null": 19431,
-      "wh": 265,
-      "pochven": 130
+      "high": 344,
+      "low": 30234,
+      "null": 20760,
+      "wh": 270,
+      "pochven": 137
     },
     "zones_recent": {
-      "high": 35,
-      "low": 2637,
-      "null": 3722,
-      "wh": 25,
-      "pochven": 81
+      "high": 13,
+      "low": 2540,
+      "null": 3970,
+      "wh": 30,
+      "pochven": 11
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   }
 }

@@ -3,12 +3,7 @@
     "id": 98524084,
     "cn_name": "吃瓜",
     "epithet": "看似谈笑嗑瓜子的快活神仙，一旦敲响战鼓单日三队齐发，嬉笑怒骂间将对手化作尘埃",
-    "style": "neon",
-    "ratings": {
-      "pvp": 89,
-      "shenren": 13,
-      "influence": 84
-    }
+    "style": "neon"
   },
   "recruitment": {
     "last_seen": "2026-11-06",
@@ -18,7 +13,7 @@
   "esi": {
     "name": "Chi Gua",
     "ticker": ".233.",
-    "member_count": 522,
+    "member_count": 549,
     "ceo": {
       "id": 2115444624,
       "name": "Nine -L"
@@ -32,30 +27,30 @@
     "open_recruiting": false,
     "invite_only": true,
     "qq": "",
-    "as_of": "2026-11-06"
+    "as_of": "2026-12-05"
   },
   "zkb": {
-    "kills": 102828,
-    "lost": 31328,
-    "isk_destroyed": 60127899849810,
-    "rank": 297,
-    "rank_recent": 25,
+    "kills": 105125,
+    "lost": 32174,
+    "isk_destroyed": 60835863231804,
+    "rank": 292,
+    "rank_recent": 17,
     "zones": {
-      "high": 1376,
-      "low": 6687,
-      "null": 123537,
-      "wh": 1010,
-      "pochven": 911
+      "high": 1392,
+      "low": 6780,
+      "null": 126530,
+      "wh": 1024,
+      "pochven": 916
     },
     "zones_recent": {
-      "high": 28,
-      "low": 416,
-      "null": 8081,
-      "wh": 28,
-      "pochven": 66
+      "high": 38,
+      "low": 455,
+      "null": 9085,
+      "wh": 40,
+      "pochven": 39
     },
-    "last_active": "2026-11",
-    "as_of": "2026-11-06"
+    "last_active": "2026-12",
+    "as_of": "2026-12-05"
   },
   "pilots": {
     "year": 2026,

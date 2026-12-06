@@ -3,12 +3,7 @@
     "id": 98839215,
     "cn_name": "天工",
     "epithet": "蓝章鱼前线的零零匠师团",
-    "style": "forge",
-    "ratings": {
-      "pvp": 58,
-      "shenren": 0,
-      "influence": 30
-    }
+    "style": "forge"
   },
   "esi": {
     "name": "TianGong Custodes",

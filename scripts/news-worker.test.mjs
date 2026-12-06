@@ -79,3 +79,52 @@ test('订阅状态还没有正史块时不查正史；栏目订阅异常时报�
   assert.deepEqual(loreFeeds(await scheduled(t, quiet)), []);
   await assert.rejects(scheduled(t, { ...quiet, lore }, { feeds: { lore: '' } }), /正史 lore RSS 缺少条目/);
 });
+
+// 军团月榜：每天 UTC 06:00 查一次，2 日起 main 上的最新一期早于上一个自然月就唤起 corps.yml。
+const corpsClock = Date.parse('2026-12-02T06:00:00Z');
+async function corpsTick(t, { months = ['2026-09', '2026-10'], corpsRuns = [], time = corpsClock, newsState = quiet, rssFails = false } = {}) {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push({ url, options });
+    if (url.endsWith('/src/_data/corpMonthly.json')) return Response.json({ months });
+    if (url.includes('raw.githubusercontent.com')) return Response.json(newsState);
+    if (url.endsWith('/rss')) return rssFails ? new Response('', { status: 503 }) : new Response('<rss><channel><item><link>https://www.eveonline.com/news/view/seen</link></item></channel></rss>');
+    if (url.endsWith('eveonline.com/news')) return new Response(`<a href="/news/view/${patch}"><strong>Patch Notes</strong></a>`);
+    if (url.endsWith(`/news/view/${patch}`)) return new Response(patchPage);
+    if (url.includes('/corps.yml/runs?')) return Response.json({ workflow_runs: corpsRuns });
+    if (url.includes('/news.yml/runs?')) return Response.json({ workflow_runs: [] });
+    if (url.endsWith('/dispatches')) return new Response(null, { status: 204 });
+    throw new Error(`意外请求 ${url}`);
+  });
+  let error = null;
+  try { await worker.scheduled({ scheduledTime: time }, { GITHUB_TOKEN: 'test-token' }); }
+  catch (caught) { error = caught; }
+  return { calls, error };
+}
+const corpsDispatched = calls => calls.some(c => c.url.endsWith('/corps.yml/dispatches'));
+
+test('月初月榜未更新且没有运行时唤起月榜工作流', async t => {
+  const { calls, error } = await corpsTick(t);
+  assert.equal(error, null);
+  assert.equal(corpsDispatched(calls), true);
+});
+
+test('月榜已是最新、已有运行、1 日、非检查时刻都不唤起', async t => {
+  assert.equal(corpsDispatched((await corpsTick(t, { months: ['2026-10', '2026-11'] })).calls), false);
+  assert.equal(corpsDispatched((await corpsTick(t, { corpsRuns: [{ status: 'queued' }] })).calls), false);
+  assert.equal(corpsDispatched((await corpsTick(t, { time: Date.parse('2026-12-01T06:00:00Z') })).calls), false);
+  const offHour = await corpsTick(t, { time: Date.parse('2026-12-02T07:00:00Z') });
+  assert.equal(offHour.calls.some(c => c.url.endsWith('corpMonthly.json')), false);
+});
+
+test('新闻额度冷却时月榜照常唤起', async t => {
+  const { calls } = await corpsTick(t, { newsState: { ...baseState, modelRetryAfter: '2026-12-02T09:00:00Z' } });
+  assert.equal(corpsDispatched(calls), true);
+  assert.equal(calls.some(c => c.url.endsWith('/news.yml/dispatches')), false);
+});
+
+test('新闻读取报错时月榜照常执行，最终报告新闻的错误', async t => {
+  const { calls, error } = await corpsTick(t, { rssFails: true });
+  assert.equal(corpsDispatched(calls), true);
+  assert.match(error?.message ?? '', /rss 返回 HTTP 503/);
+});
