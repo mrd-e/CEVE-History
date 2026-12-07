@@ -584,7 +584,7 @@
       }
     }
   },
-  "deploy": true,
+  "deploy": false,
   "patchPublishedAt": "2026-12-07T11:00:13.499Z",
   "lore": {
     "since": "2026-09-23",
