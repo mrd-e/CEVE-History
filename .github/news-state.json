@@ -48,7 +48,67 @@
     "evolution-not-revolution",
     "eve-online-and-ai-research",
     "monthly-ban-report-july-2026",
-    "gm-week-returns-2026"
+    "gm-week-returns-2026",
+    "skill-boost-bundles-refreshed",
+    "alliance-tournament-xxii-prizes",
+    "save-20-on-omega-and-get-free-skins",
+    "save-50-on-boost-bundles",
+    "operation-avalon-a-united-response",
+    "amarr-foundation-day-gift-and-special-offers",
+    "rampant-drone-fabricator-sites-are-back",
+    "community-beat-for-15-august",
+    "monthly-economic-report-july-2026",
+    "community-beat-for-31-july",
+    "summer-guest-streams-on-fctv",
+    "force-projection-ansiblex-capacitor-update",
+    "update-to-official-eve-online-email-domains",
+    "now-in-nes-3-for-2-skill-boost-bundle-sale",
+    "community-beat-for-18-july",
+    "liberation-day-gift-and-special-offers",
+    "the-future-of-force-projection-with-fc-okami",
+    "save-20-on-plex-free-hrada-oki-skins",
+    "announcing-alliance-tournament-xxii",
+    "alliance-tournament-xxii-rules-and-regulations",
+    "community-beat-for-3-july",
+    "get-the-new-empire-skins-in-the-nes",
+    "military-campaigns-bulwark-mining",
+    "operation-avalon-faq",
+    "25-off-all-omega-in-nes",
+    "3-for-2-skill-training-boost-bundle-sale",
+    "patch-notes-version-23-02",
+    "omega-offer-in-nes",
+    "gallente-federation-day-gift-and-special-offers",
+    "monthly-economic-report-june-2026",
+    "community-beat-for-19-june",
+    "mastery-pack-sale-now-in-the-nes",
+    "save-25-on-plex-free-skins",
+    "mastery-pack-sale-23-off",
+    "community-beat-for-5-june",
+    "25-off-all-omega-and-new-cradle-of-war-packs",
+    "cradle-of-war-expansion-notes",
+    "eve-fanfest-wrapped",
+    "monthly-economic-report-may-2026",
+    "cradle-of-war-in-focus",
+    "save-20-on-1-and-3-months-omega-in-nes-free-skins",
+    "eve-fanfest-2026-join-us-on-the-live-stream",
+    "a-new-era",
+    "community-beat-for-8-may",
+    "plex-for-good-is-here-for-good",
+    "monthly-economic-report-april-2026",
+    "2026-04-get-free-omega-with-mct",
+    "capsuleer-day-xxiii-packs",
+    "fanfest-lava-tunnel-tour-now-on-sale",
+    "eve-fanfest-2026-megablog",
+    "up-to-25-off-omega-free-skins",
+    "nes-sale-save-up-to-70",
+    "anger-games-7-are-coming-this-weekend",
+    "introducing-exordium",
+    "okami-tea-time-feedback-and-future",
+    "eve-evolved-clss-visual-enhancement-arrives-in-new-eden",
+    "community-beat-for-28-march-2026",
+    "community-beat-for-10-april",
+    "save-20-on-plex-free-guristas-skins",
+    "monthly-economic-report-march-2026"
   ],
   "feed": [
     "patch-notes-version-24-02",
@@ -135,9 +195,396 @@
         "zh": null,
         "official": false
       }
+    },
+    "patch-notes-version-23-02": {
+      "intro": {
+        "source": "76f724da0161cc91cf136b70a32140141c48464b5f2986c6d5ec92dc07dd5a04",
+        "zh": null,
+        "official": false
+      },
+      "2026-06-05.1": {
+        "source": "018e917ac41fccb7d7591d02d6a97f9c0af3e5ed647203efb43084d2edd35061",
+        "zh": null,
+        "official": false
+      },
+      "2026-06-02.1": {
+        "source": "1b24e7b7498bacad86dcec5ff8d3a8f19501746f98adcc8da70cf5a46b189382",
+        "zh": null,
+        "official": false
+      },
+      "2026-06-01.1": {
+        "source": "4589d7a930b2d3ead908214fac2a474e0ae0714d5a115f5e936e619584a33c77",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-29.1": {
+        "source": "1071b0f31f1b80a2c46a4f522ad0ffbf69c0cd4191013f543dcc3c6bd5b20632",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-27.1": {
+        "source": "4eb0230ab1af7a7d8f94baaebc4b92dec0b7008efe8f7332f16ebc78f036b5c4",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-26.1": {
+        "source": "4066f7b7361921dd91a7fef8757c004d2d8892ef0f8f24897ce398f2090782d8",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-22.1": {
+        "source": "cc3d17eef813bbeec30cd9d0b0eeeb26e1500c526ed27d5249dfc296b4779107",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-21.1": {
+        "source": "e785e00df24444a05a9a51a43b08dbb500e95ea4686c30e196e8a1b937958119",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-19.1": {
+        "source": "38931f3a552c915c853853354927f55c6a7629072eaa5c75b68057f99a6473dd",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-13.1": {
+        "source": "a912f04bac36190103e708c27a6f516047ca7b398c2b9e4595960c5962db1836",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-12.1": {
+        "source": "b21f5ee4ad38d5d1a6771f3dca884b0db1e0eb574434c755e61fe8613bac65fa",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-07.1": {
+        "source": "be908dcc8979b8cbb04d97a40068381e21a85c14da0c643a41b5e224c2846230",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-05.1": {
+        "source": "c66971e96155ec7b5793b0e26f3de3b4b6b093e655f767d5eef1045e904ba179",
+        "zh": null,
+        "official": false
+      },
+      "2026-05-01.1": {
+        "source": "e8e5e107dc7d89c7d2eba641d854f3b2ff779936d3aefdef413d9772fa07ab2a",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-30.1": {
+        "source": "b51f04b77958c8ab6e33ade304ccc46d57fe3c9228d0e872b4db7278ae56a4c3",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-29.1": {
+        "source": "ec99cf83a4e1af071e1140e3a908ae8fb0ccb9f4d808b67fee9bf85c04d4112e",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-23.1": {
+        "source": "61b1933362f85089ed6c7f28d9a639ff9aab5fcb6b8cf5988c9df66c6a606dd6",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-21.1": {
+        "source": "578666e11b5606978eedf0ca516af5552ed8cb29502c00bc7a3349dd2dbca749",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-16.1": {
+        "source": "2d62c0f2eeecdb7cc92763a39f333f19c96f2291cc167cf82e34c6c846562187",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-15.1": {
+        "source": "5bdb99e423ddfb3317e2515b844fdaa055ad45b9fcd5af65698c9413c60da9f9",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-14.1": {
+        "source": "44428c89d367e9ea4dcecf977a1b3587d6ebf60cd291a55b54cf0e7aab7257f0",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-09.1": {
+        "source": "20f9f8537e35ef518293cf8ff28533acfac591a9566ae026fe4658646d777434",
+        "zh": null,
+        "official": false
+      },
+      "2026-04-08.1": {
+        "source": "36293e98a4b0ce5bbbbe5017a02648e167784180399042f72737f8179703bf2c",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-31.1": {
+        "source": "e61a3ffebdd10ddf2125ca59d461f03b45651b921b0958e4f41ab03dfafa1bf4",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-27.1": {
+        "source": "d9a3ae290af98cfeb7f03a045b46c4aba1e1409bfdb70823e8341f9e4d5eac3f",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-26.1": {
+        "source": "1be816850a16059b38cb9f607ddef39b282ac49e70424646b0ebb617135b1233",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-24.1": {
+        "source": "cd2f72e274cd896ef2d389922b2024d0a77d714f7234e312754bc1cccec8781a",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-19.1": {
+        "source": "6ebdd72f2ff1f640b2b24b89d43825619d38e7555176a580647c6a36d9b08957",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-18.1": {
+        "source": "6aadf1bd8b3de5e897d97b70522ab3c09c4c6f3db204c0b7e1d970af5b0ee9a0",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-12.1": {
+        "source": "be2fdf3036700ab769b16ac995de1217b64c554944117948a70b97ce6c2f9627",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-10.1": {
+        "source": "19694818a3f8247661420c407875a6458613e63824a201f5face6743d137e70a",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-05.1": {
+        "source": "d442ba3173fda98cd3efef3b5c92383be8d6114446309bce31f11d334854b7f9",
+        "zh": null,
+        "official": false
+      },
+      "2026-03-03.1": {
+        "source": "a04999c5c1ea4e11916bf0abcb466a3dbb324e859d52c049d4d0ad483f71e745",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-27.1": {
+        "source": "14424736f20585ee7830104f03d9df7599e00920b6d687867b0b8b31fcc44fae",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-26.1": {
+        "source": "a5bb941e85b2dd5a0d61baeb80831a474cdcc4429018e70d0fd1c42446bf00d7",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-25.1": {
+        "source": "ff7074f48103bbbf22507b009ef012a06ffba02df87304121828f3bc655dc1c7",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-24.1": {
+        "source": "b06b6832b008486c56960cf6293fdb1610dfe255d4c06dc5edf45c92fc408a5f",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-23.1": {
+        "source": "920cd8edf6184248d4c0ff6025d9d02e90a16907eb434aad4e2d00446bc67b51",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-20.1": {
+        "source": "e5386eb2dab3a98d974fa86ad26d3cd9f8738839840f40665aa67a06ffba065a",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-19.1": {
+        "source": "762e064273edfaf0f98a8128a64e32dde82a3ed9b0849002f3977bf8ca555bab",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-18.1": {
+        "source": "400dab3675697e365203154bf91e34093e45ff61c3644bc3a2abd3f237f07ec7",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-17.1": {
+        "source": "4849838c43b72d206ce46a1c678daedeaa9d581271880154db8a758eb371e5e9",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-11.1": {
+        "source": "80c2e82fb4466ff8f13ec81327d848b9084fc7619ae61800a9e01add1b8311dd",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-05.1": {
+        "source": "e78d81dea835aedc4e3365fa4bedb4d5a2af43159232b453671aa67cfce234d3",
+        "zh": null,
+        "official": false
+      },
+      "2026-02-04.1": {
+        "source": "7f17e588d98d40703ca4ec548bcd806464b45c57bb0a040f3bc4a78f2d0ee0f6",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-29.1": {
+        "source": "5ab05072b84dd565b968b6b88c55deb1068dc9106930d37fdb58fcab9662e602",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-26.1": {
+        "source": "74909b03917e47eca9cf420c398fbec82876d885d375c95070c2adb8a1f30857",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-21.1": {
+        "source": "471da258d2ccc9474d5a8cf7d6624eaf54d59045354ed3a2427787d50bd92a6d",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-20.1": {
+        "source": "1f3ec41fee19622c17cb668875c01ce0a2ab41bc4b3c53f7ac86542dc65fddd6",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-14.1": {
+        "source": "400a42d1fa1d9165bc1db9d5a49586ea139f44e91198eb529642b7ddf3505225",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-13.1": {
+        "source": "24619caf2872fbb1615215a145ff5c91c932eb5f5013105435d32b282926f1a2",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-12.1": {
+        "source": "a3490a60dfa56b146b94261515ad48345f625b1a45cd9b284bdcc4a5cb6e6612",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-09.1": {
+        "source": "1ae8d83cee947657efe2d41ef3362134162de0a6aa0878b25960649f1709db0b",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-08.1": {
+        "source": "6847d2506d0b4fbcbaca762a6b8d38bbc6133d7c413f39eaeaa37a70d696ed77",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-06.1": {
+        "source": "0e14efe20f24220a5fd58c6e907e6eeaa68565d90e39c6393c26429345855d8c",
+        "zh": null,
+        "official": false
+      },
+      "2026-01-05.1": {
+        "source": "6a384c7cf00cb6d81100b939eca09b3b696db928e4bbe2b303bae69695724a14",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-17.1": {
+        "source": "ff05b30b52c25df00014c01ae75b050fbdb4d83d6f4b7779f510396706b80b23",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-16.1": {
+        "source": "4e75754b0822185598895ce0800483eaa6205d8ab1bd1e92c0e546d67848d6c3",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-15.1": {
+        "source": "04f407bc50dd85acf9851b0f7cc711562a79871a5f4689c69ead4f7a4f3e73df",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-12.1": {
+        "source": "64727abc1d59a7055cdfbe0e96760434226d421ebd39982915a651274a5c4436",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-11.1": {
+        "source": "8d734240a2358c5db9a553563a3d66a4adbf8018eea042ffa66042420c4b17d2",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-10.1": {
+        "source": "061426c923241e72948266e7e0c8ca9781e4430660e8ac7c7e7284032c218231",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-09.1": {
+        "source": "835885e36494778d6a60510ff683ee7b8ed4053dcafd9b458108ac04af5b68bd",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-08.1": {
+        "source": "39c0de644078b2893e52f1cf7b514e14907b0749e401eb57104c2fd0b266ef43",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-05.1": {
+        "source": "23167403cbda8f6609b8daa2bdb72dc436c27d4524a232b1c4bfc993705099c5",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-04.1": {
+        "source": "efcf8fe9b28578a578908dd30b652cfd4800190d98514a1872a0f207f1240b57",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-03.1": {
+        "source": "e72cee598d91fbe90a7d86e6f79de2327b9ddc524ac999a13034e51f4e268395",
+        "zh": null,
+        "official": false
+      },
+      "2025-12-02.1": {
+        "source": "157a09feb6d7af2b4790b7a521c79500f26e97cf2107742a61f4d83eb5e4deae",
+        "zh": null,
+        "official": false
+      },
+      "2025-11-27.1": {
+        "source": "b88aa7a4c4370d65816d164d4bebf09fa276d46563c22f63b5803a6b8d29ffe3",
+        "zh": null,
+        "official": false
+      },
+      "2025-11-26.1": {
+        "source": "9ce0f1bcfd6f764247fb20ea5481b8d1f5acf116f093af81b6784e76616f273d",
+        "zh": null,
+        "official": false
+      },
+      "2025-11-25.1": {
+        "source": "a43ce5b4a56e2194e6c83fa3fb96d7f48652334cc7409cd5b1c579b45b33057d",
+        "zh": null,
+        "official": false
+      },
+      "2025-11-24.1": {
+        "source": "4f0f95d3d4bb46bb168b87d0e026fa16b489f5ec59c486cf6684392a114f436d",
+        "zh": null,
+        "official": false
+      },
+      "2025-11-21.1": {
+        "source": "1e1beb2a24641389917678f7c3f0a7104cb8b764461f434f2442305d7bbb766c",
+        "zh": null,
+        "official": false
+      },
+      "2025-11-20.1": {
+        "source": "9a5557adccd9421a38d1ce6eaacc8e13c60d800364f859dfc259966f17a82582",
+        "zh": null,
+        "official": false
+      },
+      "2025-11-19.1": {
+        "source": "b65312a0f246d427b08c4b204d1c9cbfe4edf8f5fa5b2756224165ad08178be8",
+        "zh": null,
+        "official": false
+      },
+      "2025-11-18.1": {
+        "source": "e9284d0a9dcbae64144789fd043005ecba8fb2b1c2aba33e0b6c449b23f8f5ce",
+        "zh": null,
+        "official": false
+      }
     }
   },
-  "deploy": false,
+  "deploy": true,
   "patchPublishedAt": "2026-12-07T11:00:13.499Z",
   "lore": {
     "since": "2026-09-23",

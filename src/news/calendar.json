@@ -2707,7 +2707,8 @@
       "end": "2026-04-10",
       "channel": "web",
       "discount": "1,000 至 20,000 PLEX 礼包八折",
-      "bonus": "附赠古斯塔斯秘鳞换骨涂装"
+      "bonus": "附赠古斯塔斯秘鳞换骨涂装",
+      "news": "save-20-on-plex-free-guristas-skins"
     },
     {
       "key": "2026-04-11-nes-sale-alpha-injector",
@@ -2718,7 +2719,8 @@
       "start": "2026-04-11",
       "end": "2026-04-21",
       "channel": "game",
-      "discount": "每日阿尔法注入器买一送二（折合三三折）"
+      "discount": "每日阿尔法注入器买一送二（折合三三折）",
+      "news": "nes-sale-save-up-to-70"
     },
     {
       "key": "2026-04-11-nes-sale-booster",
@@ -2729,7 +2731,8 @@
       "start": "2026-04-11",
       "end": "2026-04-21",
       "channel": "game",
-      "discount": "大脑加速器买一送一"
+      "discount": "大脑加速器买一送一",
+      "news": "nes-sale-save-up-to-70"
     },
     {
       "key": "2026-04-11-nes-sale-extractor",
@@ -2740,7 +2743,8 @@
       "start": "2026-04-11",
       "end": "2026-04-21",
       "channel": "game",
-      "discount": "技能提取器买二送一（折合六七折）"
+      "discount": "技能提取器买二送一（折合六七折）",
+      "news": "nes-sale-save-up-to-70"
     },
     {
       "key": "2026-04-11-nes-sale-hypercore",
@@ -2751,7 +2755,8 @@
       "start": "2026-04-11",
       "end": "2026-04-21",
       "channel": "game",
-      "discount": "超核买一送二（折合三三折）"
+      "discount": "超核买一送二（折合三三折）",
+      "news": "nes-sale-save-up-to-70"
     },
     {
       "key": "2026-04-11-nes-sale-mct-40",
@@ -2762,7 +2767,8 @@
       "start": "2026-04-11",
       "end": "2026-04-21",
       "channel": "game",
-      "discount": "多人物训练六折"
+      "discount": "多人物训练六折",
+      "news": "nes-sale-save-up-to-70"
     },
     {
       "key": "2026-04-11-nes-sale-packs",
@@ -2773,7 +2779,8 @@
       "start": "2026-04-11",
       "end": "2026-04-21",
       "channel": "game",
-      "discount": "职业包买一送一，技能增效包七五折，大师包八折，专家系统捆绑七折"
+      "discount": "职业包买一送一，技能增效包七五折，大师包八折，专家系统捆绑七折",
+      "news": "nes-sale-save-up-to-70"
     },
     {
       "key": "2026-04-17-mct-free-omega",
@@ -2783,7 +2790,8 @@
       "start": "2026-04-17",
       "end": "2026-04-26",
       "channel": "web",
-      "bonus": "购 3/6/12 个月多人物训练（24/42/72 美元）分别附赠 1/2/4 个月欧米伽"
+      "bonus": "购 3/6/12 个月多人物训练（24/42/72 美元）分别附赠 1/2/4 个月欧米伽",
+      "news": "2026-04-get-free-omega-with-mct"
     },
     {
       "key": "2026-05-01-capsuleer-day-packs",
@@ -2792,7 +2800,8 @@
       "deal": "pack",
       "start": "2026-05-01",
       "channel": "web",
-      "discount": "首航礼包（10 美元）与帝国战道礼包限时上架"
+      "discount": "首航礼包（10 美元）与帝国战道礼包限时上架",
+      "news": "capsuleer-day-xxiii-packs"
     },
     {
       "key": "2026-05-05-omega-25",
@@ -2804,7 +2813,8 @@
       "end": "2026-05-12",
       "channel": "web",
       "discount": "1–3 个月八折，6–12 个月七七折，24 个月七五折",
-      "bonus": "附赠 T’Amber 设计的四大帝国涂装"
+      "bonus": "附赠 T’Amber 设计的四大帝国涂装",
+      "news": "up-to-25-off-omega-free-skins"
     },
     {
       "key": "2026-05-15-plex-up-to-23",
@@ -2829,7 +2839,8 @@
       "end": "2026-05-24",
       "channel": "game",
       "discount": "1 个月 400 PLEX、3 个月 960 PLEX，八折",
-      "bonus": "附赠四大帝国涂装"
+      "bonus": "附赠四大帝国涂装",
+      "news": "save-20-on-1-and-3-months-omega-in-nes-free-skins"
     },
     {
       "key": "2026-05-27-mastery-packs-23",
@@ -2839,7 +2850,8 @@
       "off": 23,
       "start": "2026-05-27",
       "channel": "web",
-      "discount": "1 至 5 级大师包七七折"
+      "discount": "1 至 5 级大师包七七折",
+      "news": "mastery-pack-sale-23-off"
     },
     {
       "key": "2026-06-04-nes-mastery-packs-23",
@@ -2850,7 +2862,8 @@
       "start": "2026-06-04",
       "end": "2026-06-08",
       "channel": "game",
-      "discount": "1 至 5 级大师包七七折"
+      "discount": "1 至 5 级大师包七七折",
+      "news": "mastery-pack-sale-now-in-the-nes"
     },
     {
       "key": "2026-06-09-cradle-of-war-free-25-plex",
@@ -2861,7 +2874,10 @@
       "end": "2026-06-16T23:59",
       "channel": "game",
       "bonus": "欧米伽账号可在新伊甸商城免费领取 25 PLEX",
-      "news": "the-cradle-of-war-expansion-is-here"
+      "news": [
+        "omega-offer-in-nes",
+        "the-cradle-of-war-expansion-is-here"
+      ]
     },
     {
       "key": "2026-06-09-cradle-of-war-launch-packs",
@@ -2871,7 +2887,10 @@
       "start": "2026-06-09",
       "channel": "web",
       "discount": "前线学员包与帝国守护者包限时上架",
-      "news": "the-cradle-of-war-expansion-is-here"
+      "news": [
+        "25-off-all-omega-and-new-cradle-of-war-packs",
+        "the-cradle-of-war-expansion-is-here"
+      ]
     },
     {
       "key": "2026-06-09-cradle-of-war-omega-gift",
@@ -2882,7 +2901,10 @@
       "end": "2026-06-16T23:59",
       "channel": "game",
       "bonus": "25 PLEX 换 7 天欧米伽；AFK 满 30 天回归玩家免费领 7 天欧米伽",
-      "news": "the-cradle-of-war-expansion-is-here"
+      "news": [
+        "omega-offer-in-nes",
+        "the-cradle-of-war-expansion-is-here"
+      ]
     },
     {
       "key": "2026-06-11-cradle-omega-25",
@@ -2894,7 +2916,8 @@
       "end": "2026-06-19",
       "channel": "web",
       "discount": "1 至 24 个月欧米伽七五折（15–198 美元）",
-      "bonus": "3/6/12/24 个月分别附赠 200/500/1,000/1,500 PLEX"
+      "bonus": "3/6/12/24 个月分别附赠 200/500/1,000/1,500 PLEX",
+      "news": "25-off-all-omega-and-new-cradle-of-war-packs"
     },
     {
       "key": "2026-06-17-plex-25",
@@ -2906,7 +2929,8 @@
       "end": "2026-06-28",
       "channel": "web",
       "discount": "1,000 至 20,000 PLEX 礼包七五折",
-      "bonus": "附赠 T’Amber 设计的帝国涂装"
+      "bonus": "附赠 T’Amber 设计的帝国涂装",
+      "news": "save-25-on-plex-free-skins"
     },
     {
       "key": "2026-06-19-federation-day-free-10-plex",
@@ -2916,7 +2940,8 @@
       "start": "2026-06-19",
       "end": "2026-07-03",
       "channel": "game",
-      "bonus": "近一年游玩满 12 小时的账号可在新伊甸商城免费领 10 PLEX 与烟火"
+      "bonus": "近一年游玩满 12 小时的账号可在新伊甸商城免费领 10 PLEX 与烟火",
+      "news": "gallente-federation-day-gift-and-special-offers"
     },
     {
       "key": "2026-06-23-nes-omega-25",
@@ -2927,7 +2952,8 @@
       "start": "2026-06-23",
       "end": "2026-06-30T23:59",
       "channel": "game",
-      "discount": "全档位七五折：1 个月 375、3 个月 900、6 个月 1,575、12 个月 2,700、24 个月 4,950 PLEX"
+      "discount": "全档位七五折：1 个月 375、3 个月 900、6 个月 1,575、12 个月 2,700、24 个月 4,950 PLEX",
+      "news": "25-off-all-omega-in-nes"
     },
     {
       "key": "2026-06-26-boost-bundles-3for2",
@@ -2938,7 +2964,8 @@
       "start": "2026-06-26",
       "end": "2026-07-05",
       "channel": "web",
-      "discount": "技能学习礼包买二送一（折合六七折）"
+      "discount": "技能学习礼包买二送一（折合六七折）",
+      "news": "3-for-2-skill-training-boost-bundle-sale"
     },
     {
       "key": "2026-07-10-liberation-day-free-10-plex",
@@ -2948,7 +2975,8 @@
       "start": "2026-07-10",
       "end": "2026-07-24",
       "channel": "game",
-      "bonus": "近一年游玩满 12 小时的账号可在新伊甸商城免费领 10 PLEX 与烟火"
+      "bonus": "近一年游玩满 12 小时的账号可在新伊甸商城免费领 10 PLEX 与烟火",
+      "news": "liberation-day-gift-and-special-offers"
     },
     {
       "key": "2026-07-14-plex-20",
@@ -2960,7 +2988,8 @@
       "end": "2026-07-25",
       "channel": "web",
       "discount": "1,000 至 20,000 PLEX 礼包八折",
-      "bonus": "附赠赫拉达·奥基罪犯涂装"
+      "bonus": "附赠赫拉达·奥基罪犯涂装",
+      "news": "save-20-on-plex-free-hrada-oki-skins"
     },
     {
       "key": "2026-07-18-nes-boost-bundles-3for2",
@@ -2971,7 +3000,8 @@
       "start": "2026-07-18",
       "end": "2026-07-22",
       "channel": "game",
-      "discount": "Undock 至 Jump 技能学习礼包买二送一（1,000 至 12,000 PLEX）"
+      "discount": "Undock 至 Jump 技能学习礼包买二送一（1,000 至 12,000 PLEX）",
+      "news": "now-in-nes-3-for-2-skill-boost-bundle-sale"
     },
     {
       "key": "2026-08-05-foundation-day-free-10-plex",
@@ -2981,7 +3011,8 @@
       "start": "2026-08-05",
       "end": "2026-08-14",
       "channel": "game",
-      "bonus": "近一年游玩满 12 小时的账号可在新伊甸商城免费领 10 PLEX 与烟火"
+      "bonus": "近一年游玩满 12 小时的账号可在新伊甸商城免费领 10 PLEX 与烟火",
+      "news": "amarr-foundation-day-gift-and-special-offers"
     },
     {
       "key": "2026-08-07-boost-bundles-50",
@@ -2992,7 +3023,8 @@
       "start": "2026-08-07",
       "end": "2026-08-12",
       "channel": "web",
-      "discount": "Undock 至 Jump 四款技能学习礼包五折（8 至 96 美元），每账号限购一次"
+      "discount": "Undock 至 Jump 四款技能学习礼包五折（8 至 96 美元），每账号限购一次",
+      "news": "save-50-on-boost-bundles"
     },
     {
       "key": "2026-08-07-omega-20",
@@ -3004,7 +3036,8 @@
       "end": "2026-08-12",
       "channel": "web",
       "discount": "1 至 24 个月欧米伽八折（16–211.20 美元）",
-      "bonus": "附赠卡尼迪网络骑士涂装"
+      "bonus": "附赠卡尼迪网络骑士涂装",
+      "news": "save-20-on-omega-and-get-free-skins"
     },
     {
       "key": "2026-08-19-mct-free-omega",
@@ -3360,7 +3393,9 @@
   ],
   "skip": [
     "eve-monument-deadline-extended",
+    "get-the-new-empire-skins-in-the-nes",
     "last-chance-to-get-on-the-monument",
-    "paragon-offers-25-sequencing-discount"
+    "paragon-offers-25-sequencing-discount",
+    "skill-boost-bundles-refreshed"
   ]
 }
