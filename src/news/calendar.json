@@ -3389,6 +3389,19 @@
       "channel": "game",
       "discount": "1 至 5 级精通礼包均为付1得2（300–5,000 伊甸币买两个同等级礼包，折合五折）；每款每账号限购一次，不受已购普通礼包影响",
       "news": "2-for-1-mastery-packs-in-the-nes"
+    },
+    {
+      "key": "2026-12-08-frost-stalker-packs",
+      "name": "凛冬将至：霜寒追猎者礼包",
+      "nameEn": "Winter Nexus Is Live: Brave the Storms",
+      "deal": "pack",
+      "off": 30,
+      "start": "2026-12-08",
+      "end": "2027-01-07T23:59",
+      "channel": "web",
+      "discount": "两款礼包售价较内容物总价值优惠超过30%；每款每账号限购一次",
+      "bonus": "驱逐舰礼包：一个月欧米伽、64.8 万技能点、一个天才型大脑加速器及四款霜寒追猎者涂装；战列巡洋舰礼包：500 伊甸币、多人物技能训练、一个技能提取器及四款霜寒追猎者涂装",
+      "news": "winter-nexus-is-live-brave-the-storms"
     }
   ],
   "skip": [

@@ -109,21 +109,24 @@
     "community-beat-for-10-april",
     "save-20-on-plex-free-guristas-skins",
     "monthly-economic-report-march-2026",
-    "monthly-economic-report-november-2026"
+    "monthly-economic-report-november-2026",
+    "winter-nexus-is-live-brave-the-storms"
   ],
   "feed": [
-    "monthly-economic-report-november-2026",
     "patch-notes-version-24-02",
+    "winter-nexus-is-live-brave-the-storms",
+    "monthly-economic-report-november-2026",
     "2-for-1-mastery-packs-in-the-nes",
     "community-beat-for-4-december",
     "winter-nexus-returns-on-8-december",
     "black-friday-deals",
-    "military-campaigns-update",
-    "community-beat-for-20-november"
+    "military-campaigns-update"
   ],
-  "pending": [],
+  "pending": [
+    "patch-notes-version-24-02"
+  ],
   "patch": "patch-notes-version-24-02",
-  "observed": "22a177c1eec3a82778ff3a6145ad00df58cf8ff2d4ccc55f3479aa035cc33b47",
+  "observed": "28ab77cce7b3113ea11ac2c772d92e8dd230df962c96ba8c220382a55480300c",
   "sections": {
     "patch-notes-version-24-02": {
       "intro": {
@@ -586,7 +589,7 @@
     }
   },
   "deploy": false,
-  "patchPublishedAt": "2026-12-07T11:00:13.499Z",
+  "patchPublishedAt": "2026-12-08T11:12:59.941Z",
   "lore": {
     "since": "2026-09-23",
     "seen": [
@@ -598,5 +601,18 @@
       "new-eden-news/scope-live-azdaja-redoubt-strike-destruction-aftermath-tetrimon-victorious-and-valkanir-out"
     ],
     "pending": []
+  },
+  "failures": {
+    "patch-notes-version-24-02": {
+      "queue": "news",
+      "attempts": 1,
+      "repairs": 1,
+      "fingerprint": "fe521eee1c0d44aa9404082da5f3eba5b4fb464522d3df1b4cb6a79a1f325f7d",
+      "at": "2026-12-08T11:47:10Z",
+      "error": "translator check patch-notes-version-24-02-2026-12-08-1-24564932 退出码 1：[{\"block\": \"b066\", \"code\": \"decision\", \"message\": \"原文含“Mining Sites”，译文未使用本篇用词“采矿地点”\"}, {\"block\": \"b042\", \"code\": \"name_english\", \"message\": \"译文保留了英文名 “Nexus”（可用写法：尼克苏斯）\"}]",
+      "cause": "写稿时登记的两条用词决定与原文对不上，check 因此拦下两个块：一条是“Mining Sites”要求写“采矿地点”，但它也命中了 b066 的“ice-mining sites”，而这一块译成了“冰矿开采地点”；另一条要求统一写“Nexus FreeNET”，但 b042 原文是“Nexus FreeNet”，大小写不同，名称检查就把它当成留下的英文星座名“Nexus”。",
+      "advice": "只改了 jobs/patch-notes-version-24-02-2026-12-08-1-24564932/ 这一个任务：b066 改为“冰矿采矿地点”；把“Nexus FreeNET”的决定限定为“Nexus FreeNET loyalty point store”，管住 b037、b041、b044，b042 按原文写“Nexus FreeNet”；同时把“Mining Sites:”决定的依据说明改成与 b066 新写法一致。改后 check 通过，没有报错；scripts/ci-news 的离线测试 72 项全部通过。脚本、测试和校验都没改。",
+      "parked": false
+    }
   }
 }
