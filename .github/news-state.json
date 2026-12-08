@@ -122,20 +122,23 @@
     "black-friday-deals",
     "military-campaigns-update"
   ],
-  "pending": [
-    "patch-notes-version-24-02"
-  ],
+  "pending": [],
   "patch": "patch-notes-version-24-02",
   "observed": "28ab77cce7b3113ea11ac2c772d92e8dd230df962c96ba8c220382a55480300c",
   "sections": {
     "patch-notes-version-24-02": {
       "intro": {
-        "source": "cc9130bfd8697964f4e63c270f79f536af1886c2da4a8d092c4d7fb8afbcf8ec",
+        "source": "c7cad22198c3b87d80a4ea7cb9a887e146e8aadade5aa7aff6c763ba8d39aa8f",
+        "zh": null,
+        "official": false
+      },
+      "2026-12-08.1": {
+        "source": "b1ea0e638f83227e468d310dc759276165bdde88659633401b40194ae8caa01d",
         "zh": null,
         "official": false
       },
       "2026-12-07.1": {
-        "source": "5847a06773ebe9238206945561a354ae2a015b1f8ae007ccc3716af6fe306158",
+        "source": "37e914195a8e424b5c3e58c1c0a663c99a462946e048eff93ccf16ccc9447ca0",
         "zh": null,
         "official": false
       },
@@ -601,18 +604,5 @@
       "new-eden-news/scope-live-azdaja-redoubt-strike-destruction-aftermath-tetrimon-victorious-and-valkanir-out"
     ],
     "pending": []
-  },
-  "failures": {
-    "patch-notes-version-24-02": {
-      "queue": "news",
-      "attempts": 1,
-      "repairs": 1,
-      "fingerprint": "fe521eee1c0d44aa9404082da5f3eba5b4fb464522d3df1b4cb6a79a1f325f7d",
-      "at": "2026-12-08T11:47:10Z",
-      "error": "translator check patch-notes-version-24-02-2026-12-08-1-24564932 退出码 1：[{\"block\": \"b066\", \"code\": \"decision\", \"message\": \"原文含“Mining Sites”，译文未使用本篇用词“采矿地点”\"}, {\"block\": \"b042\", \"code\": \"name_english\", \"message\": \"译文保留了英文名 “Nexus”（可用写法：尼克苏斯）\"}]",
-      "cause": "写稿时登记的两条用词决定与原文对不上，check 因此拦下两个块：一条是“Mining Sites”要求写“采矿地点”，但它也命中了 b066 的“ice-mining sites”，而这一块译成了“冰矿开采地点”；另一条要求统一写“Nexus FreeNET”，但 b042 原文是“Nexus FreeNet”，大小写不同，名称检查就把它当成留下的英文星座名“Nexus”。",
-      "advice": "只改了 jobs/patch-notes-version-24-02-2026-12-08-1-24564932/ 这一个任务：b066 改为“冰矿采矿地点”；把“Nexus FreeNET”的决定限定为“Nexus FreeNET loyalty point store”，管住 b037、b041、b044，b042 按原文写“Nexus FreeNet”；同时把“Mining Sites:”决定的依据说明改成与 b066 新写法一致。改后 check 通过，没有报错；scripts/ci-news 的离线测试 72 项全部通过。脚本、测试和校验都没改。",
-      "parked": false
-    }
   }
 }
