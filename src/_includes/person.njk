@@ -81,4 +81,4 @@ bodyClass: page-person
 
 <script src="{{ "/assets/js/battle-lists.js" | url }}?v={{ site.build }}" defer></script>
 {% if identity.alts.length %}<script src="{{ "/assets/js/bio-alts.js" | url }}?v={{ site.build }}" defer></script>{% endif %}
-{% if art.hasToc or art.hasTabs %}<script src="{{ '/assets/js/article-ui.js' | url }}?v={{ site.build }}" defer></script>{% endif %}
+{% if art.hasToc or art.hasTabs or art.hasImages %}<script src="{{ '/assets/js/article-ui.js' | url }}?v={{ site.build }}" defer></script>{% endif %}

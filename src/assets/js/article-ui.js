@@ -1,5 +1,5 @@
-// 长文阅读增强：小分页（Tabs）交互、右侧目录（TOC）滚动高亮、锚点自动展开折叠／切换分页。
-// 无 JS 时小分页全部展开可读、折叠块原生可用、目录链接直接跳转。
+// 长文阅读增强：小分页（Tabs）交互、右侧目录（TOC）滚动高亮、锚点自动展开折叠／切换分页、正文图片点击放大。
+// 无 JS 时小分页全部展开可读、折叠块原生可用、目录链接直接跳转、图片照常显示。
 (function () {
   function initTabs() {
     document.querySelectorAll('[data-tabs]').forEach(group => {
@@ -218,8 +218,166 @@
     updateActive();
   }
 
+  function initImageLightbox() {
+    const imgs = [...document.querySelectorAll('.prose img')].filter(img => !img.closest('a'));
+    if (!imgs.length || typeof HTMLDialogElement === 'undefined') return;
+
+    const fullSrc = img => {
+      const raw = img.getAttribute('data-full-src') || img.currentSrc || img.src || '';
+      if (/^https:\/\/images\.ctfassets\.net\/.+\?/.test(raw)) return raw.split('?')[0];
+      return raw;
+    };
+
+    let dialog = null;
+    let stage = null;
+    let viewImg = null;
+    let counterEl = null;
+    let zoomBtn = null;
+    let prevBtn = null;
+    let nextBtn = null;
+    let currentIdx = -1;
+    let lastTrigger = null;
+
+    const setActualSize = on => {
+      if (!dialog || !zoomBtn) return;
+      dialog.classList.toggle('is-actual', on);
+      zoomBtn.textContent = on ? '适应窗口' : '1:1 原尺寸';
+      zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (stage) {
+        stage.scrollTop = 0;
+        stage.scrollLeft = 0;
+      }
+    };
+
+    const showIndex = idx => {
+      if (!imgs.length) return;
+      currentIdx = (idx + imgs.length) % imgs.length;
+      const target = imgs[currentIdx];
+      const src = fullSrc(target);
+      viewImg.src = src;
+      viewImg.alt = target.alt || '';
+      if (/^https?:\/\//i.test(src)) viewImg.referrerPolicy = 'no-referrer';
+      else viewImg.removeAttribute('referrerpolicy');
+      setActualSize(false);
+      if (counterEl) {
+        counterEl.textContent = imgs.length > 1 ? `${currentIdx + 1} / ${imgs.length}` : '';
+      }
+    };
+
+    const ensureDialog = () => {
+      if (dialog) return dialog;
+      dialog = document.createElement('dialog');
+      dialog.className = 'img-lightbox';
+      dialog.setAttribute('aria-label', '图片大图预览');
+      dialog.setAttribute('data-pagefind-ignore', '');
+
+      const bar = document.createElement('div');
+      bar.className = 'img-lightbox-bar';
+
+      counterEl = document.createElement('span');
+      counterEl.className = 'img-lightbox-count';
+      bar.appendChild(counterEl);
+
+      const actions = document.createElement('div');
+      actions.className = 'img-lightbox-actions';
+
+      if (imgs.length > 1) {
+        prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'img-lightbox-btn';
+        prevBtn.setAttribute('aria-label', '上一张图片');
+        prevBtn.textContent = '‹ 上一张';
+        prevBtn.addEventListener('click', () => showIndex(currentIdx - 1));
+        actions.appendChild(prevBtn);
+
+        nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'img-lightbox-btn';
+        nextBtn.setAttribute('aria-label', '下一张图片');
+        nextBtn.textContent = '下一张 ›';
+        nextBtn.addEventListener('click', () => showIndex(currentIdx + 1));
+        actions.appendChild(nextBtn);
+      }
+
+      zoomBtn = document.createElement('button');
+      zoomBtn.type = 'button';
+      zoomBtn.className = 'img-lightbox-btn';
+      zoomBtn.setAttribute('aria-pressed', 'false');
+      zoomBtn.textContent = '1:1 原尺寸';
+      zoomBtn.addEventListener('click', () => setActualSize(!dialog.classList.contains('is-actual')));
+      actions.appendChild(zoomBtn);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'img-lightbox-btn img-lightbox-close';
+      closeBtn.setAttribute('aria-label', '关闭大图');
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', () => dialog.close());
+      actions.appendChild(closeBtn);
+
+      bar.appendChild(actions);
+      dialog.appendChild(bar);
+
+      stage = document.createElement('div');
+      stage.className = 'img-lightbox-stage';
+      stage.addEventListener('click', e => {
+        if (e.target === stage) dialog.close();
+      });
+
+      viewImg = document.createElement('img');
+      viewImg.className = 'img-lightbox-img';
+      viewImg.alt = '';
+      viewImg.addEventListener('click', () => setActualSize(!dialog.classList.contains('is-actual')));
+      stage.appendChild(viewImg);
+      dialog.appendChild(stage);
+
+      dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener('keydown', e => {
+        if (imgs.length > 1 && e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showIndex(currentIdx - 1);
+        } else if (imgs.length > 1 && e.key === 'ArrowRight') {
+          e.preventDefault();
+          showIndex(currentIdx + 1);
+        }
+      });
+      dialog.addEventListener('close', () => {
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      });
+
+      document.body.appendChild(dialog);
+      return dialog;
+    };
+
+    const openAt = idx => {
+      lastTrigger = imgs[idx];
+      const dlg = ensureDialog();
+      showIndex(idx);
+      if (!dlg.open && typeof dlg.showModal === 'function') dlg.showModal();
+    };
+
+    imgs.forEach((img, idx) => {
+      img.classList.add('is-zoomable');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      const baseAlt = (img.alt || '').trim();
+      img.setAttribute('aria-label', baseAlt ? `${baseAlt}（点击放大查看）` : '点击放大查看图片');
+      img.title = '点击放大查看';
+      img.addEventListener('click', () => openAt(idx));
+      img.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openAt(idx);
+        }
+      });
+    });
+  }
+
   initTabs();
   initToc();
+  initImageLightbox();
 
   if (location.hash) revealTarget(decodeURIComponent(location.hash.slice(1)));
   window.addEventListener('hashchange', () => {

@@ -138,3 +138,9 @@ test('prepareArticle：大量 H2+H3 时自动收敛为只列 H2，短文不自�
   const forcedDepth3 = prepareArticle(md.render(many), { kind: 'news', tocDepth: 3 });
   assert.equal(forcedDepth3.toc.length, 40);
 });
+
+test('prepareArticle：检测正文是否含图片（hasImages）', () => {
+  const md = createMd();
+  assert.equal(prepareArticle(md.render('纯文字段落'), { kind: 'news' }).hasImages, false);
+  assert.equal(prepareArticle(md.render('![](../../assets/news/demo/1.png)'), { kind: 'news' }).hasImages, true);
+});

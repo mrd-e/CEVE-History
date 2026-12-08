@@ -41,4 +41,4 @@ bodyClass: page-news page-lore
     {% if next %}<a class="pager-next" href="{{ next.url | url }}" rel="next"><small>较早一篇</small>{{ next.data.title }}</a>{% else %}<span></span>{% endif %}
   </nav>
 </div>
-{% if art.hasToc or art.hasTabs %}<script src="{{ '/assets/js/article-ui.js' | url }}?v={{ site.build }}" defer></script>{% endif %}
+{% if art.hasToc or art.hasTabs or art.hasImages %}<script src="{{ '/assets/js/article-ui.js' | url }}?v={{ site.build }}" defer></script>{% endif %}

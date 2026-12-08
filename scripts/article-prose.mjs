@@ -294,11 +294,13 @@ export function prepareArticle(rawHtml, { kind = 'news', toc, tocDepth } = {}) {
   const autoEnabled = (textLen >= AUTO_MIN_CHARS && tocItems.length >= AUTO_MIN_ITEMS) || tocItems.length >= AUTO_MANY_ITEMS;
   const hasToc = tocItems.length >= 2 && (explicitToc !== undefined ? explicitToc : autoEnabled);
   const hasTabs = /<section\b[^>]*\bdata-tabs\b/.test(html);
+  const hasImages = /<img\b/i.test(html);
 
   return {
     html,
     toc: hasToc ? tocItems : [],
     hasToc,
     hasTabs,
+    hasImages,
   };
 }
