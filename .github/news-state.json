@@ -122,9 +122,11 @@
     "black-friday-deals",
     "military-campaigns-update"
   ],
-  "pending": [],
+  "pending": [
+    "patch-notes-version-24-02"
+  ],
   "patch": "patch-notes-version-24-02",
-  "observed": "6427d387940e7c1f6668c8c392883f355b7cdce5446e84cc72820b093a1cd582",
+  "observed": "41b69216688128e472ae0c3945a5cbe681d8683da5734e97ef9cb5c4c28160d3",
   "sections": {
     "patch-notes-version-24-02": {
       "intro": {
@@ -592,7 +594,7 @@
     }
   },
   "deploy": false,
-  "patchPublishedAt": "2026-12-08T13:23:04.480Z",
+  "patchPublishedAt": "2026-12-09T09:13:13.780Z",
   "lore": {
     "since": "2026-09-23",
     "seen": [
@@ -604,5 +606,18 @@
       "new-eden-news/scope-live-azdaja-redoubt-strike-destruction-aftermath-tetrimon-victorious-and-valkanir-out"
     ],
     "pending": []
+  },
+  "failures": {
+    "patch-notes-version-24-02": {
+      "queue": "news",
+      "attempts": 1,
+      "repairs": 1,
+      "fingerprint": "1dfa804b73f973981d6ada2abe7e918cb382d0e22c0bd547c19015d9f5f0e906",
+      "at": "2026-12-09T10:08:00Z",
+      "error": "translator check patch-notes-version-24-02-2026-12-08-1-cfe326a2 退出码 1：[{\"block\": \"b066\", \"code\": \"decision\", \"message\": \"原文含“Mining Sites”，译文未使用本篇用词“采矿地点”\"}, {\"block\": \"b042\", \"code\": \"name_english\", \"message\": \"译文保留了英文名 “Nexus”（可用写法：尼克苏斯）\"}]",
+      "cause": "这篇译稿的用词登记和译文对不上，翻译检查报了两处错，收录脚本本身没有问题。第一处：登记的“Mining Sites → 采矿地点”在 b066 里也匹配到了“ice-mining sites”，可这块译文写的是“冰矿开采地点”。第二处：商店名在 b042 原文里写作“Nexus FreeNet”，其他块写作“Nexus FreeNET”，大小写不同，所以 b042 保留的英文“Nexus”被当成没翻译的星座名尼克苏斯。",
+      "advice": "只改了这篇任务目录里的稿件和登记，用的是翻译框架自带的命令。b066 改成“冰矿采矿地点”，用上本篇统一的“采矿地点”。另外登记了一条不强制的用词说明：本篇单独出现的 Nexus 都是商店名 Nexus FreeNET 的一部分，保留英文，不是星座尼克苏斯；活动名 Winter Nexus 仍按“凛冬将至”检查，不受影响。复跑翻译检查已通过，剩 3 条只是提示；scripts/ci-news 的 72 项离线测试全部通过。",
+      "parked": false
+    }
   }
 }
