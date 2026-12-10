@@ -2669,7 +2669,8 @@
       "bonus": "附赠猎豹级、白嘴鸦级、狂徒级等晶核特醇涂装",
       "news": [
         "the-gallente-election-is-underway",
-        "gallente-election-more-action-and-rewards"
+        "gallente-election-more-action-and-rewards",
+        "save-on-plex-and-get-free-skins"
       ]
     },
     {
@@ -2683,7 +2684,10 @@
       "channel": "game",
       "discount": "1 个月 425（八五折）、3 个月 1,080（九折）、6 个月 1,995 PLEX（九五折）",
       "bonus": "附赠旅行者级、拉克希斯级联邦荣光涂装",
-      "news": "the-gallente-election-is-underway"
+      "news": [
+        "the-gallente-election-is-underway",
+        "up-to-15-off-omega-free-skins-in-nes"
+      ]
     },
     {
       "key": "2026-03-27-omega-15",
@@ -2695,7 +2699,8 @@
       "end": "2026-04-03",
       "channel": "web",
       "discount": "3、6、12 个月欧米伽八五折",
-      "bonus": "附赠 1–3 个历代航空母舰涂装箱"
+      "bonus": "附赠 1–3 个历代航空母舰涂装箱",
+      "news": "15-off-omega-historic-carrier-skin"
     },
     {
       "key": "2026-04-03-plex-20",
@@ -3409,6 +3414,7 @@
     "get-the-new-empire-skins-in-the-nes",
     "last-chance-to-get-on-the-monument",
     "paragon-offers-25-sequencing-discount",
+    "shape-the-future-in-style",
     "skill-boost-bundles-refreshed"
   ]
 }

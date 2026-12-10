@@ -111,7 +111,17 @@
     "monthly-economic-report-march-2026",
     "monthly-economic-report-november-2026",
     "winter-nexus-is-live-brave-the-storms",
-    "hud-update-built-with-you"
+    "hud-update-built-with-you",
+    "save-on-plex-and-get-free-skins",
+    "shape-the-future-in-style",
+    "up-to-15-off-omega-free-skins-in-nes",
+    "fanfest-guest-speaker-mark-crowther",
+    "15-off-omega-historic-carrier-skin",
+    "the-capsuleer-edda-latest-news",
+    "meet-your-eve-creator-awards-finalists",
+    "community-beat-for-13-march",
+    "eve-fanfest-2026-all-activities-announced",
+    "eve-evolved-sharper-skies"
   ],
   "feed": [
     "patch-notes-version-24-02",
@@ -597,7 +607,7 @@
       }
     }
   },
-  "deploy": false,
+  "deploy": true,
   "patchPublishedAt": "2026-12-10T11:37:57.811Z",
   "lore": {
     "since": "2026-09-23",

@@ -1,0 +1,166 @@
+{
+  "id": 611896909,
+  "name": "TILLKing",
+  "birthday": "2007-12-17T22:10:00Z",
+  "corporation_id": 98776981,
+  "affiliation": {
+    "corporation_id": 98776981,
+    "alliance_id": 99009163,
+    "left_at": null
+  },
+  "history": [
+    {
+      "corporation_id": 1000168,
+      "start": "2007-12-17T22:10:00Z",
+      "end": "2017-09-14T11:35:00Z"
+    },
+    {
+      "corporation_id": 98521310,
+      "start": "2017-09-14T11:35:00Z",
+      "end": "2017-10-31T06:01:00Z"
+    },
+    {
+      "corporation_id": 1000107,
+      "start": "2017-10-31T06:01:00Z",
+      "end": "2024-06-11T11:41:00Z"
+    },
+    {
+      "corporation_id": 98474063,
+      "start": "2024-06-11T11:41:00Z",
+      "end": "2024-06-30T03:56:00Z"
+    },
+    {
+      "corporation_id": 1000168,
+      "start": "2024-06-30T03:56:00Z",
+      "end": "2024-06-30T04:07:00Z"
+    },
+    {
+      "corporation_id": 98776972,
+      "start": "2024-06-30T04:07:00Z",
+      "end": "2024-06-30T04:11:00Z"
+    },
+    {
+      "corporation_id": 1000168,
+      "start": "2024-06-30T04:11:00Z",
+      "end": "2024-06-30T05:10:00Z"
+    },
+    {
+      "corporation_id": 98776981,
+      "start": "2024-06-30T05:10:00Z",
+      "end": null
+    }
+  ],
+  "fetched_at": "2026-12-10",
+  "person": {
+    "cn_name": "亚瑟",
+    "aliases": [],
+    "epithet": "福利砍到见底，储备留到散伙。",
+    "tags": [
+      "00区",
+      "D.C",
+      "CEO",
+      "江湖恩怨"
+    ],
+    "alignment": {
+      "code": "LE",
+      "note": "税要照交，人走便拉黑，储备粮先别动。"
+    },
+    "radar": {
+      "version": 1,
+      "reviewedAt": "2026-12-10T14:17:10Z",
+      "verdict": "出勤算得清，福利省得下，偏偏没算到总监会带人走。",
+      "axes": {
+        "shenren": {
+          "tier": "C",
+          "reason": "退团争执中收紧权限、点名拉黑，属军团内讧与口水，未达到严重出格档。",
+          "sources": [
+            {
+              "label": "星灵军团与角色资料",
+              "url": "https://evewho.com/character/611896909"
+            }
+          ]
+        },
+        "combat": {
+          "tier": "C",
+          "reason": "TILLKing有持续常规舰队实战与战列、拦截协同，Austin Arthur另有小规模单杀积累。",
+          "sources": [
+            {
+              "label": "星灵军团与角色资料",
+              "url": "https://evewho.com/character/611896909"
+            }
+          ]
+        },
+        "command": {
+          "tier": "D",
+          "reason": "现有两号统计未有FC资质标注或实战带队依据，按普通随队协同。",
+          "sources": [
+            {
+              "label": "星灵军团与角色资料",
+              "url": "https://evewho.com/character/611896909"
+            }
+          ]
+        },
+        "charisma": {
+          "tier": "D",
+          "reason": "能经营熟人军团，但福利争议使总监带伙伴离开；仍有老管理基本盘，不以一次决裂直接评E。",
+          "sources": [
+            {
+              "label": "星灵军团与角色资料",
+              "url": "https://evewho.com/character/611896909"
+            }
+          ]
+        },
+        "politics": {
+          "tier": "D",
+          "reason": "实际经营星灵，却因福利与账务分歧流失活跃核心并靠拉黑收场，按治理失当破除CEO保底；无军团最终解散结论。",
+          "sources": [
+            {
+              "label": "星灵军团与角色资料",
+              "url": "https://evewho.com/character/611896909"
+            }
+          ]
+        },
+        "wealth": {
+          "tier": "C",
+          "reason": "历史快照为五十人以上军团CEO，取C保底；军团税款、储备与口头称私人有钱不折算成个人巨富。",
+          "sources": [
+            {
+              "label": "星灵军团与角色资料",
+              "url": "https://evewho.com/character/611896909"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "identity": {
+    "version": 1,
+    "alts": [
+      {
+        "id": 96706196,
+        "name": "Austin Arthur",
+        "basis": "与TILLKing同为亚瑟♦CEO，聊天署名将亚瑟分别对应两号，Skeleton Party与星灵任职路径吻合。",
+        "sources": [
+          "materials-austin-arthur.json#identity"
+        ],
+        "zkb": {
+          "kills": 126,
+          "lost": 40,
+          "isk_destroyed": 3378291353,
+          "last_active": "2026-08",
+          "as_of": "2026-12-10",
+          "fc": null
+        }
+      }
+    ],
+    "accounts": {},
+    "zkb": {
+      "kills": 944,
+      "lost": 65,
+      "isk_destroyed": 2396302284507,
+      "last_active": "2026-09",
+      "as_of": "2026-12-10",
+      "fc": null
+    }
+  }
+}
