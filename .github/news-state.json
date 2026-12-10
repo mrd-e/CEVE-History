@@ -113,16 +113,18 @@
     "winter-nexus-is-live-brave-the-storms"
   ],
   "feed": [
+    "hud-update-built-with-you",
     "patch-notes-version-24-02",
     "winter-nexus-is-live-brave-the-storms",
     "monthly-economic-report-november-2026",
     "2-for-1-mastery-packs-in-the-nes",
     "community-beat-for-4-december",
     "winter-nexus-returns-on-8-december",
-    "black-friday-deals",
-    "military-campaigns-update"
+    "black-friday-deals"
   ],
-  "pending": [],
+  "pending": [
+    "hud-update-built-with-you"
+  ],
   "patch": "patch-notes-version-24-02",
   "observed": "41b69216688128e472ae0c3945a5cbe681d8683da5734e97ef9cb5c4c28160d3",
   "sections": {
@@ -604,5 +606,6 @@
       "new-eden-news/scope-live-azdaja-redoubt-strike-destruction-aftermath-tetrimon-victorious-and-valkanir-out"
     ],
     "pending": []
-  }
+  },
+  "modelRetryAfter": "2026-12-10T13:30:00Z"
 }
