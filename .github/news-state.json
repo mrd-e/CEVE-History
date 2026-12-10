@@ -110,11 +110,12 @@
     "save-20-on-plex-free-guristas-skins",
     "monthly-economic-report-march-2026",
     "monthly-economic-report-november-2026",
-    "winter-nexus-is-live-brave-the-storms"
+    "winter-nexus-is-live-brave-the-storms",
+    "hud-update-built-with-you"
   ],
   "feed": [
-    "hud-update-built-with-you",
     "patch-notes-version-24-02",
+    "hud-update-built-with-you",
     "winter-nexus-is-live-brave-the-storms",
     "monthly-economic-report-november-2026",
     "2-for-1-mastery-packs-in-the-nes",
@@ -122,15 +123,18 @@
     "winter-nexus-returns-on-8-december",
     "black-friday-deals"
   ],
-  "pending": [
-    "hud-update-built-with-you"
-  ],
+  "pending": [],
   "patch": "patch-notes-version-24-02",
-  "observed": "41b69216688128e472ae0c3945a5cbe681d8683da5734e97ef9cb5c4c28160d3",
+  "observed": "8040e704514b607de3d3eba6f0ee9cf03d78312e08e2f8ef167c5dbc04cfdfd0",
   "sections": {
     "patch-notes-version-24-02": {
       "intro": {
-        "source": "c7cad22198c3b87d80a4ea7cb9a887e146e8aadade5aa7aff6c763ba8d39aa8f",
+        "source": "18d770b9fb612cc4c0855ad9f5f028d23036844ac7ae38460f08e53d725970e8",
+        "zh": null,
+        "official": false
+      },
+      "2026-12-10.1": {
+        "source": "134df982c782aa7708b6ef7eb1eb5f5a0494b6c50e7ecbcca098aab07042895f",
         "zh": null,
         "official": false
       },
@@ -594,7 +598,7 @@
     }
   },
   "deploy": false,
-  "patchPublishedAt": "2026-12-09T09:13:13.780Z",
+  "patchPublishedAt": "2026-12-10T11:37:57.811Z",
   "lore": {
     "since": "2026-09-23",
     "seen": [
@@ -606,6 +610,5 @@
       "new-eden-news/scope-live-azdaja-redoubt-strike-destruction-aftermath-tetrimon-victorious-and-valkanir-out"
     ],
     "pending": []
-  },
-  "modelRetryAfter": "2026-12-10T13:30:00Z"
+  }
 }
