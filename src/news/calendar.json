@@ -3406,7 +3406,10 @@
       "channel": "web",
       "discount": "两款礼包售价较内容物总价值优惠超过30%；每款每账号限购一次",
       "bonus": "驱逐舰礼包：一个月欧米伽、64.8 万技能点、一个天才型大脑加速器及四款霜寒追猎者涂装；战列巡洋舰礼包：500 伊甸币、多人物技能训练、一个技能提取器及四款霜寒追猎者涂装",
-      "news": "winter-nexus-is-live-brave-the-storms"
+      "news": [
+        "winter-nexus-is-live-brave-the-storms",
+        "winter-nexus-dont-miss-the-big-sp-haul"
+      ]
     }
   ],
   "skip": [
