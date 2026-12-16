@@ -138,16 +138,21 @@
   ],
   "pending": [],
   "patch": "patch-notes-version-24-02",
-  "observed": "f15ffe6f75ef5ffc3b3e68ef60d42099cba5d0b91a196a03f8174832d8928598",
+  "observed": "a3b6b41a59ce150ce5eae824d81f93cd452b2fff97536a6bb8ba987e015b5e3a",
   "sections": {
     "patch-notes-version-24-02": {
       "intro": {
-        "source": "cfb6717e11512e4eee10daa670cb5e6d19c36b9b159ccf8ab3ad41ea01db59f9",
+        "source": "0d8962c3dc8e980c0b616710397e771424d7381a889656bb5de6cf272a3733b0",
+        "zh": null,
+        "official": false
+      },
+      "2026-12-16.1": {
+        "source": "0235900539245265f297fbe17cfecbec59ff2eed0c9ce87ca713c802cc4653a9",
         "zh": null,
         "official": false
       },
       "2026-12-11.1": {
-        "source": "80a55c87e264171c232ad32afbb328c1ca578e998970f5f6afeec73671362000",
+        "source": "3236b430a25847ca9d7d6b6486b3383478372228aa6eca002b66a652de09255d",
         "zh": null,
         "official": false
       },
@@ -616,7 +621,7 @@
     }
   },
   "deploy": false,
-  "patchPublishedAt": "2026-12-11T11:07:30.842Z",
+  "patchPublishedAt": "2026-12-16T11:00:35.695Z",
   "lore": {
     "since": "2026-09-23",
     "seen": [
