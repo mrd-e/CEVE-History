@@ -124,30 +124,36 @@
     "eve-evolved-sharper-skies",
     "important-eve-online-security-update-11-december-2026",
     "yoiul-star-skins-return-to-the-nes",
-    "winter-nexus-dont-miss-the-big-sp-haul"
+    "winter-nexus-dont-miss-the-big-sp-haul",
+    "get-free-omega-with-mct-2026"
   ],
   "feed": [
+    "patch-notes-version-24-02",
+    "get-free-omega-with-mct-2026",
     "winter-nexus-dont-miss-the-big-sp-haul",
     "yoiul-star-skins-return-to-the-nes",
     "important-eve-online-security-update-11-december-2026",
-    "patch-notes-version-24-02",
     "hud-update-built-with-you",
     "winter-nexus-is-live-brave-the-storms",
-    "monthly-economic-report-november-2026",
-    "2-for-1-mastery-packs-in-the-nes"
+    "monthly-economic-report-november-2026"
   ],
   "pending": [],
   "patch": "patch-notes-version-24-02",
-  "observed": "a3b6b41a59ce150ce5eae824d81f93cd452b2fff97536a6bb8ba987e015b5e3a",
+  "observed": "4c0f07229f7e35df6b1d8de4ca774383d55eaf6da609718a0db07487bf99f717",
   "sections": {
     "patch-notes-version-24-02": {
       "intro": {
-        "source": "0d8962c3dc8e980c0b616710397e771424d7381a889656bb5de6cf272a3733b0",
+        "source": "ccf355218cdd55298d2dd44351211aa5e4179e6dc6731271449e2ecc412ed381",
+        "zh": null,
+        "official": false
+      },
+      "2026-12-17.1": {
+        "source": "23baf65982cdf1615c885b7832bcf52869a581985094f9f95112be528a97698d",
         "zh": null,
         "official": false
       },
       "2026-12-16.1": {
-        "source": "0235900539245265f297fbe17cfecbec59ff2eed0c9ce87ca713c802cc4653a9",
+        "source": "0bca0aaf55b0017ede56e7a8e8305370cdbee4d6fe1157aea55271d0d7894ea0",
         "zh": null,
         "official": false
       },
@@ -621,7 +627,7 @@
     }
   },
   "deploy": false,
-  "patchPublishedAt": "2026-12-16T11:00:35.695Z",
+  "patchPublishedAt": "2026-12-17T11:04:34.803Z",
   "lore": {
     "since": "2026-09-23",
     "seen": [

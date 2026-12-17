@@ -3410,6 +3410,18 @@
         "winter-nexus-is-live-brave-the-storms",
         "winter-nexus-dont-miss-the-big-sp-haul"
       ]
+    },
+    {
+      "key": "2026-12-17-mct-free-omega",
+      "name": "凛冬将至：多人物技能训练送欧米伽",
+      "nameEn": "Get Free Omega with MCT",
+      "deal": "mct-cash",
+      "start": "2026-12-17T11:00",
+      "end": "2026-12-24T23:59",
+      "channel": "web",
+      "discount": "较分开购买同等多人物技能训练与欧米伽最多节省 49%",
+      "bonus": "3、6、12 个月多人物技能训练礼包按常规价（24、42、72 美元）出售，分别附赠 1、2、4 个月欧米伽；可重复购买",
+      "news": "get-free-omega-with-mct-2026"
     }
   ],
   "skip": [
