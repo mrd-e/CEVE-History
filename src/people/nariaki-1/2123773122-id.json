@@ -1,0 +1,217 @@
+{
+  "id": 2123773122,
+  "name": "Nariaki-1",
+  "birthday": "2025-09-18T09:38:34Z",
+  "corporation_id": 98838901,
+  "affiliation": {
+    "corporation_id": 98838901,
+    "alliance_id": 99003581,
+    "left_at": null
+  },
+  "history": [
+    {
+      "corporation_id": 1000044,
+      "start": "2025-09-18T09:39:00Z",
+      "end": "2025-10-02T12:13:00Z"
+    },
+    {
+      "corporation_id": 98781629,
+      "start": "2025-10-02T12:13:00Z",
+      "end": "2025-10-26T12:16:00Z"
+    },
+    {
+      "corporation_id": 98816489,
+      "start": "2025-10-26T12:16:00Z",
+      "end": "2025-10-26T16:30:00Z"
+    },
+    {
+      "corporation_id": 1000044,
+      "start": "2025-10-26T16:30:00Z",
+      "end": "2025-10-26T16:45:00Z"
+    },
+    {
+      "corporation_id": 98816517,
+      "start": "2025-10-26T16:45:00Z",
+      "end": "2025-11-15T12:56:00Z"
+    },
+    {
+      "corporation_id": 1000044,
+      "start": "2025-11-15T12:56:00Z",
+      "end": "2025-11-15T13:02:00Z"
+    },
+    {
+      "corporation_id": 98731219,
+      "start": "2025-11-15T13:02:00Z",
+      "end": "2025-12-26T07:06:00Z"
+    },
+    {
+      "corporation_id": 98785751,
+      "start": "2025-12-26T07:06:00Z",
+      "end": "2026-01-02T08:14:00Z"
+    },
+    {
+      "corporation_id": 98731219,
+      "start": "2026-01-02T08:14:00Z",
+      "end": "2026-02-18T16:46:00Z"
+    },
+    {
+      "corporation_id": 1000044,
+      "start": "2026-02-18T16:46:00Z",
+      "end": "2026-02-18T16:46:00Z"
+    },
+    {
+      "corporation_id": 98632030,
+      "start": "2026-02-18T16:46:00Z",
+      "end": "2026-07-09T11:00:00Z"
+    },
+    {
+      "corporation_id": 1000044,
+      "start": "2026-07-09T11:00:00Z",
+      "end": "2026-07-09T11:00:00Z"
+    },
+    {
+      "corporation_id": 98613748,
+      "start": "2026-07-09T11:00:00Z",
+      "end": "2026-07-15T12:34:00Z"
+    },
+    {
+      "corporation_id": 1000044,
+      "start": "2026-07-15T12:34:00Z",
+      "end": "2026-07-15T12:36:00Z"
+    },
+    {
+      "corporation_id": 98838901,
+      "start": "2026-07-15T12:36:00Z",
+      "end": null
+    }
+  ],
+  "fetched_at": "2026-12-17",
+  "person": {
+    "cn_name": "奈里明",
+    "aliases": [
+      "牢奈"
+    ],
+    "epithet": "替人扛旗建新团，进盟先把总监群吵封。",
+    "tags": [
+      "00区",
+      "FRT",
+      "CEO",
+      "新人教官",
+      "江湖恩怨"
+    ],
+    "radar": {
+      "version": 1,
+      "reviewedAt": "2026-12-17T08:40:00Z",
+      "verdict": "带新耐心、做皮肤贴本，却在半个月团长任内把全盟语音吵成黑暗森林后退坑。",
+      "axes": {
+        "shenren": {
+          "tier": "C",
+          "reason": "刚带新团入 FRT 便在联盟总监群与老东家连吵两天，吵到全盟隐藏跨团语音并禁言总监群；属鲜明口角风波，未越过公序良俗底线，评 C。",
+          "sources": [
+            {
+              "label": "社区投稿 Issue #7",
+              "url": "https://github.com/mrd-e/CEVE-History/issues/7"
+            }
+          ]
+        },
+        "combat": {
+          "tier": "D",
+          "reason": "主号 Nariaki-1 累计参与击杀 293 次、涉值约 177.5B，单杀 0，主要开戴默斯级、渎圣级、死亡漩涡级等跟队参加阿希尔、艾蒂斯等大战，小号无击杀，属普通随队作战，评 D。",
+          "sources": [
+            {
+              "label": "Nariaki-1 zKillboard",
+              "url": "https://zkillboard.com/character/2123773122/"
+            }
+          ]
+        },
+        "command": {
+          "tier": "C",
+          "reason": "无 zKB FC 标签与 Monitor 大战指挥记录，但在红领鲸长期担任新人教官手把手带出多名学员，并承担过基层带新协调，按教官与小队协调锚点评 C。",
+          "sources": [
+            {
+              "label": "社区投稿 Issue #7",
+              "url": "https://github.com/mrd-e/CEVE-History/issues/7"
+            },
+            {
+              "label": "Nariaki-1 zKillboard",
+              "url": "https://zkillboard.com/character/2123773122/"
+            }
+          ]
+        },
+        "charisma": {
+          "tier": "C",
+          "reason": "凭借全天候带新口碑与低价定制皮肤攒下稳定学员与熟客，建团时能从各方摇人凑齐入盟人数并拉来客户启动资金，具备小圈层骨干号召力，评 C。",
+          "sources": [
+            {
+              "label": "社区投稿 Issue #7",
+              "url": "https://github.com/mrd-e/CEVE-History/issues/7"
+            }
+          ]
+        },
+        "politics": {
+          "tier": "B",
+          "reason": "以小号创建 Deep Stone Crypt 并任首位 CEO，完成拉启动投资、外交联络与带团入 FRT；虽因内外施压半月便退坑，但军团未散且稳留联盟，按实际履职军团 CEO 保底评 B。",
+          "sources": [
+            {
+              "label": "Deep Stone Crypt ESI",
+              "url": "https://esi.evetech.net/latest/corporations/98838901/"
+            },
+            {
+              "label": "社区投稿 Issue #7",
+              "url": "https://github.com/mrd-e/CEVE-History/issues/7"
+            }
+          ]
+        },
+        "wealth": {
+          "tier": "C",
+          "reason": "作为现百余人规模军团的创始 CEO（满五十人军团 CEO 保底 C），叠加接单经营定制皮肤涂装，无旗舰或大规模多开消费记录，综合评 C。",
+          "sources": [
+            {
+              "label": "Deep Stone Crypt ESI",
+              "url": "https://esi.evetech.net/latest/corporations/98838901/"
+            },
+            {
+              "label": "社区投稿 Issue #7",
+              "url": "https://github.com/mrd-e/CEVE-History/issues/7"
+            }
+          ]
+        }
+      }
+    },
+    "alignment": {
+      "code": "NG",
+      "note": "耐心带新、低价做皮肤，扛下分团大旗却在总监群连吵两天后卸载退坑。"
+    }
+  },
+  "identity": {
+    "version": 1,
+    "alts": [
+      {
+        "id": 2124025283,
+        "name": "Nariaki-2",
+        "basis": "同词根加数字命名，曾与主号同在 Incalculate [I.CL] 与 Deep Stone Crypt [DSC.B]，ESI 显示其为 Deep Stone Crypt 创建者",
+        "sources": [
+          "materials-nariaki-1.json#身份与收录依据",
+          "https://esi.evetech.net/latest/corporations/98838901/"
+        ],
+        "zkb": {
+          "kills": 0,
+          "lost": 0,
+          "isk_destroyed": 0,
+          "last_active": "",
+          "as_of": "2026-12-17",
+          "fc": null
+        }
+      }
+    ],
+    "accounts": {},
+    "zkb": {
+      "kills": 293,
+      "lost": 63,
+      "isk_destroyed": 177465332897,
+      "last_active": "2026-11",
+      "as_of": "2026-12-17",
+      "fc": null
+    }
+  }
+}

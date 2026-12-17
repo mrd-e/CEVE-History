@@ -1,0 +1,56 @@
+{
+  "corp": {
+    "id": 98838901,
+    "cn_name": "深岩墓室",
+    "epithet": "八天登堂入室的新锐劲旅，光影后裔横扫零安星海",
+    "style": "nebula"
+  },
+  "esi": {
+    "name": "Deep Stone Crypt",
+    "ticker": "DSC.B",
+    "member_count": 134,
+    "ceo": {
+      "id": 2114997570,
+      "name": "Kaleva Endashi"
+    },
+    "alliance": {
+      "id": 99003581,
+      "name": "Fraternity.",
+      "ticker": "FRT"
+    },
+    "date_founded": "2026-07-13",
+    "open_recruiting": true,
+    "invite_only": false,
+    "qq": "1064024123",
+    "as_of": "2026-12-17"
+  },
+  "zkb": {
+    "kills": 4629,
+    "lost": 1477,
+    "isk_destroyed": 4630407910232,
+    "rank": 4968,
+    "rank_recent": 119,
+    "zones": {
+      "high": 35,
+      "low": 305,
+      "null": 5523,
+      "wh": 27,
+      "pochven": 142
+    },
+    "zones_recent": {
+      "high": 33,
+      "low": 274,
+      "null": 3792,
+      "wh": 23,
+      "pochven": 20
+    },
+    "last_active": "2026-12",
+    "as_of": "2026-12-17"
+  },
+  "pilots": {
+    "year": 2026,
+    "peak": 10,
+    "month": "2026-10",
+    "as_of": "2026-12-17"
+  }
+}

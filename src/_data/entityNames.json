@@ -284,6 +284,9 @@
     "98073929": {
       "name": "IR0N."
     },
+    "98074672": {
+      "name": "Alcantara Inc."
+    },
     "98074958": {
       "name": "Wheel of Dragon"
     },
@@ -3805,6 +3808,9 @@
     "98720654": {
       "name": "404. Corporation"
     },
+    "98723341": {
+      "name": "jump trauma team"
+    },
     "98723369": {
       "name": "Void of Eden.",
       "ticker": "M0LOK",
@@ -4735,6 +4741,9 @@
     "98781315": {
       "name": "Bubble Guns"
     },
+    "98781629": {
+      "name": "Tender Beef Five Parties"
+    },
     "98781697": {
       "name": "The Dawn Goddess Befalls"
     },
@@ -4804,6 +4813,9 @@
     },
     "98785549": {
       "name": "Deathless Tech Development Laboratory"
+    },
+    "98785751": {
+      "name": "GangueHill Transport Corps"
     },
     "98785790": {
       "name": "Yan Army"
@@ -5229,6 +5241,12 @@
     "98816158": {
       "name": "Wreckyard 9"
     },
+    "98816489": {
+      "name": "Process The Terminate"
+    },
+    "98816517": {
+      "name": "Incalculate"
+    },
     "98816796": {
       "name": "Syndicate Protectorate",
       "ticker": "S.PRT"
@@ -5412,7 +5430,8 @@
     },
     "98838901": {
       "name": "Deep Stone Crypt",
-      "ticker": "DSC.B"
+      "ticker": "DSC.B",
+      "chinese": true
     },
     "98839215": {
       "name": "TianGong Custodes",
@@ -5469,6 +5488,9 @@
       "name": "Cathead Horde",
       "chinese": true
     },
+    "98843895": {
+      "name": "DarkSide Night Bank Corporation"
+    },
     "98845569": {
       "name": "Legion of the Broken Crown"
     },
@@ -5511,6 +5533,10 @@
       "name": "Boreal Night Watch",
       "ticker": "BNW.",
       "chinese": true
+    },
+    "98850466": {
+      "name": "ArmyAnt",
+      "ticker": "TNAY"
     },
     "103902833": {
       "name": "Omen Incorporated"
@@ -6305,6 +6331,9 @@
     },
     "1250937700": {
       "name": "The Fashion Rabbit.CN"
+    },
+    "1254691423": {
+      "name": "Russian SOBR"
     },
     "1256551631": {
       "name": "Space Bullies"
@@ -10405,6 +10434,10 @@
       "name": "Seahorse Riders",
       "ticker": "RIDER"
     },
+    "99014737": {
+      "name": "Cat Mom",
+      "ticker": "MAMA"
+    },
     "99014738": {
       "name": "The Black Shores",
       "ticker": "BLKSH"
@@ -10713,6 +10746,10 @@
       "name": "Ratel Tribe Alliance",
       "ticker": "RATEL"
     },
+    "99015350": {
+      "name": "The Meridian",
+      "ticker": "MRDN"
+    },
     "99015356": {
       "name": "Khanid Aerospace",
       "ticker": "A3SPA"
@@ -10736,6 +10773,14 @@
     "99015389": {
       "name": "V0ID H0UNDS",
       "ticker": "D0G5"
+    },
+    "99015418": {
+      "name": "Tethys Holding Alliance",
+      "ticker": "THA"
+    },
+    "99015461": {
+      "name": "Non Player Characters",
+      "ticker": "NPC"
     },
     "131511956": {
       "name": "Tactical Narcotics Team",

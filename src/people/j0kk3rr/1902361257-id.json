@@ -2,10 +2,10 @@
   "id": 1902361257,
   "name": "j0kk3rr",
   "birthday": "2009-03-26T16:59:00Z",
-  "corporation_id": 98185110,
+  "corporation_id": 98850466,
   "affiliation": {
-    "corporation_id": 98185110,
-    "alliance_id": 99003581,
+    "corporation_id": 98850466,
+    "alliance_id": 498125261,
     "left_at": null
   },
   "history": [
@@ -432,81 +432,20 @@
     {
       "corporation_id": 98185110,
       "start": "2023-09-20T18:28:00Z",
+      "end": "2026-12-09T02:05:00Z"
+    },
+    {
+      "corporation_id": 1000044,
+      "start": "2026-12-09T02:05:00Z",
+      "end": "2026-12-09T02:05:00Z"
+    },
+    {
+      "corporation_id": 98850466,
+      "start": "2026-12-09T02:05:00Z",
       "end": null
     }
   ],
-  "fetched_at": "2026-10-12",
-  "identity": {
-    "version": 1,
-    "accounts": {
-      "tieba": [
-        {
-          "uid": "1651808874",
-          "name": "TNND-阿龙",
-          "sources": [
-            "materials-j0kk3rr.json"
-          ]
-        }
-      ]
-    },
-    "alts": [
-      {
-        "id": 2114746197,
-        "name": "xx ooxxoo",
-        "basis": "ESI：2018-12-04 建号；与 j0kk3rr 共有军团：Dragonborn of New Eden、Misty rain residence of magic、Setcreasea Pallida Corporation、Fuxi Legion",
-        "sources": [
-          "materials-j0kk3rr.json",
-          "https://evewho.com/character/2114746197"
-        ],
-        "zkb": {
-          "kills": 567,
-          "lost": 69,
-          "isk_destroyed": 317510339057,
-          "last_active": "2026-10",
-          "as_of": "2026-11-09"
-        }
-      },
-      {
-        "id": 2114888427,
-        "name": "XX oxoxo",
-        "basis": "ESI：2019-01-22 建号；与 j0kk3rr 共有军团：Dragonborn of New Eden、Setcreasea Pallida Corporation、Snow Moon City、Fuxi Legion",
-        "sources": [
-          "materials-j0kk3rr.json",
-          "https://evewho.com/character/2114888427"
-        ],
-        "zkb": {
-          "kills": 158,
-          "lost": 28,
-          "isk_destroyed": 41628994028,
-          "last_active": "2026-10",
-          "as_of": "2026-11-09"
-        }
-      },
-      {
-        "id": 2113467022,
-        "name": "Layaka Isayeki",
-        "basis": "ESI：2017-11-23 建号；与 j0kk3rr 共有军团：Thunders Claw Fleet、Thunder Mercenary Army、Fuxi Legion",
-        "sources": [
-          "materials-j0kk3rr.json",
-          "https://evewho.com/character/2113467022"
-        ],
-        "zkb": {
-          "kills": 363,
-          "lost": 25,
-          "isk_destroyed": 666295865429,
-          "last_active": "2026-10",
-          "as_of": "2026-11-09"
-        }
-      }
-    ],
-    "zkb": {
-      "kills": 5339,
-      "lost": 459,
-      "isk_destroyed": 3108450589147,
-      "last_active": "2026-10",
-      "as_of": "2026-10-23"
-    }
-  },
+  "fetched_at": "2026-12-17",
   "person": {
     "cn_name": "阿龙",
     "aliases": [
@@ -515,7 +454,8 @@
     "epithet": "招指挥先报福利，喊冲之前先讲报销。",
     "tags": [
       "00区",
-      "FRT",
+      "TEST",
+      "CEO",
       "FC",
       "军团管理"
     ],
@@ -597,6 +537,77 @@
     "alignment": {
       "code": "LG",
       "note": "简介把FC月卡和补损写得明白，人手不够自己顶麦带队，还替团员护送缴获货舰。"
+    }
+  },
+  "identity": {
+    "version": 1,
+    "accounts": {
+      "tieba": [
+        {
+          "uid": "1651808874",
+          "name": "TNND-阿龙",
+          "sources": [
+            "materials-j0kk3rr.json"
+          ]
+        }
+      ]
+    },
+    "alts": [
+      {
+        "id": 2114746197,
+        "name": "xx ooxxoo",
+        "basis": "ESI：2018-12-04 建号；与 j0kk3rr 共有军团：Dragonborn of New Eden、Misty rain residence of magic、Setcreasea Pallida Corporation、Fuxi Legion",
+        "sources": [
+          "materials-j0kk3rr.json",
+          "https://evewho.com/character/2114746197"
+        ],
+        "zkb": {
+          "kills": 567,
+          "lost": 69,
+          "isk_destroyed": 317510339057,
+          "last_active": "2026-10",
+          "as_of": "2026-11-09"
+        }
+      },
+      {
+        "id": 2114888427,
+        "name": "XX oxoxo",
+        "basis": "ESI：2019-01-22 建号；与 j0kk3rr 共有军团：Dragonborn of New Eden、Setcreasea Pallida Corporation、Snow Moon City、Fuxi Legion",
+        "sources": [
+          "materials-j0kk3rr.json",
+          "https://evewho.com/character/2114888427"
+        ],
+        "zkb": {
+          "kills": 158,
+          "lost": 28,
+          "isk_destroyed": 41628994028,
+          "last_active": "2026-10",
+          "as_of": "2026-11-09"
+        }
+      },
+      {
+        "id": 2113467022,
+        "name": "Layaka Isayeki",
+        "basis": "ESI：2017-11-23 建号；与 j0kk3rr 共有军团：Thunders Claw Fleet、Thunder Mercenary Army、Fuxi Legion",
+        "sources": [
+          "materials-j0kk3rr.json",
+          "https://evewho.com/character/2113467022"
+        ],
+        "zkb": {
+          "kills": 363,
+          "lost": 25,
+          "isk_destroyed": 666295865429,
+          "last_active": "2026-10",
+          "as_of": "2026-11-09"
+        }
+      }
+    ],
+    "zkb": {
+      "kills": 5339,
+      "lost": 459,
+      "isk_destroyed": 3108450589147,
+      "last_active": "2026-10",
+      "as_of": "2026-10-23"
     }
   }
 }
