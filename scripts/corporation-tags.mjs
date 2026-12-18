@@ -24,9 +24,9 @@ export const majorAllianceIds = new Set([
   99005338, // Pandemic Horde
 ]);
 
-// 已出售角色的当前归属属于买家，不能作为原人物的组织标签。
+// 已交给他人使用的角色，不能作为原人物的组织标签。
 export const soldCharacterIds = new Set([
-  2120656041, // 黑鸦 Scorpio D，2025-12 出售
+  2120656041, // 黑鸦 Scorpio D，2025-12 交朋友使用
   2119864581, // 兄贵 Aniki Z，2026-10 随矿队账号出售
 ]);
 

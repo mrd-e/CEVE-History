@@ -2,9 +2,9 @@
   "id": 2122750675,
   "name": "Khezu knight",
   "birthday": "2024-09-28T11:25:40Z",
-  "corporation_id": 98715582,
+  "corporation_id": 98598483,
   "affiliation": {
-    "corporation_id": 98715582,
+    "corporation_id": 98598483,
     "alliance_id": 1900696668,
     "left_at": null
   },
@@ -27,10 +27,20 @@
     {
       "corporation_id": 98715582,
       "start": "2025-05-13T06:06:00Z",
+      "end": "2026-12-15T12:24:00Z"
+    },
+    {
+      "corporation_id": 1000167,
+      "start": "2026-12-15T12:24:00Z",
+      "end": "2026-12-15T15:41:00Z"
+    },
+    {
+      "corporation_id": 98598483,
+      "start": "2026-12-15T15:41:00Z",
       "end": null
     }
   ],
-  "fetched_at": "2026-10-08",
+  "fetched_at": "2026-12-18",
   "identity": {
     "version": 1,
     "alts": [],

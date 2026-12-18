@@ -28,10 +28,12 @@ test('小联盟和无联盟均不挂组织标签', () => {
   }
 });
 
-test('已出售角色不沿用买家当前主要联盟标签', () => {
-  const sold = { ...character, id: 2120656041 };
-  assert.deepEqual(check([], sold), []);
-  assert.ok(check(['FRT'], sold).length);
+test('交朋友或出售的角色不沿用接手人的当前主要联盟标签', () => {
+  for (const id of [2120656041, 2119864581]) {
+    const transferred = { ...character, id };
+    assert.deepEqual(check([], transferred), []);
+    assert.ok(check(['FRT'], transferred).length);
+  }
 });
 
 test('退团、NPC 和不匹配的历史军团不能产生当前联盟标签', () => {

@@ -2,27 +2,23 @@
   "corp": {
     "id": 98715582,
     "cn_name": "帝皇之镰",
-    "epithet": "INIT 旗下最骁勇的东方精锐死士，恪守钢铁纪律，大型会战永远如尖刀直插敌阵",
+    "epithet": "新人第一课，老将第一线，金色镰刀再出征",
     "style": "warlord"
   },
   "esi": {
     "name": "Emperor Scythes",
     "ticker": "E   S",
-    "member_count": 469,
+    "member_count": 393,
     "ceo": {
       "id": 2120556332,
       "name": "Hoshino X"
     },
-    "alliance": {
-      "id": 1900696668,
-      "name": "The Initiative.",
-      "ticker": "INIT."
-    },
+    "alliance": null,
     "date_founded": "2022-06-14",
-    "open_recruiting": true,
+    "open_recruiting": false,
     "invite_only": false,
-    "qq": "744255314",
-    "as_of": "2026-12-05"
+    "qq": "",
+    "as_of": "2026-12-18"
   },
   "zkb": {
     "kills": 78877,
@@ -54,8 +50,8 @@
     "as_of": "2026-11-06"
   },
   "recruitment": {
-    "last_seen": "2026-11-15",
-    "source": "https://tieba.baidu.com/p/11107798823",
+    "last_seen": "2026-12-18",
+    "source": "https://tieba.baidu.com/p/11304161953",
     "qq": "744255314"
   }
 }

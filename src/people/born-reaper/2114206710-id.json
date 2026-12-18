@@ -5,7 +5,7 @@
   "corporation_id": 98715582,
   "affiliation": {
     "corporation_id": 98715582,
-    "alliance_id": 1900696668,
+    "alliance_id": null,
     "left_at": null
   },
   "history": [
@@ -150,7 +150,7 @@
       "end": null
     }
   ],
-  "fetched_at": "2026-11-01",
+  "fetched_at": "2026-12-18",
   "person": {
     "cn_name": "阿进",
     "aliases": [],
@@ -158,8 +158,7 @@
     "tags": [
       "00区",
       "脚本",
-      "军团管理",
-      "INIT."
+      "军团管理"
     ],
     "radar": {
       "version": 1,

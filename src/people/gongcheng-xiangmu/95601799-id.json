@@ -10,7 +10,6 @@
     "epithet": "一条冥府没换来咪将军，一个阿进送走了半个团。",
     "tags": [
       "00区",
-      "INIT.",
       "CEO",
       "著名FC",
       "新人教官",
@@ -251,11 +250,11 @@
     }
   ],
   "birthday": "2015-05-19T04:04:58Z",
-  "corporation_id": 98715582,
+  "corporation_id": 1000044,
   "affiliation": {
     "corporation_id": 98715582,
     "alliance_id": 1900696668,
-    "left_at": null
+    "left_at": "2026-11-03T14:46:00Z"
   },
   "history": [
     {
@@ -551,8 +550,13 @@
     {
       "corporation_id": 98715582,
       "start": "2025-01-20T12:25:00Z",
+      "end": "2026-11-03T14:46:00Z"
+    },
+    {
+      "corporation_id": 1000044,
+      "start": "2026-11-03T14:46:00Z",
       "end": null
     }
   ],
-  "fetched_at": "2026-10-12"
+  "fetched_at": "2026-12-18"
 }

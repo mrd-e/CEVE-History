@@ -5,7 +5,7 @@
   "corporation_id": 98715582,
   "affiliation": {
     "corporation_id": 98715582,
-    "alliance_id": 1900696668,
+    "alliance_id": null,
     "left_at": null
   },
   "history": [
@@ -20,7 +20,7 @@
       "end": null
     }
   ],
-  "fetched_at": "2026-10-21",
+  "fetched_at": "2026-12-18",
   "identity": {
     "version": 1,
     "alts": [
@@ -59,8 +59,7 @@
     ],
     "epithet": "黑隐等得到人，电池等不到补货。",
     "tags": [
-      "B站",
-      "INIT."
+      "B站"
     ],
     "radar": {
       "version": 1,
