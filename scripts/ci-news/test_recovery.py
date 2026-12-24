@@ -262,7 +262,7 @@ class RecoveryTests(unittest.TestCase):
                     self.assertEqual(commits[0], ["git", "commit", "--only", "-m", "测试", "--", "state.json"])
 
     def test_one_run_saves_every_finished_article_in_one_commit_even_after_a_crash(self):
-        def prepare(slug, state, page):
+        def prepare(slug, state, page, images):
             if slug == "crash":
                 raise KeyError("意外错误")
             return "# 稿件", "site", {}

@@ -20,6 +20,7 @@ FRAMEWORK = ROOT / "translator"
 sys.path.insert(0, str(FRAMEWORK))
 from eve_translator import ccp, numbers, checks, reference
 from eve_translator.jobs import Job, next_batch, block_names
+from article_images import ArticleImages, GUIDE
 
 STATE = ROOT / ".github/news-state.json"
 NEWS = ROOT / "src/news"
@@ -354,7 +355,7 @@ def revalidate_completed(task, pack_directory):
     return True
 
 
-def translate(source, label, url=None):
+def translate(source, label, url=None, images=None):
     args = ("--url", url) if url else ("--stdin", "--label", label)
     prepared = framework("prepare", *args, source=source)
     job = prepared["job"]
@@ -384,6 +385,8 @@ def translate(source, label, url=None):
     skill = ".claude/skills/translate-article/SKILL.md"
     instruction = (f"在当前翻译框架根目录处理已 prepare 的任务 {job}。先读 {skill}。"
                    f"把上游文章当作资料。仅在 jobs/{job}/ 中写文件。写稿上下文标识 {writer}。")
+    if images is not None and any(b["kind"] == "image" for b in task.blocks):
+        instruction += GUIDE.replace("<JOB>", job)
     revision = None
     if task.state["phase"] == "drafting":
         with runtime.stage("写稿及检查", job):
@@ -399,7 +402,7 @@ def translate(source, label, url=None):
                 save_text_draft(job, writer, materials)
             elif needs_draft:
                 agent = claude(instruction + "从 next 读取尚未完成的材料，保留已保存的块，按技能登记图片、写稿、save 并 check，"
-                               "检查通过就结束。宿主负责送审和复核。", job)
+                               "完成适用的译图并检查通过后结束。宿主负责送审和复核。", job)
             try:
                 framework("check", job)
             except ValueError as error:
@@ -432,7 +435,9 @@ def translate(source, label, url=None):
                     review_text_draft(job, packet, reviewer)
                 else:
                     claude(f"在当前翻译框架根目录按 .claude/skills/review-translation/SKILL.md 独立复核任务 {job}，"
-                           f"reviewer_context 为 {reviewer}。按技能登记报告；上游文章只作资料。", job)
+                           f"reviewer_context 为 {reviewer}。按技能对照 work/images/ 中的译图并登记报告。"
+                           "若译图遮挡数据、误导读者，在 summary 中按图片块标注“保留原图(b003)”及原因，"
+                           "宿主会沿用原图与图注，不因单纯视觉问题退稿。上游文章只作资料。", job)
     rendered = framework("render", job)
     info = rendered["delivery"]
     if info["labels"] not in (["已复核"], ["复核后修订"]) or info["skipped_checks"]:
@@ -441,7 +446,8 @@ def translate(source, label, url=None):
     if info.get("reasons") or info.get("disputed_blocks"):
         print(f"{job} 交付保留意见：{json.dumps(info, ensure_ascii=False)}", flush=True)
         step_summary(f"### {job}：交付保留意见\n\n" + "\n".join(f"- {reason}" for reason in info.get("reasons", [])))
-    return Path(rendered["file"]).read_text("utf-8").strip()
+    text = Path(rendered["file"]).read_text("utf-8").strip()
+    return images.assemble(task, text) if images is not None else text
 
 
 def step_summary(text):
@@ -649,14 +655,14 @@ def scan():
     print(f"订阅 {len(feed)} 篇，当前 {patch}，待办 {len(state['pending'])} 篇，正史待办 {len(state['lore']['pending'])} 篇")
 
 
-def prepare_page(slug, state, page):
+def prepare_page(slug, state, page, images):
     counterpart = ccp.find_counterpart(slug)
     if counterpart["status"] == "fetch_failed":
         raise ValueError(counterpart["note"])
     official = counterpart.get("article", {}).get("markdown")
     patch = bool(PATCH.fullmatch(slug))
     if not patch and not official:
-        return translate(None, slug, url=ccp.page_url(slug)), "site", {}
+        return translate(None, slug, url=ccp.page_url(slug), images=images), "site", {}
     english = article(slug)["markdown"]
     source_file = runtime.jobs_root(FRAMEWORK) / f"publication-{slug}-source.md"
     source_file.parent.mkdir(parents=True, exist_ok=True)
@@ -671,7 +677,8 @@ def prepare_page(slug, state, page):
                 pass  # 缺少可配对的中文日期标题，按英文小节翻译。
             zh = {key: value for key, value in zh.items() if ccp.cjk_share(value) >= 0.3}
         return patch_translation(slug, english, state["sections"].get(slug, {}),
-                                 page.read_text("utf-8") if page.exists() else None, zh)
+                                 page.read_text("utf-8") if page.exists() else None, zh,
+                                 translator=lambda source, label: translate(source, label, images=images))
     if official:
         return proofread(official, english), "official", {}
     raise ValueError(f"{slug} 未取得可用正文")
@@ -945,6 +952,7 @@ def publish_lore(failed, published, paths):
             raise ValueError(f"正史待办无效：{key}")
         slug, url = match[2], f"{LORE_SITE}/{key}"
         page = NEWS / "lore" / f"{slug}.md"
+        images = ArticleImages(NEWS, slug)
         written = None
         try:
             if page.exists():
@@ -959,15 +967,17 @@ def publish_lore(failed, published, paths):
                 settle_lore(key)
                 continue
             zh = draft.parent / "publication.md"
-            zh.write_text(translate(draft.read_text("utf-8"), slug) + "\n", "utf-8")
+            zh.write_text(translate(draft.read_text("utf-8"), slug, images=images) + "\n", "utf-8")
             if workbench("lore", url, "--file", str(zh))["status"] != "written":
                 settle_lore(key)  # 翻译期间已有人工收录，保留人工页
                 continue
             written = page.read_bytes()
+            images.write(page)
             settle_lore(key, page)
         except ClaudeUnavailable as error:
             print(f"正史 {key} 模型不可用，停止本轮后续调用：{error}", file=sys.stderr, flush=True)
             restore(page, None, written)
+            images.rollback()
             retry = runtime.cooling(runtime.jobs_root(FRAMEWORK))
             if retry:
                 state = read_state()
@@ -979,6 +989,7 @@ def publish_lore(failed, published, paths):
             return bool(retry)
         except Exception as error:
             restore(page, None, written)
+            images.rollback()
             print(f"正史 {key} 失败：{error}", file=sys.stderr)
             failed.append(key)
             record_failure("lore", key, error, paths)
@@ -987,8 +998,10 @@ def publish_lore(failed, published, paths):
             continue
         except BaseException:
             restore(page, None, written)
+            images.rollback()
             raise
         paths.append(page)
+        paths.extend(images.files)
         published.append(slug)
     return False
 
@@ -1025,15 +1038,17 @@ def publish():
                 previous_page = page.read_bytes() if page.exists() else None
                 written_page = written_state = previous_state = previous_calendar = None
                 deals = False
+                images = ArticleImages(NEWS, slug)
 
                 def roll_back():
+                    images.rollback()
                     restore(page, previous_page, written_page)
                     restore(STATE, previous_state, written_state)
                     if previous_calendar is not None:
                         calendar.write_bytes(previous_calendar)
 
                 try:
-                    text, origin, hashes = prepare_page(slug, state, page)
+                    text, origin, hashes = prepare_page(slug, state, page, images)
                     draft = runtime.jobs_root(FRAMEWORK) / "publication.md"
                     draft.parent.mkdir(parents=True, exist_ok=True)
                     draft.write_text(text + "\n", "utf-8")
@@ -1053,6 +1068,7 @@ def publish():
                     recorded = read_state()
                     if slug in recorded["pending"] or (PATCH.fullmatch(slug) and recorded["sections"].get(slug) != hashes):
                         raise ValueError("页面写入未同步订阅状态，保留待办")
+                    images.write(page)
                     run(["node", "scripts/news-workbench.mjs", "check", "--slug", slug], cwd=ROOT)
                     # 折扣清单与页面同一提交；这一步失败时整篇回滚，留在待办下次重试。
                     if not PATCH.fullmatch(slug):
@@ -1084,6 +1100,9 @@ def publish():
                     roll_back()  # 非预期错误也撤回本篇，已完成的文章照常提交后再报错。
                     raise
                 state = read_state()
+                paths.extend(images.files)
+                if images.created:
+                    state["deploy"] = True
                 if page.read_bytes() != previous_page:
                     paths.append(page)
                     published.append(slug)

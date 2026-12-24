@@ -234,7 +234,7 @@ class NewsSyncTests(unittest.TestCase):
         keys = ["chronicles/fresh", "chronicles/edited-old", "empires/undated", "lore/existing"]
         sources = []
 
-        def translator(source, label):
+        def translator(source, label, images):
             sources.append((source, label))
             return "# 新篇\n\n译文"
 
@@ -250,7 +250,7 @@ class NewsSyncTests(unittest.TestCase):
     def test_publish_lore_failure_keeps_pending(self):
         dates = {"a": "2026-11-01", "b": "2026-11-02"}
 
-        def flaky(source, label):
+        def flaky(source, label, images):
             if label == "a":
                 raise ValueError("复核未通过")
             return "# 乙\n\n译文"
@@ -261,7 +261,7 @@ class NewsSyncTests(unittest.TestCase):
         self.assertEqual(run["state"]["lore"]["seen"], ["chronicles/done", "chronicles/b"])
         self.assertEqual((run["saved"], run["message"], run["pages"]), (["b.md"], "正史：收录 b", ["b.md"]))
 
-        def unavailable(source, label):
+        def unavailable(source, label, images):
             raise sync.ClaudeUnavailable("额度用尽")
 
         run = self.publish_lore(["chronicles/a", "chronicles/b"], unavailable, dates)

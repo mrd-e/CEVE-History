@@ -47,7 +47,7 @@ def signature(framework):
         if path.exists():
             digest.update(path.relative_to(framework).as_posix().encode())
             digest.update(path.read_bytes())
-    for name in ("sync.py", "runtime.py", "publication.py"):
+    for name in ("sync.py", "runtime.py", "publication.py", "article_images.py", "image_labels.py"):
         digest.update((Path(__file__).parent / name).read_bytes())
     return digest.hexdigest()
 
