@@ -3448,7 +3448,22 @@
       "channel": "web",
       "discount": "500–20,000 伊甸币礼包八折（500 伊甸币 20 美元，20,000 伊甸币 520 美元），可多次购买",
       "bonus": "每档附赠适用于萨沙共和国与莫德军团舰船的幽灵妖术与泛光北极星涂装，礼包越大涂装越多，20,000 伊甸币礼包含全部 12 款；80,000 伊甸币礼包按原价 2,000 美元出售，同样附赠全部 12 款；每次购买均附赠，涂装可交易",
-      "news": "20-off-plex-free-skins"
+      "news": [
+        "20-off-plex-free-skins",
+        "yoiul-festival-yc121-skins-return"
+      ]
+    },
+    {
+      "key": "2026-12-24-omega-25",
+      "name": "新年欧米伽七五折",
+      "nameEn": "Ring in the New Year with 25% Off Omega",
+      "deal": "omega-plex",
+      "off": 25,
+      "start": "2026-12-24",
+      "end": "2027-01-03T23:59",
+      "channel": "game",
+      "discount": "12 个月 2,700、24 个月 4,950 伊甸币（原价 3,600、6,600，七五折），折合每月最多比逐月购买便宜 59%",
+      "news": "ring-in-the-new-year-with-25-off-omega"
     }
   ],
   "skip": [
