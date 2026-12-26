@@ -3464,6 +3464,17 @@
       "channel": "game",
       "discount": "12 个月 2,700、24 个月 4,950 伊甸币（原价 3,600、6,600，七五折），折合每月最多比逐月购买便宜 59%",
       "news": "ring-in-the-new-year-with-25-off-omega"
+    },
+    {
+      "key": "2026-12-26-yoiul-free-plex",
+      "name": "新年礼物：免费领取 20 伊甸币",
+      "nameEn": "Your New Year Gift: 20 Free PLEX",
+      "deal": "gift-plex",
+      "start": "2026-12-26T11:00",
+      "end": "2027-01-03T23:59",
+      "channel": "game",
+      "bonus": "新伊甸商城免费领取尤尔节庆典箱，内含 20 伊甸币与 100 支节日烟花；每账号限领一个；2025 年 12 月 1 日至 2026 年 12 月 18 日期间游戏时长达到 3 小时及以上的克隆飞行员均可领取",
+      "news": "your-new-year-gift-20-free-plex"
     }
   ],
   "skip": [
